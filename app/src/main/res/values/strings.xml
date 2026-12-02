@@ -1,0 +1,686 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+**
+** Copyright 2008, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+--><resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="english_ime_name" translatable="false">CMkey</string>
+    <!-- Name of Android spell checker service. AOSP(Android Open Source Project) should not be translated.
+         This resource should be copied from msgid="511950477199948048" -->
+    <string name="spell_checker_service_name">CMkey Spell Checker</string>
+    <!-- Title for IME settings screen.
+         This resource should be copied from msgid="423615877174850267" -->
+    <string name="ime_settings">CMkey Settings</string>
+    <!-- Title for the spell checking service settings screen. AOSP(Android Open Source Project) should not be translated.
+         This resource should be copied from msgid="2970535894327288421" -->
+    <string name="android_spell_checker_settings">CMkey Spell Checker Settings</string>
+    <!-- Title for Latin keyboard input options dialog [CHAR LIMIT=25] -->
+    <string name="english_ime_input_options">Input options</string>
+    <!-- Title for the spell checker option to turn on/off contact names lookup [CHAR LIMIT=25] -->
+    <string name="use_contacts_for_spellchecking_option_title">Look up contact names</string>
+    <!-- Description for the spell checker option to turn on/off contact names lookup. [CHAR LIMIT=65] -->
+    <string name="use_contacts_for_spellchecking_option_summary">Spell checker uses entries from your contact list</string>
+    <!-- Option to provide vibrate/haptic feedback on keypress -->
+    <string name="vibrate_on_keypress">Vibrate on keypress</string>
+    <!-- Option to play back sound on keypress in soft keyboard -->
+    <string name="sound_on_keypress">Sound on keypress</string>
+    <!-- Option to control whether or not to show a popup with a larger font on each key press. -->
+    <string name="popup_on_keypress">Popup on keypress</string>
+    <!-- Settings screen title for preferences [CHAR LIMIT=33]-->
+    <string name="settings_screen_preferences">Preferences</string>
+    <!-- Settings screen title for accounts and privacy preferences [CHAR LIMIT=33]-->
+    <string name="settings_screen_accounts">Accounts &amp; Privacy</string>
+    <!-- Settings screen title for appearance & layouts preferences [CHAR LIMIT=33] -->
+    <string name="settings_screen_appearance">Appearance &amp; Layouts</string>
+    <!-- Settings screen title for gesture typing preferences [CHAR_LIMIT=33] -->
+    <string name="settings_screen_gesture">Gesture Typing</string>
+    <!-- Settings screen title for text correction options [CHAR_LIMIT=33] -->
+    <string name="settings_screen_correction">Text correction</string>
+    <!-- Settings screen title for advanced settings [CHAR LIMIT=33] -->
+    <string name="settings_screen_advanced">Advanced</string>
+    <!-- Settings screen title for keyboard theme settings [CHAR LIMIT=33] -->
+    <string name="settings_screen_theme">Theme</string>
+    <!-- Settings category title for Preference/Input settings [CHAR LIMIT=33] -->
+    <string name="settings_category_input">Input</string>
+    <!-- Settings category title for Preference/Additional keys settings [CHAR LIMIT=33] -->
+    <string name="settings_category_additional_keys">Additional keys</string>
+    <!-- Settings category title for Preference/Additional keys settings [CHAR LIMIT=33] -->
+    <string name="settings_category_clipboard_history">Clipboard history</string>
+    <!-- Settings category title for Text correction/Corrections [CHAR LIMIT=33] -->
+    <string name="settings_category_correction">Corrections</string>
+    <!-- Settings category title for Text correction/Suggestions [CHAR LIMIT=33] -->
+    <string name="settings_category_suggestions">Suggestions</string>
+    <!-- Settings category title for Advanced/Experimental [CHAR LIMIT=33] -->
+    <string name="settings_category_experimental">Experimental</string>
+    <!-- Settings category title for Appearance & Layout/Misc [CHAR LIMIT=33] -->
+    <string name="settings_category_miscellaneous">Miscellaneous</string>
+    <!--  Option for enabling or disabling the split keyboard layout. [CHAR LIMIT=65]-->
+    <string name="enable_split_keyboard">Enable split keyboard</string>
+    <!-- Option title for enabling cloud sync feature [CHAR LIMIT=33]-->
+    <!-- Option summary when cloud sync feature is enabled  [CHAR LIMIT=65] -->
+    <!-- Option summary when cloud sync feature is disabled  [CHAR LIMIT=65] -->
+    <!-- Option title for starting the sync cycle now. [CHAR LIMIT=33]-->
+    <!-- Option title for letting user delete synced google keyboard data from Google servers.  [CHAR LIMIT=35] -->
+    <!-- Option summary for letting user delete synced google keyboard data from Google servers. [CHAR LIMIT=65] -->
+    <!-- Text for confirmation dialog box asking user to confirm deletion of cloud data. [CHAR LIMIT=65] -->
+    <!-- Option to confirm deleting of user data from cloud [CHAR LIMIT=20] -->
+    <!-- Option to cancel the deletion of user data from cloud [CHAR LIMIT=20] -->
+    <!-- Option to agree to terms and conditions for enabling cloud sync feature. -->
+    <!-- Text to tell the user to add a Google account to the device to enable the cloud sync feature. [CHAR LIMIT=65]-->
+    <!-- Text to tell the user that sync feature is disabled because they have Google Apps for Business account(s) on their device. [CHAR LIMIT=80]-->
+    <!-- Option name for including other IMEs in the language switch list [CHAR LIMIT=30] -->
+    <string name="include_other_imes_in_language_switch_list">Switch to other input methods</string>
+    <!-- Option summary for including other IMEs in the language switch list [CHAR LIMIT=65] -->
+    <string name="include_other_imes_in_language_switch_list_summary">Language switch key covers other input methods too</string>
+    <!-- Option to show language switch key [CHAR LIMIT=30] -->
+    <string name="show_language_switch_key">Language switch key</string>
+    <!-- Option summary for showing language switch key [CHAR LIMIT=65] -->
+    <string name="show_language_switch_key_summary">Show when multiple input languages are enabled</string>
+    <!-- Option to show shortcut key to emoji palettes -->
+    <string name="show_emoji_key">Emoji key</string>
+    <!-- Option for the dismiss delay of the key popup [CHAR LIMIT=25] -->
+    <string name="key_preview_popup_dismiss_delay">Key popup dismiss delay</string>
+    <!-- Description for delay for dismissing a popup on keypress: no delay [CHAR LIMIT=15] -->
+    <string name="key_preview_popup_dismiss_no_delay">No delay</string>
+    <!-- Description for delay for dismissing a popup on screen: default value of the delay [CHAR LIMIT=15] -->
+    <string name="key_preview_popup_dismiss_default_delay">Default</string>
+    <!-- Units abbreviation for the duration (milliseconds) [CHAR LIMIT=10] -->
+    <string name="abbreviation_unit_milliseconds"><xliff:g id="MILLISECONDS">%s</xliff:g>ms</string>
+    <!-- Units abbreviation for the duration (minutes) [CHAR LIMIT=10] -->
+    <string name="abbreviation_unit_minutes"><xliff:g id="MINUTES">%s</xliff:g>min.</string>
+    <!-- The text that represents the current settings value is the system default [CHAR LIMIT=25] -->
+    <string name="settings_system_default">System default</string>
+    <!-- The text that represents an unlimited delay [CHAR LIMIT=25] -->
+    <string name="settings_no_limit">No limit</string>
+    <!-- Option name for enabling or disabling the use of names of people in Contacts for suggestion and correction [CHAR LIMIT=25] -->
+    <string name="use_contacts_dict">Suggest Contact names</string>
+    <!-- Description for option enabling or disabling the use of names of people in Contacts for suggestion and correction [CHAR LIMIT=65] -->
+    <string name="use_contacts_dict_summary">Use contact names for suggestions and corrections</string>
+    <!-- Option name for enabling the use by the keyboards of sent/received messages, e-mail and typing history to improve suggestion accuracy [CHAR LIMIT=25] -->
+    <string name="use_personalized_dicts">Personalized suggestions</string>
+    <!-- Option to enable sending usage statistics -->
+    <string name="enable_metrics_logging">"Improve <xliff:g id="APPLICATION_NAME" example="Android Keyboard">%s</xliff:g>"</string>
+    <!-- Option name for enabling or disabling the double-space period feature that lets double tap on spacebar insert a period followed by a space [CHAR LIMIT=30] -->
+    <string name="use_double_space_period">Double-space period</string>
+    <!-- Description for option enabling or disabling the double-space period feature that lets double tap on spacebar insert a period followed by a space [CHAR LIMIT=65] -->
+    <string name="use_double_space_period_summary">Double tap on spacebar inserts a period followed by a space</string>
+    <!-- Option to enable auto capitalization of sentences -->
+    <string name="auto_cap">Auto-capitalization</string>
+    <!-- Description for option to enable auto capitalization of sentences -->
+    <string name="auto_cap_summary">Capitalize the first word of each sentence</string>
+    <!-- Option to edit personal dictionary. [CHAR_LIMIT=30]-->
+    <string name="edit_personal_dictionary">Personal dictionary</string>
+    <!-- Option to configure dictionaries -->
+    <string name="configure_dictionaries_title">Add-on dictionaries</string>
+    <!-- Name of the main dictionary, as opposed to auxiliary dictionaries (medical/entertainment/sports...) -->
+    <string name="main_dictionary">Main dictionary</string>
+    <!-- Option to enable showing suggestions -->
+    <string name="prefs_show_suggestions">Show correction suggestions</string>
+    <!-- Description for show suggestions -->
+    <string name="prefs_show_suggestions_summary">Display suggested words while typing</string>
+    <!-- Option to block potentially offensive words to be shown [CHAR_LIMIT=30] -->
+    <string name="prefs_block_potentially_offensive_title">Block offensive words</string>
+    <!-- Summary for option to block potentially offensive words to be shown [CHAR_LIMIT=80 (two lines) or 40 (fits on one line, preferable)] -->
+    <string name="prefs_block_potentially_offensive_summary">Do not suggest potentially offensive words</string>
+    <!-- Option to decide the auto correction threshold score -->
+    <!-- Option to enable auto correction [CHAR LIMIT=20]-->
+    <string name="auto_correction">Auto-correction</string>
+    <!-- Description for auto correction [CHAR LIMIT=65 (two lines) or 30 (fits on one line, preferable)] -->
+    <string name="auto_correction_summary">Spacebar and punctuation automatically correct mistyped words</string>
+    <!-- Option to change the confidence level of the auto correction [CHAR LIMIT=20] -->
+    <string name="auto_correction_confidence">Auto-correction confidence</string>
+    <!-- Option to disable auto correction. [CHAR LIMIT=20] -->
+    <string name="auto_correction_threshold_mode_off">Off</string>
+    <!-- Option to suggest auto correction suggestions modestly. Auto-corrects only to a word which has small edit distance from typed word. [CHAR LIMIT=20] -->
+    <string name="auto_correction_threshold_mode_modest">Modest</string>
+    <!-- Option to suggest auto correction suggestions aggressively. Auto-corrects to a word which has even large edit distance from typed word. [CHAR LIMIT=20] -->
+    <string name="auto_correction_threshold_mode_aggressive">Aggressive</string>
+    <!-- Option to suggest auto correction suggestions very aggressively. Auto-corrects to a word which has even large edit distance from typed word. [CHAR LIMIT=20] -->
+    <string name="auto_correction_threshold_mode_very_aggressive">Very aggressive</string>
+    <!-- Option to enable using next word suggestions. After the user types a space, with this option on, the keyboard will try to predict the next word. -->
+    <string name="bigram_prediction">Next-word suggestions</string>
+    <!-- Description for "next word suggestion" option. This displays suggestions even when there is no input, based on the previous word. -->
+    <string name="bigram_prediction_summary">Use the previous word in making suggestions</string>
+    <!-- Option to enable gesture input. The user can input a word by tracing the letters of a word without releasing the finger from the screen. [CHAR LIMIT=30]-->
+    <string name="gesture_input">Enable gesture typing</string>
+    <!-- Description for "gesture_input" option. The user can input a word by tracing the letters of a word without releasing the finger from the screen. [CHAR LIMIT=65]-->
+    <string name="gesture_input_summary">Input a word by sliding through the letters</string>
+    <!-- Option to enable gesture trail preview. The user can see a trail of the gesture during gesture input. [CHAR LIMIT=30]-->
+    <string name="gesture_preview_trail">Show gesture trail</string>
+    <!-- Option to enable gesture floating text preview. The user can see a suggested word floating under the moving finger during a gesture input. [CHAR LIMIT=30]-->
+    <string name="gesture_floating_preview_text">Dynamic floating preview</string>
+    <!-- Description for "gesture_floating_preview_text" option. The user can see a suggested word floating under the moving finger during a gesture input. [CHAR LIMIT=65]-->
+    <string name="gesture_floating_preview_text_summary">See the suggested word while gesturing</string>
+    <!-- Option to enable space aware gesture input. The user can input multiple words by gliding through the space key during a gesture input. [CHAR LIMIT=30]-->
+    <string name="gesture_space_aware">Phrase gesture</string>
+    <!-- Description for "gesture_space_aware" option. The user can input multiple words by gliding through the space key during a gesture input.[CHAR LIMIT=65]-->
+    <string name="gesture_space_aware_summary">Input spaces during gestures by gliding to the space key</string>
+    <!-- Preferences item for enabling speech input -->
+    <string name="voice_input">Voice input key</string>
+    <!-- The summary text to describe the reason why the "Voice input key" option is disabled. [CHAR LIMIT=100] -->
+    <string name="voice_input_disabled_summary">No voice input methods enabled. Check Languages &amp; input settings.</string>
+    <!-- Preferences item for enabling clipboard key -->
+    <string name="show_clipboard_key">Clipboard key</string>
+    <!-- Preferences item for enabling clipboard history -->
+    <string name="enable_clipboard_history">Enable clipboard history</string>
+    <!-- Description for enabling/disabling clipboard history mentioning that if disabled, clipboard content is pasted -->
+    <string name="enable_clipboard_history_summary">If disabled, clipboard key will paste clipboard content if any</string>
+    <!-- Preferences item for enabling clipboard history -->
+    <string name="clipboard_history_retention_time">History retention time</string>
+    <!-- Preferences item for enabling swipe deletion -->
+    <string name="delete_swipe">Delete swipe</string>
+    <!-- Description for "delete_swipe" option. -->
+    <string name="delete_swipe_summary">Perform a swipe from the delete key to select and remove bigger portions of text at once</string>
+    <!-- Preferences item for enabling trackpad space key -->
+    <string name="space_trackpad">Space bar trackpad</string>
+    <!-- Description for "space_trackpad" option. -->
+    <string name="space_trackpad_summary">Swipe on the spacebar to move the cursor</string>
+    <!-- Preferences item for enabling inserting more spaces key -->
+    <string name="autospace_after_punctuation">Autospace after punctuation</string>
+    <!-- Description for "insert_more_spaces" option. -->
+    <string name="autospace_after_punctuation_summary">Automatically insert space after punctuation when typing a new word</string>
+    <!-- Preferences item for disabling word learning -->
+    <string name="prefs_force_incognito_mode">Force incognito mode</string>
+    <!-- Description for "prefs_force_incognito_mode" option. -->
+    <string name="prefs_force_incognito_mode_summary">Disable learning of new words</string>
+    <!-- Content description for "more keys" suggestions view -->
+    <string name="more_keys_strip_description">More keys</string>
+    <!-- Title for configuring input method settings [CHAR LIMIT=35] -->
+    <string name="configure_input_method">Configure input methods</string>
+    <!-- Title for input language selection screen -->
+    <string name="language_selection_title">Languages</string>
+    <!-- Title for the 'Help & feedback' settings fragment which shows a help page and has a button
+         for submitting feedback. [CHAR LIMIT=35] -->
+    <string name="help_and_feedback">Help &amp; feedback</string>
+    <!-- Preference for input language selection -->
+    <string name="select_language">Languages</string>
+    <!-- Add to dictionary hint -->
+    <string name="hint_add_to_dictionary">Tap again to save</string>
+    <!-- Add to dictionary hint -->
+    <string name="hint_add_to_dictionary_without_word">Tap here to save</string>
+    <!-- Inform the user that a particular language has an available dictionary -->
+    <string name="has_dictionary">Dictionary available</string>
+    <!-- Title of the item to change the keyboard theme [CHAR LIMIT=20]-->
+    <string name="keyboard_layout">Keyboard theme</string>
+    <!-- Title of the settings to enable number row -->
+    <string name="number_row">Number row</string>
+    <string name="prefs_show_more_keys">Show long-press characters</string>
+    <!-- Description of the settings to enable number row -->
+    <string name="number_row_summary">Always show number row</string>
+    <!-- Title of the settings to show key hints -->
+    <string name="show_hints">Show key hints</string>
+    <!-- Description of the settings to show hints -->
+    <string name="show_hints_summary">Show long-press hints</string>
+    <!-- Title of the settings enbaling long press on space key to change IME -->
+    <string name="prefs_long_press_keyboard_to_change_lang">Change input method with space key</string>
+    <!-- Description of the settings to change IME indicating long press triggers change. -->
+    <string name="prefs_long_press_keyboard_to_change_lang_summary">Long pressing space key will prompt input method selection menu</string>
+    <!-- Title of the settings to enable keyboard resizing -->
+    <string name="prefs_resize_keyboard">Enable keyboard resizing</string>
+    <!-- Title of the settings for setting keyboard height -->
+    <string name="prefs_keyboard_height_scale">Keyboard height scale</string>
+    <!-- Title of the preference item for switching accounts [CHAR LIMIT=30] -->
+    <string name="switch_accounts">Switch accounts</string>
+    <!-- Summary of the preference item for switching accounts when no accounts
+         are selected [CHAR LIMIT=65] -->
+    <string name="no_accounts_selected">No accounts selected</string>
+    <!-- Summary of the preference item for switching accounts when an account
+         is selected [CHAR LIMIT=65] -->
+    <string name="account_selected">Currently using <xliff:g id="EMAIL_ADDRESS" example="someone@example.com">%1$s</xliff:g></string>
+    <!-- Positive text for selecting an account -->
+    <string name="account_select_ok">OK</string>
+    <!-- Negative text for selecting an account -->
+    <string name="account_select_cancel">Cancel</string>
+    <!-- Text for signing out of an account -->
+    <string name="account_select_sign_out">Sign out</string>
+    <!-- Title of the account picker dialog for selecting an account [CHAR LIMIT=40] -->
+    <string name="account_select_title">Select an account to use</string>
+    <!-- Description for English (UK) keyboard subtype [CHAR LIMIT=25]
+         (UK) should be an abbreviation of United Kingdom to fit in the CHAR LIMIT. -->
+    <string name="subtype_en_GB">English (UK)</string>
+    <!-- Description for English (US) keyboard subtype [CHAR LIMIT=25]
+         (US) should be an abbreviation of United States to fit in the CHAR LIMIT. -->
+    <string name="subtype_en_US">English (US)</string>
+    <!-- Description for Spanish (US) keyboard subtype [CHAR LIMIT=25]
+         (US) should be an abbreviation of United States to fit in the CHAR LIMIT. -->
+    <string name="subtype_es_US">Spanish (US)</string>
+    <!-- Description for Hinglish (https://en.wikipedia.org/wiki/Hinglish) keyboard subtype [CHAR LIMIT=25] -->
+    <string name="subtype_hi_ZZ">Hinglish</string>
+    <!-- Description for Serbian (Latin) keyboard subtype [CHAR LIMIT=25]
+         (Latin) can be an abbreviation to fit in the CHAR LIMIT. -->
+    <string name="subtype_sr_ZZ">Serbian (Latin)</string>
+    <!-- Description for English (UK) keyboard subtype with explicit keyboard layout [CHAR LIMIT=25]
+         (UK) should be an abbreviation of United Kingdom to fit in the CHAR LIMIT.
+         This should be identical to subtype_en_GB aside from the trailing (%s). -->
+    <string name="subtype_with_layout_en_GB">English (UK) (<xliff:g id="KEYBOARD_LAYOUT" example="QWERTY">%s</xliff:g>)</string>
+    <!-- Description for English (US) keyboard subtype with explicit keyboard layout [CHAR LIMIT=25]
+         (US) should be an abbreviation of United States to fit in the CHAR LIMIT.
+         This should be identical to subtype_en_US aside from the trailing (%s). -->
+    <string name="subtype_with_layout_en_US">English (US) (<xliff:g id="KEYBOARD_LAYOUT" example="QWERTY">%s</xliff:g>)</string>
+    <!-- Description for Spanish (US) keyboard subtype with explicit keyboard layout [CHAR LIMIT=25]
+         (US) should be an abbreviation of United Statesn to fit in the CHAR LIMIT.
+         This should be identical to subtype_es_US aside from the trailing (%s). -->
+    <string name="subtype_with_layout_es_US">Spanish (US) (<xliff:g id="KEYBOARD_LAYOUT" example="QWERTY">%s</xliff:g>)</string>
+    <!-- Description for Hinglish (https://en.wikipedia.org/wiki/Hinglish) keyboard subtype with explicit keyboard layout [CHAR LIMIT=25]
+         This should be identical to subtype_hi_ZZ aside from the trailing (%s). -->
+    <string name="subtype_with_layout_hi_ZZ">Hinglish (<xliff:g id="KEYBOARD_LAYOUT" example="QWERTY">%s</xliff:g>)</string>
+    <!-- Description for Serbian (Latin) keyboard subtype with explicit keyboard layout [CHAR LIMIT=25]
+         This should be identical to subtype_sr_ZZ aside from the trailing (%s). -->
+    <string name="subtype_with_layout_sr_ZZ">Serbian (<xliff:g id="KEYBOARD_LAYOUT" example="QWERTY">%s</xliff:g>)</string>
+    <!-- Description for "LANGUAGE_NAME" (Traditional) keyboard subtype [CHAR LIMIT=25]
+         (Traditional) can be an abbreviation to fit in the CHAR LIMIT. -->
+    <string name="subtype_generic_traditional"><xliff:g id="LANGUAGE_NAME" example="Nepali">%s</xliff:g> (Traditional)</string>
+    <string name="subtype_with_layout_bn_BD"><xliff:g id="LANGUAGE_NAME" example="Bangla">%s</xliff:g> (Akkhor)</string>
+    <!-- Description for "LANGUAGE_NAME" (Compact) keyboard subtype [CHAR LIMIT=25]
+         (Compact) can be an abbreviation to fit in the CHAR LIMIT. -->
+    <string name="subtype_generic_compact"><xliff:g id="LANGUAGE_NAME" example="Hindi">%s</xliff:g> (Compact)</string>
+    <!-- This string is displayed in a language list that allows to choose a language for
+suggestions in a software keyboard. This setting won't give suggestions in any particular
+language, hence "No language".
+As for the "alphabet" mention, it refers specifically to the Latin alphabet, as opposed to
+Cyrillic, Arabic, Hebrew or other scripts. This keyboard offers no suggestions, but it will
+be a QWERTY, or AZERTY, or any other disposition that only offers Latin characters, so
+you wouldn't be able to type, say, Arabic on it. Please translate it in a way that "alphabet"
+would be understood to mean specifically the Latin alphabet, rather than any other
+alphabet. [CHAR LIMIT=29] -->
+    <string name="subtype_no_language">No language (Alphabet)</string>
+    <!-- This string is displayed in the description for a keyboard type. It refers specifically to
+the Latin alphabet, as opposed to Cyrillic, Arabic, Hebrew or other scripts.
+When the device is configured to use a language using a script other than the Latin alphabet, the
+user still needs a keyboard that can input Latin characters for passwords or login names for
+example, and a way to switch to this Latin alphabet keyboard. This string is the description for
+this keyboard, so users of other scripts should understand when they read this that it represents a
+keyboard that is meant for them to be able to enter Latin characters as opposed to the script they
+are used to. This keyboard does not provide a dictionary, and it is not tied to any specific
+language among those that use the Latin alphabet. This keyboard is laid out in the QWERTY
+disposition rather than other common dispositions for Latin languages. [CHAR LIMIT=25] -->
+    <string name="subtype_no_language_qwerty">Alphabet (QWERTY)</string>
+    <!-- This string is displayed in the description for a keyboard type. It refers specifically to
+the Latin alphabet, as opposed to Cyrillic, Arabic, Hebrew or other scripts.
+When the device is configured to use a language using a script other than the Latin alphabet, the
+user still needs a keyboard that can input Latin characters for passwords or login names for
+example, and a way to switch to this Latin alphabet keyboard. This string is the description for
+this keyboard, so users of other scripts should understand when they read this that it represents a
+keyboard that is meant for them to be able to enter Latin characters as opposed to the script they
+are used to. This keyboard does not provide a dictionary, and it is not tied to any specific
+language among those that use the Latin alphabet. This keyboard is laid out in the QWERTZ
+disposition rather than other common dispositions for Latin languages. [CHAR LIMIT=25] -->
+    <string name="subtype_no_language_qwertz">Alphabet (QWERTZ)</string>
+    <!-- This string is displayed in the description for a keyboard type. It refers specifically to
+the Latin alphabet, as opposed to Cyrillic, Arabic, Hebrew or other scripts.
+When the device is configured to use a language using a script other than the Latin alphabet, the
+user still needs a keyboard that can input Latin characters for passwords or login names for
+example, and a way to switch to this Latin alphabet keyboard. This string is the description for
+this keyboard, so users of other scripts should understand when they read this that it represents a
+keyboard that is meant for them to be able to enter Latin characters as opposed to the script they
+are used to. This keyboard does not provide a dictionary, and it is not tied to any specific
+language among those that use the Latin alphabet. This keyboard is laid out in the AZERTY
+disposition rather than other common dispositions for Latin languages. [CHAR LIMIT=25] -->
+    <string name="subtype_no_language_azerty">Alphabet (AZERTY)</string>
+    <!-- This string is displayed in the description for a keyboard type. It refers specifically to
+the Latin alphabet, as opposed to Cyrillic, Arabic, Hebrew or other scripts.
+When the device is configured to use a language using a script other than the Latin alphabet, the
+user still needs a keyboard that can input Latin characters for passwords or login names for
+example, and a way to switch to this Latin alphabet keyboard. This string is the description for
+this keyboard, so users of other scripts should understand when they read this that it represents a
+keyboard that is meant for them to be able to enter Latin characters as opposed to the script they
+are used to. This keyboard does not provide a dictionary, and it is not tied to any specific
+language among those that use the Latin alphabet. This keyboard is laid out in the Dvorak
+disposition rather than other common dispositions for Latin languages. [CHAR LIMIT=25] -->
+    <string name="subtype_no_language_dvorak">Alphabet (Dvorak)</string>
+    <!-- This string is displayed in the description for a keyboard type. It refers specifically to
+the Latin alphabet, as opposed to Cyrillic, Arabic, Hebrew or other scripts.
+When the device is configured to use a language using a script other than the Latin alphabet, the
+user still needs a keyboard that can input Latin characters for passwords or login names for
+example, and a way to switch to this Latin alphabet keyboard. This string is the description for
+this keyboard, so users of other scripts should understand when they read this that it represents a
+keyboard that is meant for them to be able to enter Latin characters as opposed to the script they
+are used to. This keyboard does not provide a dictionary, and it is not tied to any specific
+language among those that use the Latin alphabet. This keyboard is laid out in the Colemak
+disposition rather than other common dispositions for Latin languages. [CHAR LIMIT=25] -->
+    <string name="subtype_no_language_colemak">Alphabet (Colemak)</string>
+    <!-- This string is displayed in the description for a keyboard type. It refers specifically to
+the Latin alphabet, as opposed to Cyrillic, Arabic, Hebrew or other scripts.
+When the device is configured to use a language using a script other than the Latin alphabet, the
+user still needs a keyboard that can input Latin characters for passwords or login names for
+example, and a way to switch to this Latin alphabet keyboard. This string is the description for
+this keyboard, so users of other scripts should understand when they read this that it represents a
+keyboard that is meant for them to be able to enter Latin characters as opposed to the script they
+are used to. This keyboard does not provide a dictionary, and it is not tied to any specific
+language among those that use the Latin alphabet. This keyboard is laid out in the QWERTY PC
+disposition that offers additional keys, but smaller keys compared to other common dispositions for
+mobile devices. [CHAR LIMIT=25] -->
+    <string name="subtype_no_language_colemak_dh">Alphabet (Colemak Mod-DH)</string>
+    <!-- This string is displayed in the description for a keyboard type. It refers specifically to
+the Latin alphabet, as opposed to Cyrillic, Arabic, Hebrew or other scripts.
+When the device is configured to use a language using a script other than the Latin alphabet, the
+user still needs a keyboard that can input Latin characters for passwords or login names for
+example, and a way to switch to this Latin alphabet keyboard. This string is the description for
+this keyboard, so users of other scripts should understand when they read this that it represents a
+keyboard that is meant for them to be able to enter Latin characters as opposed to the script they
+are used to. This keyboard does not provide a dictionary, and it is not tied to any specific
+language among those that use the Latin alphabet. This keyboard is laid out in the Workman
+disposition rather than other common dispositions for Latin languages. [CHAR LIMIT=25] -->
+    <string name="subtype_no_language_workman">Alphabet (Workman)</string>
+    <string name="subtype_no_language_pcqwerty">Alphabet (PC)</string>
+    <!-- Description for Emoji keyboard subtype [CHAR LIMIT=25] -->
+    <string name="subtype_emoji">Emoji</string>
+    <!-- Title of the preference settings for switching keyboard theme [CHAR LIMIT=35] -->
+    <string name="keyboard_theme">Keyboard theme</string>
+    <!-- Title of the preference settings for custom input styles (language and keyboard layout pairs) [CHAR LIMIT=35]-->
+    <string name="custom_input_styles_title">Custom input styles</string>
+    <!-- Title of the option menu to add a new style entry in the preference settings [CHAR LIMIT=16] -->
+    <string name="add_style">Add style</string>
+    <!-- Title of the button to add custom style entry in the settings dialog [CHAR LIMIT=15] -->
+    <string name="add">Add</string>
+    <!-- Title of the button to remove a custom style entry in the settings dialog [CHAR LIMIT=15] -->
+    <string name="remove">Remove</string>
+    <!-- Title of the button to save a custom style entry in the settings dialog [CHAR LIMIT=15] -->
+    <string name="save">Save</string>
+    <!-- Title of the spinner for choosing a language of custom style in the settings dialog [CHAR LIMIT=15] -->
+    <string name="subtype_locale">Language</string>
+    <!-- Title of the spinner for choosing a keyboard layout of custom style in the settings dialog [CHAR LIMIT=15] -->
+    <string name="keyboard_layout_set">Layout</string>
+    <!-- The message of the dialog to note that a custom input style needs to be enabled. [CHAR LIMIT=130] -->
+    <string name="custom_input_style_note_message">"Your custom input style needs to be enabled before you start using it. Do you want to enable it now?"</string>
+    <!-- Title of the button to enable a custom input style entry in the settings dialog [CHAR LIMIT=15] -->
+    <string name="enable">Enable</string>
+    <!-- Title of the button to postpone enabling a custom input style entry in the settings dialog [CHAR LIMIT=15] -->
+    <string name="not_now">Not now</string>
+    <!-- Toast text to describe the same input style already exists [CHAR LIMIT=64]-->
+    <string name="custom_input_style_already_exists">"The same input style already exists: <xliff:g id="INPUT_STYLE_NAME" example="English (Dvorak)">%s</xliff:g>"</string>
+    <!-- Title of the settings for keypress vibration duration [CHAR LIMIT=35] -->
+    <string name="prefs_keypress_vibration_duration_settings">Keypress vibration duration</string>
+    <!-- Title of the settings for keypress sound volume [CHAR LIMIT=35] -->
+    <string name="prefs_keypress_sound_volume_settings">Keypress sound volume</string>
+    <!-- Title of the settings for key long press delay [CHAR LIMIT=35] -->
+    <string name="prefs_key_longpress_timeout_settings">Key long press delay</string>
+    <!-- Title of the settings for enabling Emoji palette triggered by the Alt key on physical keyboards [CHAR LIMIT=35] -->
+    <string name="prefs_enable_emoji_alt_physical_key">Emoji for physical keyboard</string>
+    <!-- Description of the settings for enabling Emoji palette triggered by the Alt key on physical keyboards [CHAR LIMIT=64] -->
+    <string name="prefs_enable_emoji_alt_physical_key_summary">Physical Alt key shows the emoji palette</string>
+    <!-- Title of the button to revert to the default value of the device in the settings dialog [CHAR LIMIT=15] -->
+    <string name="button_default">Default</string>
+    <!-- Title of the setup wizard welcome screen. [CHAR LIMT=40] -->
+    <string name="setup_welcome_title">"Welcome to <xliff:g id="APPLICATION_NAME" example="Android Keyboard">%s</xliff:g>"</string>
+    <!-- Additional title of the setup wizard welcome screen, just below the setup_welcome_title. [CHAR_LIMIT=64] -->
+    <string name="setup_welcome_additional_description">with Funny Mode - transform text into interesting characters</string>
+    <!-- The label of the button that starts the setup wizard. [CHAR_LIMIT=64] -->
+    <string name="setup_start_action">Get started</string>
+    <!-- The label of the button that navigates the user to the next step of the setup wizard. [CHAR_LIMIT=64] -->
+    <string name="setup_next_action">Next step</string>
+    <!-- Title of the setup wizard. [CHAR LIMT=40] -->
+    <string name="setup_steps_title">"Setting up <xliff:g id="APPLICATION_NAME" example="Android Keyboard">%s</xliff:g>"</string>
+    <!-- Ordinal number of the 1st step in the setup wizard. [CHAR LIMIT=5] -->
+    <string name="setup_step1_bullet" translatable="false">1</string>
+    <!-- Title of the 1st step in the setup wizard. [CHAR LIMIT=64] -->
+    <string name="setup_step1_title">"Enable <xliff:g id="APPLICATION_NAME" example="Android Keyboard">%s</xliff:g>"</string>
+    <!-- Detailed instruction of the 1st step in the setup wizard. [CHAR LIMIT=120] -->
+    <string name="setup_step1_instruction">"Enable CMkey in Languages &amp; input settings to start using it.\nNote: The next security warning is the system's default message for every new keyboard. The T2D Team is 100%% committed to never collecting your personal data."</string>
+    <!-- Detailed instruction of the already finished 1st step in the setup wizard. [CHAR LIMIT=120] -->
+    <string name="setup_step1_finished_instruction">"<xliff:g id="APPLICATION_NAME" example="Android Keyboard">%s</xliff:g> is already enabled in your Languages &amp; input settings, so this step is done. On to the next one!"</string>
+    <!-- The label of the button that triggers the Languages & input settings in order to enable the keyboard. [CHAR_LIMIT=64] -->
+    <string name="setup_step1_action">Enable in Settings</string>
+    <!-- Ordinal number of the 2nd step in the setup wizard. [CHAR LIMIT=5] -->
+    <string name="setup_step2_bullet" translatable="false">2</string>
+    <!-- Title of the 2nd step in the setup wizard. [CHAR LIMIT=64] -->
+    <string name="setup_step2_title">"Switch to <xliff:g id="APPLICATION_NAME" example="Android Keyboard">%s</xliff:g>"</string>
+    <!-- Detailed instruction of the 2nd step in the setup wizard. [CHAR LIMIT=120] -->
+    <string name="setup_step2_instruction">"Next, select \"<xliff:g id="APPLICATION_NAME" example="Android Keyboard">%s</xliff:g>\" as your active text-input method."</string>
+    <!-- The label of the button that triggers the choose input method dialog in order to select the keyboard. [CHAR_LIMIT=64] -->
+    <string name="setup_step2_action">Switch input methods</string>
+    <!-- Ordinal number of the 3rd step in the setup wizard. [CHAR LIMIT=5] -->
+    <string name="setup_step3_bullet" translatable="false">3</string>
+    <!-- Title of the 3rd step in the setup wizard. [CHAR LIMIT=64] -->
+    <string name="setup_step3_title">"Congratulations, you're all set!"</string>
+    <!-- Detailed instruction of the 3rd step in the setup wizard. [CHAR LIMIT=120] -->
+    <string name="setup_step3_instruction">Now you can type in all your favorite apps with <xliff:g id="APPLICATION_NAME" example="Android Keyboard">%s</xliff:g>.</string>
+    <!-- The label of the button that triggers the screen for configuaring additional languages of the keyboard. [CHAR_LIMIT=64] -->
+    <string name="setup_step3_action">Configure additional languages</string>
+    <!-- Ordinal number of the 4th step in the setup wizard. [CHAR LIMIT=5] -->
+    <string name="setup_step4_bullet" translatable="false">4</string>
+    <!-- Title of the 4th step in the setup wizard. [CHAR LIMIT=64] -->
+    <string name="setup_step4_title">IMPORTANT</string>
+    <!-- Detailed instruction of the 4th step in the setup wizard. [CHAR LIMIT=200] -->
+    <string name="setup_step4_instruction">Text made from special characters will be flagged as misspelled. If the red underlines bother you, open Settings, search for \"Spell check\", and turn it off.</string>
+    <!-- The label of the button that opens system settings to turn off spell check. [CHAR_LIMIT=64] -->
+    <string name="setup_step4_action">Open Settings</string>
+    <!-- The label of the button that finishes the setup wizard. [CHAR_LIMIT=64] -->
+    <string name="setup_finish_action">Finished</string>
+
+    <!-- CMkey: Y-Lite promo panel on the setup screens -->
+    <string name="promo_ylite_title">Discover the Y-Lite browser</string>
+    <string name="promo_ylite_desc">Play music and video even with the screen off. Block ads, watch in PiP, switch DNS to 1.1.1.1 with one tap, and use separate sessions for multiple accounts. Customize the interface. Lightweight and private. From the same developer as CMkey.</string>
+    <string name="settings_ylite_promo_title">Coming soon</string>
+    <string name="settings_ylite_promo_desc">Y-Lite browser: ad blocking, PiP, background audio, one-tap 1.1.1.1 DNS, and separate sessions for multiple accounts.</string>
+    <string name="settings_ylite_promo_image_description">Y-Lite homepage interface</string>
+    <!-- CMkey: upcoming update notice on step 3 -->
+    <string name="promo_update_title">Coming soon</string>
+    <string name="promo_update_desc">Funny Mode will have more options</string>
+    <string name="promo_update_desc_2">in the next version - 30.4.75</string>
+    <string name="promo_update_watch_ad">Watch an ad to support us</string>
+    <string name="promo_update_dismiss">OK bro</string>
+    <!-- CMkey: after finishing the rewarded ad -->
+    <string name="promo_reward_thanks">Thank you! Now go have fun typing away!</string>
+    <string name="promo_reward_ok">OK</string>
+    <!-- CMkey: hint on setup step 3 about the translation feature -->
+    <string name="setup_translate_hint">This app supports English-Vietnamese translation in the Settings menu, by the way.</string>
+    <!-- CMkey: Premium section in Settings -->
+    <string name="settings_premium">Premium</string>
+    <string name="premium_custom_chars">Customization</string>
+    <string name="premium_custom_chars_summary">More choices for you</string>
+    <string name="character_preset_default_1">Default 1</string>
+    <string name="character_preset_default_2">Default 2</string>
+    <string name="premium_coming_soon">Coming soon</string>
+    <string name="premium_translation">Translation</string>
+    <string name="premium_funny_mode">Funny Mode</string>
+    <string name="premium_first_use_title">Premium feature</string>
+    <string name="premium_first_use_message">This is a Premium feature. Free Trial %1$s.
+If it helps you, watch an ad every %2$s to activate it again.
+Or buy Lifetime.</string>
+    <string name="premium_trial_button">Agree</string>
+    <string name="premium_support_button">Buy lifetime now</string>
+    <string name="premium_not_now_button">Later</string>
+    <string name="premium_feature_gate_message">This is a Premium feature. Watch one short ad to unlock it for %2$d days (once every %2$d days), or buy lifetime for %1$s to support our team.</string>
+    <string name="premium_feature_buy_only_message">This is a Premium feature. Buy lifetime for %1$s to support our team.</string>
+    <string name="premium_ad_gate_message">Watch one short ad to unlock this Premium feature for %1$d days (once every %1$d days).</string>
+    <string name="premium_ad_not_ready">The ad isn\'t ready yet. Please try again in a moment.</string>
+    <string name="premium_ad_loading">Loading ad, please wait…</string>
+    <string name="premium_buy_gate_message">This is a Premium feature.
+Watch one short ad to use it for %2$d days (once every %2$d days) — or buy lifetime for %1$s to support our team.</string>
+    <string name="premium_buy_only_gate_message">This is a Premium feature.
+Buy lifetime for %1$s to support our team.</string>
+    <string name="premium_buy_button">Unlock forever %1$s</string>
+    <string name="premium_watch_ad_button">Watch ad (%1$s)</string>
+    <string name="premium_buy_unavailable_message">Purchase is not available right now. Please check your connection and try again.</string>
+    <string name="translate_source_auto">Auto-detect</string>
+    <string name="translate_source_auto_hint">Auto-detect → %1$s...</string>
+    <!-- Centred paywall popup -->
+    <string name="premium_paywall_title">Your Premium access has expired</string>
+    <string name="premium_paywall_subtitle">Choose an option below to keep using Translation and Funny Mode without interruption.</string>
+    <string name="premium_paywall_trial_title">CMkey Premium</string>
+    <string name="premium_paywall_trial_line_1">This is a Premium feature, Free Trial %1$s.</string>
+    <string name="premium_paywall_trial_line_2">If it helps you, watch an ad every %1$s to activate it again.</string>
+    <string name="premium_paywall_trial_line_3">Or buy Lifetime.</string>
+    <string name="premium_paywall_trial_accept">Agree</string>
+    <string name="premium_paywall_support_title">Thank you for continuing to use the app.</string>
+    <string name="premium_paywall_support_message">Please support the development team a little.</string>
+    <string name="premium_paywall_buy_loading">Buy Lifetime</string>
+    <string name="premium_paywall_buy">Buy Lifetime • %1$s</string>
+    <string name="premium_paywall_buy_note">One-time payment • Unlocked forever • No ads</string>
+    <string name="premium_paywall_ad">Watch ad (unlock %1$s)</string>
+    <string name="premium_watch_ad_title">Watch ad</string>
+    <string name="premium_paywall_ad_duration">(Unlock %1$s)</string>
+    <string name="premium_paywall_ad_loading">Loading ad…</string>
+    <string name="premium_paywall_restore">Restore purchases</string>
+    <string name="premium_paywall_restoring">Restoring purchases…</string>
+    <string name="premium_restore_checking">Checking purchases on Google Play…</string>
+    <string name="premium_paywall_later">Later</string>
+    <string name="premium_paywall_close_desc">Close</string>
+    <string name="premium_paywall_ad_failed">Couldn\'t load the ad. Please check your connection and try again.</string>
+    <string name="premium_paywall_watch_full_ad">Watch the whole ad to unlock the current reward duration</string>
+    <string name="premium_paywall_unlocked">Unlocked free for the current reward duration!</string>
+    <string name="premium_paywall_purchase_ok">Lifetime purchase successful! Thank you for supporting CMkey</string>
+    <string name="premium_paywall_pending">Your payment is waiting for Google Play confirmation. Lifetime will activate automatically once it completes.</string>
+    <string name="premium_paywall_restored">Lifetime restored!</string>
+    <string name="premium_paywall_restore_none">No Lifetime purchase found on this Google Play account.</string>
+    <string name="premium_paywall_restore_error">Couldn\'t connect to Google Play Store. Check your network and Play Store sign-in.</string>
+    <string name="premium_paywall_error">Something went wrong (%1$s). Please try again.</string>
+    <!-- Option to show setup wizard icon. [CHAR LIMIT=30]-->
+    <string name="show_setup_wizard_icon">Show app icon</string>
+    <!-- Description for the option to show setup wizard application icon of this IME in the laucher. [CHAR_LIMIT=65] -->
+    <string name="show_setup_wizard_icon_summary">Display application icon in the launcher</string>
+    <!-- The dictionary provider application name. Visible in Settings/Applications/Manage applications. -->
+    <string name="app_name">Dictionary Provider</string>
+    <!-- The dictionary provider ContentProvider name. Visible in Settings/Applications/Running services. -->
+    <string name="dictionary_provider_name">Dictionary Provider</string>
+    <!-- The dictionary provider Service name. Visible in Settings/Applications/Running services. -->
+    <string name="dictionary_service_name">Dictionary Service</string>
+    <!-- Downloadable dictionaries will get update information through the network. This describes the associated download. -->
+    <string name="download_description">Dictionary update information</string>
+    <!-- Title and summary of the dictionary settings screen -->
+    <string name="dictionary_settings_title">Add-on dictionaries</string>
+    <!-- Title for the prompt dialog which informs the user that a dictionary is available for the current language and asks to decide whether to download it over 3g -->
+    <string name="dictionary_settings_summary">Settings for dictionaries</string>
+    <!-- Name of the user dictionaries settings category -->
+    <string name="user_dictionaries">User dictionaries</string>
+    <!-- Name for the "user dictionary" preference item when there is only one -->
+    <string name="default_user_dict_pref_name">User dictionary</string>
+    <!-- Message about some dictionary indicating it can be downloaded, but hasn't been yet -->
+    <string name="dictionary_available">Dictionary available</string>
+    <!-- Message about some dictionary indicating it is downloading and should be available soon -->
+    <string name="dictionary_downloading">Currently downloading</string>
+    <!-- Message about some dictionary indicating it is already installed -->
+    <string name="dictionary_installed">Installed</string>
+    <!-- Message about some dictionary indicating the file is installed, but the dictionary is disabled -->
+    <string name="dictionary_disabled">Installed, disabled</string>
+    <!-- Message to display in the dictionaries setting screen when some error prevented us to list installed dictionaries [CHAR LIMIT=20] -->
+    <string name="cannot_connect_to_dict_service">Problem connecting to dictionary service</string>
+    <!-- Message to display in the dictionaries setting screen when we found that no dictionaries are available [CHAR LIMIT=20]-->
+    <string name="no_dictionaries_available">No dictionaries available</string>
+    <!-- Title of the options to press to refresh the list (as in, check for updates now) [CHAR_LIMIT=50] -->
+    <string name="check_for_updates_now">Refresh</string>
+    <!-- Hint to tell when the data was last updated. Usage : "Last updated [date]", may contain a : or so. [CHAR LIMIT=45] -->
+    <string name="last_update">Last updated</string>
+    <!-- Message to display in a dialog box while we are actively updating the word list [CHAR LIMIT=60] -->
+    <string name="message_updating">Checking for updates</string>
+    <!-- Message to display while the add-on dictionary list is updating [no space constraints on this, there is plenty of space but shorter is better because it's only on the screen for a second] -->
+    <string name="message_loading">Loading…</string>
+    <!-- String to explain this dictionary is the main dictionary for this language [CHAR_LIMIT=30] -->
+    <string name="main_dict_description">Main dictionary</string>
+    <!-- Standard message to dismiss a dialog box -->
+    <string name="cancel">Cancel</string>
+    <!-- Title of the button in a dialog box. The button takes the user to the keyboard settings. [CHAR LIMIT=15] -->
+    <string name="go_to_settings">Settings</string>
+    <!-- Action to download and install a dictionary [CHAR_LIMIT=15] -->
+    <string name="install_dict">Install</string>
+    <!-- Action to cancel the ongoing download of a dictionary file [CHAR_LIMIT=25] -->
+    <string name="cancel_download_dict">Cancel</string>
+    <!-- Action to delete a dictionary file [CHAR_LIMIT=15] -->
+    <string name="delete_dict">Delete</string>
+    <!-- Version text [CHAR LIMIT=30]-->
+    <string name="version_text">Version <xliff:g id="VERSION_NUMBER" example="1.0.1864.643521">%1$s</xliff:g></string>
+    <!-- User dictionary settings -->
+    <!-- User dictionary settings.  The summary of the listem item to go into the User dictionary settings screen. -->
+    <string name="user_dict_settings_summary" translatable="false">""</string>
+    <!-- User dictionary settings. The title of the menu item to add a new word to the user dictionary. -->
+    <!-- This resource is corresponding to  msgid="4056762757149923551" -->
+    <string name="user_dict_settings_add_menu_title">Add</string>
+    <!-- User dictionary settings. The title of the dialog to add a new word to the user dictionary. [CHAR LIMIT=25] -->
+    <!-- This resource is corresponding to msgid="4702613990174126482" -->
+    <string name="user_dict_settings_add_dialog_title">Add to dictionary</string>
+    <!-- User dictionary settings. The title of the screen to add/edit a new word to the user dictionary; it describes the phrase that will be added to the user dictionary. [CHAR LIMIT=25] -->
+    <!-- This resource is corresponding to msgid="742580720124344291" -->
+    <string name="user_dict_settings_add_screen_title">Phrase</string>
+    <!-- User dictionary settings. Text on the dialog button to pop more options for adding a word. [CHAR LIMIT=16] -->
+    <!-- This resource is corresponding to msgid="8848798370746019825" -->
+    <string name="user_dict_settings_add_dialog_more_options">More options</string>
+    <!-- User dictionary settings. Text on the dialog button mask advanced options. [CHAR LIMIT=15] -->
+    <!-- This resource is corresponding to msgid="2441785268726036101" -->
+    <string name="user_dict_settings_add_dialog_less_options">Less options</string>
+    <!-- User dictionary settings. Text on the dialog button to confirm adding a word. [CHAR LIMIT=15] -->
+    <!-- This resource is corresponding to msgid="6225823625332416144" -->
+    <string name="user_dict_settings_add_dialog_confirm">OK</string>
+    <!-- User dictionary settings. Label to put before the word field (that's the word that will actually be added to the user dictionary when OK is pressed). [CHAR LIMIT=20] -->
+    <!-- This resource is corresponding to msgid="7868879174905963135" -->
+    <string name="user_dict_settings_add_word_option_name">Word:</string>
+    <!-- User dictionary settings. Label to put before the shortcut field (once a shortcut is registered, the user can type the shortcut and get the word it points to in the suggestions). [CHAR LIMIT=20] -->
+    <!-- This resource is corresponding to msgid="660089258866063925" -->
+    <string name="user_dict_settings_add_shortcut_option_name">Shortcut:</string>
+    <!-- User dictionary settings. Label to put before the language field. [CHAR LIMIT=20] -->
+    <!-- This resource is corresponding to msgid="5696358317061318532" -->
+    <string name="user_dict_settings_add_locale_option_name">Language:</string>
+    <!-- User dictionary settings. Hint for the text field to type the word to add to the user dictionary. [CHAR LIMIT=35] -->
+    <!-- This resource is corresponding to msgid="5725254076556821247" -->
+    <string name="user_dict_settings_add_word_hint">Type a word</string>
+    <!-- User dictionary settings. Hint for the text field to type the optional shortcut to add to the user dictionary. [CHAR LIMIT=35] -->
+    <!-- This resource is corresponding to msgid="7333763456561873445" -->
+    <string name="user_dict_settings_add_shortcut_hint">Optional shortcut</string>
+    <!-- User dictionary settings. The title of the dialog to edit an existing word in the user dictionary. -->
+    <!-- This resource is corresponding to msgid="8967476444840548674" -->
+    <string name="user_dict_settings_edit_dialog_title">Edit word</string>
+    <!-- User dictionary settings. The title of the context menu item to edit the current word -->
+    <!-- This resource is corresponding to msgid="2210564879320004837" -->
+    <string name="user_dict_settings_context_menu_edit_title">Edit</string>
+    <!-- User dictionary settings. The title of the context menu item to delete the current word -->
+    <!-- This resource is corresponding to msgid="9140703913776549054" -->
+    <string name="user_dict_settings_context_menu_delete_title">Delete</string>
+    <!-- User dictionary settings. The text to show when there are no user-defined words in the dictionary  [CHAR LIMIT=200] -->
+    <!-- This resource is corresponding to msgid="8165273379942105271" -->
+    <string name="user_dict_settings_empty_text">You don\'t have any words in the user dictionary. To add a word, tap the Add (+) button.</string>
+    <!-- User dictionary settings. The list item to choose to insert a word into the user dictionary for all languages -->
+    <!-- This resource is corresponding to msgid="6742000040975959247" -->
+    <string name="user_dict_settings_all_languages">For all languages</string>
+    <!-- User dictionary settings. The text to show for the option that shows the entire list of supported locales to choose one [CHAR LIMIT=30] -->
+    <!-- This resource is corresponding to msgid="7316375944684977910" -->
+    <string name="user_dict_settings_more_languages">More languages…</string>
+    <!-- User dictionary settings. Label to delete an entry in the user dictionary [CHAR LIMIT=30]
+         This resource is copied from packages/apps/Settings/res/values/strings.xml -->
+    <!-- This resource is corresponding to msgid="4219243412325163003" -->
+    <string name="user_dict_settings_delete">Delete</string>
+    <!-- User dictionary settings. Index of the user dictionary [CHAR LIMIT=30]
+         This resource is copied from packages/apps/Settings/res/values/strings.xml -->
+    <!-- This resource is corresponding to msgid="5433275485499039199" -->
+    <string name="user_dict_fast_scroll_alphabet">\u0020ABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
+    <!-- Option for choosing theme family [CHAR LIMIT=33] -->
+    <string name="theme_family">Theme family</string>
+    <!-- Option for choosing theme family variant [CHAR LIMIT=33] -->
+    <string name="theme_variant">Theme variant</string>
+    <!-- Option for choosing whether we use a theme that provides borders to keys [CHAR LIMIT=33] -->
+    <string name="key_borders">Key borders</string>
+    <!-- Option for choosing auto day/night theme switch [CHAR LIMIT=33] -->
+    <string name="day_night_mode">Auto day/night mode</string>
+    <!-- Description for "day_night_mode" option. -->
+    <string name="day_night_mode_summary">Appearance will follow system settings</string>
+    <!-- Option for enabling AMOLED mode [CHAR LIMIT=33] -->
+    <string name="amoled_mode">Deep black backgrounds</string>
+    <!-- Description indicating amoled mode can lower power usage depending on the screen of the device. -->
+    <string name="amoled_mode_summary">Can reduce power usage depending on the device\'s screen technology</string>
+    <string name="contact_title">Contact</string>
+    <string name="contact_email">cmkey.t2d@gmail.com</string>
+    <string name="disclaimer_text">This app is created for entertainment purposes.\nThe T2D Team is not responsible for any behavior\nthat abuses the product for unlawful purposes.</string>
+
+    <!-- CMkey: About screen -->
+    <string name="about_title">About</string>
+    <string name="about_version">Version %s</string>
+    <string name="about_copyright">© 2026 T2D Team. All rights reserved.\nBased on OpenBoard (Apache License 2.0).</string>
+    <string name="about_contact_label">Contact</string>
+    <string name="about_terms">Terms of Service</string>
+    <string name="about_privacy">Privacy Policy</string>
+    <string name="about_terms_content">Terms of Service\n\nLast updated: 2025\n\n1. Acceptance\nBy installing and using CMkey (\"the app\"), you agree to these Terms of Service. If you do not agree, please uninstall the app.\n\n2. License to use\nCMkey is provided free of charge for personal, non-commercial use. The app is built on the open-source OpenBoard project and distributed under the Apache License 2.0. You may not resell the app or claim it as your own work.\n\n3. Intended use\nThe app is a keyboard with entertainment-oriented features (Funny Mode, translation, and more). It is provided \"as is\" for everyday typing. You are responsible for how you use the text you enter.\n\n4. Acceptable use\nYou agree not to use the app for any unlawful purpose, to harass others, or to violate the rights of any third party. The T2D Team is not responsible for content you create or send using the keyboard.\n\n5. Premium features\nSome features (such as translation) may require watching a short advertisement to unlock for a limited period. Availability of ads and features may change without notice.\n\n6. Disclaimer of warranty\nThe app is provided without warranty of any kind. We do not guarantee it will be error-free, uninterrupted, or fit for a particular purpose.\n\n7. Limitation of liability\nTo the maximum extent permitted by law, the T2D Team is not liable for any damages arising from your use of the app.\n\n8. Changes\nWe may update these terms from time to time. Continued use of the app after changes means you accept the updated terms.\n\n9. Contact\nFor questions, contact us at cmkey.t2d@gmail.com.</string>
+    <string name="about_privacy_content">Privacy Policy\n\nLast updated: 2025\n\nYour privacy matters to us. This policy explains what the CMkey keyboard does and does not do with your data.\n\n1. Typing data stays on your device\nCMkey does NOT collect, store, or transmit the text you type. Keystrokes are processed locally on your device only, to provide typing, suggestions, and features you enable. We do not log your passwords, messages, or any personal content.\n\n2. No personal account\nThe app does not require you to create an account or provide personal information such as your name, phone number, or email to function.\n\n3. Translation feature\nIf you enable the English-Vietnamese translation feature, the text you choose to translate is processed to produce a translation. A language model (~55MB) is downloaded to your device so translation can run locally. Only the text you explicitly submit for translation is processed for that purpose.\n\n4. Advertisements\nThe app may display ads through Google AdMob to support development. AdMob may collect device identifiers and usage data according to Google\'s own privacy policy. Please review Google\'s policy for details on ad personalization.\n\n5. Permissions\nThe app requests only the permissions required for a keyboard to function. It does not access your contacts, location, camera, or microphone unless you explicitly use a feature that needs them (for example, voice input).\n\n6. Children\nThe app is not directed at children and does not knowingly collect data from children.\n\n7. Changes\nWe may update this policy. Any changes will be reflected in this screen.\n\n8. Contact\nFor privacy questions, contact us at cmkey.t2d@gmail.com.</string>
+
+</resources>

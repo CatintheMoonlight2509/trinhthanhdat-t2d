@@ -1,0 +1,3217 @@
+﻿<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMkey v2.9.45</title>
+  <script>
+    /* Định nghĩa sớm fallback logo trước khi DOM parse thẻ <img> để tránh ReferenceError */
+    window.FALLBACK_LOGO_SVG = `
+      <svg viewBox="0 0 32 32" width="70%" height="70%" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="6" width="26" height="20" rx="5" stroke="#ffffff" stroke-width="2.4"/>
+        <path d="M13.5 12.2A4.4 4.4 0 1 0 13.5 19.8" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M17.2 19.8V12.2L20.5 16.4L23.8 12.2V19.8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+    window.renderFallbackLogo = function (container) {
+      if (container) container.innerHTML = window.FALLBACK_LOGO_SVG;
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       1. BIẾN MÀU CHỦ ĐẠO & THEME SÁNG / TỐI (100% CSS THUẦN - CHẠY OFFLINE)
+       ========================================================================= */
+    :root {
+      --accent: #7C3AED;
+      --accent-hover: #6D28D9;
+      --accent-soft: rgba(124, 58, 237, 0.11);
+      --accent-border: rgba(124, 58, 237, 0.36);
+      --accent-glow: rgba(124, 58, 237, 0.32);
+
+      --accent-dark: #A78BFA;
+      --accent-dark-hover: #C4B5FD;
+      --accent-dark-soft: rgba(167, 139, 250, 0.18);
+      --accent-dark-border: rgba(167, 139, 250, 0.45);
+
+      --accent-ui: var(--accent);
+      --accent-ui-hover: var(--accent-hover);
+      --accent-ui-soft: var(--accent-soft);
+      --accent-ui-border: var(--accent-border);
+      --accent-ui-contrast: #FFFFFF;
+
+      --bg-canvas: #eef1f7;
+      --bg-window: #f6f7fb;
+      --bg-titlebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-muted: #f2f4f9;
+      --bg-input: #ffffff;
+      --bg-hover: rgba(15, 23, 42, 0.055);
+      --bg-flyout: #ffffff;
+      --bg-footer: #f1f3f8;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-input: rgba(15, 23, 42, 0.16);
+
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-title: #991b1b;
+      --danger-text: #7f1d1d;
+
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-title: #78350f;
+      --warn-text: #92400e;
+
+      --shadow-window: 0 18px 46px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      --shadow-flyout: 0 14px 34px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.09);
+      --radius-window: 12px;
+    }
+
+    html.dark {
+      --accent-ui: var(--accent-dark);
+      --accent-ui-hover: var(--accent-dark-hover);
+      --accent-ui-soft: var(--accent-dark-soft);
+      --accent-ui-border: var(--accent-dark-border);
+      --accent-ui-contrast: #0f172a;
+
+      --bg-canvas: #11131b;
+      --bg-window: #1c1f2b;
+      --bg-titlebar: #232736;
+      --bg-card: #242838;
+      --bg-card-muted: #181b26;
+      --bg-input: #171a24;
+      --bg-hover: rgba(255, 255, 255, 0.075);
+      --bg-flyout: #262a3b;
+      --bg-footer: #181b25;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --border-subtle: rgba(255, 255, 255, 0.085);
+      --border-input: rgba(255, 255, 255, 0.16);
+
+      --danger-bg: rgba(239, 68, 68, 0.13);
+      --danger-border: rgba(248, 113, 113, 0.34);
+      --danger-title: #fca5a5;
+      --danger-text: #fecaca;
+
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.36);
+      --warn-title: #fde68a;
+      --warn-text: #fef3c7;
+
+      --shadow-window: 0 22px 54px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      --shadow-flyout: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    /* =========================================================================
+       2. RESET & LAYOUT KHUNG CỬA SỔ WEBVIEW2
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    button:focus { outline: none; }
+    button:focus-visible {
+      outline: 2px solid var(--accent-ui);
+      outline-offset: 1px;
+    }
+
+    .hidden { display: none !important; }
+    .select-text { user-select: text; }
+    .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .font-mono {
+      font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+    }
+
+    .viewport-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .app-window {
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      max-height: 518px;
+      background-color: var(--bg-window);
+      border-radius: var(--radius-window);
+      box-shadow: var(--shadow-window);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: max-width 0.2s ease, max-height 0.2s ease;
+    }
+
+    .app-window.is-compact {
+      max-width: 390px;
+      height: auto;
+      max-height: none;
+    }
+
+    @media (max-width: 544px) {
+      .viewport-shell {
+        padding: 0;
+        align-items: flex-start;
+      }
+      .app-window {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .app-window.is-compact {
+        max-width: 100%;
+        height: auto;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    .win-scroll {
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .win-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .win-scroll::-webkit-scrollbar-track { background: transparent; }
+    .win-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.3);
+      border-radius: 999px;
+    }
+    .win-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.52);
+    }
+
+    /* =========================================================================
+       3. THANH TIÊU ĐỀ & THANH CHỌN MÀU + NGÔN NGỮ CỬA SỔ
+       ========================================================================= */
+    .titlebar {
+      height: 44px;
+      padding: 0 8px 0 14px;
+      background-color: var(--bg-titlebar);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      cursor: default;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .title-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .icon-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .icon-btn.close-btn:hover {
+      background-color: #c42b1c;
+      color: #ffffff;
+    }
+
+    .compact-btn {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .compact-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .title-divider {
+      width: 1px;
+      height: 14px;
+      background-color: var(--border-subtle);
+      margin: 0 2px;
+    }
+
+    /* Thanh màu chủ đạo & Ngôn ngữ cửa sổ */
+    .accent-bar {
+      min-height: 36px;
+      padding: 5px 14px;
+      background-color: var(--bg-card-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .accent-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .accent-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .swatch-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-btn {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      flex-shrink: 0;
+    }
+    .swatch-btn:hover { transform: scale(1.14); }
+    .swatch-btn.active {
+      box-shadow: 0 0 0 2px var(--bg-card-muted), 0 0 0 3.8px var(--accent-ui);
+    }
+
+    .swatch-custom {
+      position: relative;
+      background: conic-gradient(#ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ec4899, #ef4444);
+      border: 1px solid var(--border-input);
+      overflow: hidden;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .swatch-custom input[type="color"] {
+      position: absolute;
+      inset: -4px;
+      width: 24px;
+      height: 24px;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Dropdown chọn Ngôn ngữ cửa sổ */
+    .ui-lang-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .ui-lang-btn {
+      height: 25px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+    .ui-lang-btn:hover,
+    .ui-lang-btn.open {
+      border-color: var(--accent-ui-border);
+      color: var(--text-primary);
+    }
+
+    .ui-lang-menu {
+      position: absolute;
+      top: calc(100% + 5px);
+      right: 0;
+      z-index: 120;
+      width: 160px;
+      padding: 5px;
+      border-radius: 9px;
+      background-color: var(--bg-flyout);
+      box-shadow: var(--shadow-flyout);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-height: 240px;
+    }
+
+    .ui-lang-item {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+    .ui-lang-item:hover { background-color: var(--bg-hover); }
+    .ui-lang-item.active {
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       4. BANNER XUNG ĐỘT BỘ GÕ (ẨN MẶC ĐỊNH - CHỈ HIỆN KHI NATIVE GỌI)
+       ========================================================================= */
+    .conflict-banner {
+      margin: 10px 14px 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .conflict-title { font-size: 12px; font-weight: 700; color: var(--warn-title); }
+    .conflict-desc { font-size: 11px; color: var(--warn-text); margin-top: 2px; }
+    .conflict-actions { display: flex; gap: 6px; margin-top: 8px; }
+
+    /* =========================================================================
+       5. THANH 4 TAB CĂN ĐỀU HAI MÉP & NỘI DUNG
+       ========================================================================= */
+    .tabs-nav {
+      padding: 4px 20px 0;
+      background-color: var(--bg-titlebar);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 9px 4px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: color 0.14s ease;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      color: var(--accent-ui);
+      font-weight: 700;
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 999px;
+      background-color: var(--accent-ui);
+    }
+
+    .funny-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #e879f9;
+      box-shadow: 0 0 7px rgba(232, 121, 249, 0.9);
+      display: inline-block;
+    }
+
+    .content-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 12px 14px;
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       6. THẺ CARD, CÔNG TẮC, NÚT BẤM & INPUT
+       ========================================================================= */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .card.accent-card {
+      background-color: var(--accent-ui-soft);
+      border-color: var(--accent-ui-border);
+    }
+    .card-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-ui);
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .row-gap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .item-sub, .hint-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-subtle);
+      width: 100%;
+    }
+
+    .lang-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease;
+    }
+    .lang-badge.is-en {
+      background-color: #64748b;
+    }
+
+    .hero-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background-color: var(--bg-card-muted);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .hero-icon-box.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.14s ease, background-color 0.14s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-sm {
+      height: 25px;
+      padding: 0 9px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+    .btn-primary {
+      background-color: var(--accent-ui);
+      color: var(--accent-ui-contrast);
+    }
+    .btn-primary:hover { background-color: var(--accent-ui-hover); }
+    .btn-soft {
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+    }
+    .btn-soft:hover { opacity: 0.85; }
+    .btn-ghost {
+      background-color: var(--bg-hover);
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover { color: var(--text-primary); }
+    .btn-danger-soft {
+      background-color: rgba(239, 68, 68, 0.12);
+      color: #dc2626;
+    }
+    html.dark .btn-danger-soft { color: #f87171; }
+    .btn-warn {
+      background-color: #d97706;
+      color: #ffffff;
+    }
+    .btn-warn:hover { background-color: #b45309; }
+
+    /* Segmented Telex / VNI */
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 9px;
+      background-color: var(--bg-card-muted);
+    }
+    .method-btn {
+      padding: 8px 11px;
+      border-radius: 7px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.14s ease;
+    }
+    .method-btn:hover { color: var(--text-primary); }
+    .method-btn.active {
+      background-color: var(--bg-card);
+      color: var(--accent-ui);
+      border-color: var(--accent-ui-border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .method-name { font-size: 13px; font-weight: 700; }
+    .method-sub { font-size: 10.5px; opacity: 0.78; margin-top: 1px; }
+    .method-check { font-size: 12px; font-weight: 800; opacity: 0; }
+    .method-btn.active .method-check { opacity: 1; }
+
+    /* Nhãn hiển thị phím tắt cố định (chỉ đọc) */
+    .hotkey-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 29px;
+      min-width: 128px;
+      padding: 0 11px;
+      border-radius: 6px;
+      background-color: var(--bg-card-muted);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-ui);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      flex-shrink: 0;
+    }
+
+    /* Fluent Switch */
+    .fluent-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .fluent-switch input { opacity: 0; width: 0; height: 0; }
+    .fluent-slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-card-muted);
+      transition: all 0.18s ease;
+    }
+    .fluent-slider::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      left: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background-color: var(--text-muted);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+    .fluent-switch input:checked + .fluent-slider {
+      background-color: var(--accent-ui);
+      border-color: var(--accent-ui);
+    }
+    .fluent-switch input:checked + .fluent-slider::before {
+      transform: translate(18px, -50%);
+      background-color: var(--accent-ui-contrast);
+    }
+
+    /* Radio option card */
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .option-card.active {
+      background-color: var(--accent-ui-soft);
+      border-color: var(--accent-ui-border);
+    }
+    .option-card input[type="radio"] {
+      margin-top: 2px;
+      accent-color: var(--accent-ui);
+      flex-shrink: 0;
+    }
+
+    /* Thẻ lõi dịch thuật mẹ - con (gộp chung 1 khối, không tách rời hay lặp tiêu đề) */
+    .engine-card-group {
+      flex-direction: column;
+      gap: 0;
+      padding: 0;
+      cursor: default;
+      overflow: hidden;
+    }
+    .engine-card-head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 10px;
+      cursor: pointer;
+    }
+    .engine-card-drawer {
+      width: 100%;
+      padding: 8px 10px 9px 31px;
+      border-top: 1px dashed var(--accent-ui-border);
+      background-color: rgba(255, 255, 255, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    html.dark .engine-card-drawer {
+      background-color: rgba(15, 23, 42, 0.28);
+    }
+
+    .basic-lang-status {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-ui);
+      margin-top: 1px;
+      transition: color 0.14s ease;
+    }
+    .basic-lang-status.is-en {
+      color: var(--text-muted);
+    }
+
+    .badge-green {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      background-color: rgba(16, 185, 129, 0.16);
+      color: #059669;
+    }
+    html.dark .badge-green { color: #34d399; }
+
+    .pill {
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      background-color: var(--bg-hover);
+      color: var(--text-secondary);
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .text-input { height: 32px; }
+    .text-area { resize: none; line-height: 1.5; }
+    .text-input:focus, .text-area:focus {
+      border-color: var(--accent-ui);
+      box-shadow: 0 0 0 2.5px var(--accent-ui-soft);
+    }
+
+    .funny-result-box {
+      padding: 9px 10px;
+      border-radius: 8px;
+      background-color: var(--accent-ui-soft);
+      border: 1px solid var(--accent-ui-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .funny-output-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-word;
+      min-height: 28px;
+    }
+
+    /* Language Selector Row */
+    .lang-selector-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .lang-col {
+      flex: 1;
+      min-width: 0;
+    }
+    .lang-col-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .lang-trigger {
+      width: 100%;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .lang-trigger:hover { border-color: var(--accent-ui); }
+
+    .swap-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background-color: var(--bg-hover);
+      color: var(--accent-ui);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .swap-btn:hover { background-color: var(--accent-ui-soft); }
+
+    /* Offline download card */
+    .offline-box {
+      padding: 10px;
+      border-radius: 8px;
+      background-color: var(--bg-card-muted);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--border-subtle);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-ui);
+      border-radius: 999px;
+      transition: width 0.14s ease;
+    }
+
+    .highlight-sub-box {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background-color: var(--bg-card-muted);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-ui-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: opacity 0.16s ease;
+    }
+
+    .highlight-mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .highlight-mode-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Tab Giới thiệu */
+    .about-logo-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 13px;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .about-logo-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .link-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-ui);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .link-btn:hover { opacity: 0.8; }
+
+    .disclaimer-box {
+      padding: 12px;
+      border-radius: 10px;
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .disclaimer-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--danger-title);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .disclaimer-text {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--danger-text);
+      line-height: 1.5;
+    }
+
+    .donate-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .donate-chip {
+      padding: 5px 9px;
+      border-radius: 7px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .donate-chip:hover { border-color: var(--accent-ui); }
+
+    /* =========================================================================
+       7. CHẾ ĐỘ THU GỌN (COMPACT MODE ~390PX — 3 THẺ GỌN ĐẸP) & FOOTER
+       ========================================================================= */
+    .compact-body {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .compact-body .card {
+      padding: 10px 12px;
+    }
+
+    .compact-lang-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--accent-ui);
+      transition: color 0.14s ease;
+    }
+    .compact-lang-name.is-en {
+      color: var(--text-muted);
+    }
+
+    .compact-translate-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .compact-seg {
+      display: flex;
+      padding: 3px;
+      border-radius: 7px;
+      background-color: var(--bg-card-muted);
+      gap: 3px;
+    }
+    .compact-seg button {
+      padding: 5px 11px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .compact-seg button.active {
+      background-color: var(--bg-card);
+      color: var(--accent-ui);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .app-footer {
+      height: 38px;
+      padding: 0 14px;
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: #10b981;
+      flex-shrink: 0;
+    }
+    .status-dot.is-funny {
+      background-color: #e879f9;
+      box-shadow: 0 0 7px rgba(232, 121, 249, 0.9);
+    }
+
+    .footer-link {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .footer-link:hover {
+      color: var(--accent-ui);
+      text-decoration: underline;
+    }
+
+    .footer-tray-btn {
+      height: 25px;
+      padding: 0 9px;
+      border-radius: 6px;
+      background-color: var(--accent-ui);
+      color: var(--accent-ui-contrast);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, transform 0.1s ease;
+      flex-shrink: 0;
+    }
+    .footer-tray-btn:hover {
+      background-color: var(--accent-ui-hover);
+    }
+    .footer-tray-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* =========================================================================
+       8. DROPDOWN TÌM KIẾM NGÔN NGỮ DỊCH & TOAST
+       ========================================================================= */
+    .lang-portal {
+      position: fixed;
+      z-index: 200;
+      width: 240px;
+      padding: 8px;
+      border-radius: 10px;
+      background-color: var(--bg-flyout);
+      box-shadow: var(--shadow-flyout);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lang-portal-list {
+      max-height: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .lang-option {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: left;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lang-option:hover { background-color: var(--bg-hover); }
+    .lang-option.active {
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 42px;
+      transform: translate(-50%, 10px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 300;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      max-width: calc(100% - 28px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html.dark .toast {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-shell">
+    <main id="appWindow" class="app-window" role="application" aria-label="CMkey v2.9.45">
+
+      <!-- ===================================================================== -->
+      <!-- 1. THANH TIÊU ĐỀ (LOGO + SÁNG/TỐI + THU GỌN + THU NHỎ + ĐÓNG)        -->
+      <!-- ===================================================================== -->
+      <header id="windowTitleBar" class="titlebar">
+        <div class="brand-group">
+          <div class="brand-logo-box" id="headerLogoSlot">
+            <img src="cmkey_logo.png" alt="CMkey" onerror="renderFallbackLogo(this.parentElement)" />
+          </div>
+          <span class="brand-title truncate">CMkey v2.9.45</span>
+        </div>
+
+        <div class="title-actions">
+          <button type="button" class="icon-btn" onclick="toggleTheme()" title="Sáng / Tối">
+            <svg id="iconSun" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+
+          <button type="button" id="btnCompactToggle" class="compact-btn" onclick="toggleCompactMode()" title="Thu gọn / Mở rộng">
+            <svg id="compactChevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.18s ease;">
+              <path d="m18 15-6-6-6 6"/>
+            </svg>
+            <span id="compactBtnText" data-i18n="compact">Thu gọn</span>
+          </button>
+
+          <div class="title-divider"></div>
+
+          <button type="button" class="icon-btn" onclick="minimizeWindowNormal()" title="Thu nhỏ xuống thanh Taskbar">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/></svg>
+          </button>
+
+          <button type="button" class="icon-btn close-btn" onclick="closeAppNormal()" title="Đóng ứng dụng">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ===================================================================== -->
+      <!-- 2. THANH MÀU CHỦ ĐẠO + BỘ CHỌN NGÔN NGỮ CỬA SỔ                        -->
+      <!-- ===================================================================== -->
+      <div class="accent-bar">
+        <div class="accent-left">
+          <span class="accent-label" data-i18n="accentColor">Màu chủ đạo:</span>
+          <div class="swatch-list">
+            <button type="button" class="swatch-btn active" data-swatch="#7C3AED" style="background:#7C3AED;" onclick="applyBrandColor('#7C3AED')" title="Tím CMkey"></button>
+            <button type="button" class="swatch-btn" data-swatch="#2563EB" style="background:#2563EB;" onclick="applyBrandColor('#2563EB')" title="Xanh dương"></button>
+            <button type="button" class="swatch-btn" data-swatch="#059669" style="background:#059669;" onclick="applyBrandColor('#059669')" title="Xanh ngọc"></button>
+            <button type="button" class="swatch-btn" data-swatch="#D97706" style="background:#D97706;" onclick="applyBrandColor('#D97706')" title="Cam hổ phách"></button>
+            <button type="button" class="swatch-btn" data-swatch="#E11D48" style="background:#E11D48;" onclick="applyBrandColor('#E11D48')" title="Đỏ hồng"></button>
+            <label class="swatch-btn swatch-custom" title="Tự chọn màu khác">
+              <input type="color" id="customColorPicker" value="#7C3AED" oninput="applyBrandColor(this.value)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="ui-lang-wrap" id="uiLangWrap">
+          <button
+            type="button"
+            id="uiLangBtn"
+            class="ui-lang-btn"
+            onclick="toggleUiLangMenu()"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            title="Ngôn ngữ hiển thị cửa sổ / Window Language"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-ui); flex-shrink:0;">
+              <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+            </svg>
+            <span id="uiLangLabel">Tiếng Việt</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:0.65; flex-shrink:0;"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="uiLangMenu" class="ui-lang-menu win-scroll hidden" role="listbox"></div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- 3. BANNER CẢNH BÁO XUNG ĐỘT BỘ GÕ (CHỈ HIỆN KHI NATIVE BÁO)          -->
+      <!-- ===================================================================== -->
+      <div id="conflictBanner" class="conflict-banner hidden">
+        <div style="flex:1; min-width:0;">
+          <div id="conflictTitleText" class="conflict-title">Phát hiện bộ gõ khác (UniKey) đang chạy</div>
+          <div class="conflict-desc">Chạy song song 2 bộ gõ có thể gây lặp chữ hoặc loạn dấu tiếng Việt.</div>
+          <div class="conflict-actions">
+            <button type="button" class="btn btn-sm btn-warn" onclick="resolveConflictKillOther()">Tắt bộ gõ kia</button>
+            <button type="button" class="btn btn-sm btn-ghost" onclick="dismissConflictBanner()">Bỏ qua</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- 4. CHẾ ĐỘ MỞ RỘNG (4 TAB CĂN ĐỀU HAI MÉP — ĐÃ BỎ GÕ TẮT & LOẠI TRỪ)   -->
+      <!-- ===================================================================== -->
+      <div id="expandedPanel" style="display:flex; flex-direction:column; flex:1 1 auto; min-height:0;">
+        <nav class="tabs-nav" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="basic" onclick="switchTab('basic')" data-i18n="tabBasic">Cơ bản</button>
+          <button type="button" class="tab-btn" data-tab="funny" onclick="switchTab('funny')">
+            <span>FunnyMode</span>
+            <span id="tabFunnyDot" class="funny-dot hidden"></span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="translate" onclick="switchTab('translate')" data-i18n="tabTranslate">Dịch nhanh</button>
+          <button type="button" class="tab-btn" data-tab="about" onclick="switchTab('about')" data-i18n="tabAbout">Giới thiệu</button>
+        </nav>
+
+        <div class="content-area win-scroll">
+
+          <!-- ======================== TAB 1: CƠ BẢN ========================= -->
+          <section id="panel-basic" class="tab-panel">
+            <div class="card card-row">
+              <div class="row-gap">
+                <div id="basicLangBadge" class="lang-badge">V</div>
+                <div style="min-width:0;">
+                  <div style="font-size:13.5px; font-weight:700; color:var(--text-primary);" data-i18n="typingModeLabel">Chế độ gõ hiện tại</div>
+                  <div id="basicLangName" class="basic-lang-status">Tiếng Việt</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-soft" onclick="toggleLanguage()" data-i18n="switchVE">Chuyển V / E</button>
+            </div>
+
+            <div class="card">
+              <div class="section-header">
+                <span class="section-title" data-i18n="inputMethodTitle">Kiểu gõ tiếng Việt</span>
+              </div>
+              <div class="method-grid">
+                <button type="button" class="method-btn active" data-method="Telex" onclick="setInputMethod('Telex')">
+                  <div>
+                    <div class="method-name">Telex</div>
+                    <div class="method-sub">aw, aa, dd, s, f, r, x, j</div>
+                  </div>
+                  <span class="method-check">✓</span>
+                </button>
+                <button type="button" class="method-btn" data-method="VNI" onclick="setInputMethod('VNI')">
+                  <div>
+                    <div class="method-name">VNI</div>
+                    <div class="method-sub">Phím số 1–9</div>
+                  </div>
+                  <span class="method-check">✓</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- PHÍM TẮT CỐ ĐỊNH -->
+            <div class="card">
+              <div class="section-header">
+                <span class="section-title" data-i18n="hotkeysTitle">Phím tắt</span>
+              </div>
+
+              <div class="row-between">
+                <div style="min-width:0;">
+                  <div class="item-title" data-i18n="hkFunnyTitle">Bật/Tắt FunnyMode</div>
+                  <div class="item-sub" data-i18n="hkFunnySub">Biến đổi ký tự đồng dạng nhanh</div>
+                </div>
+                <kbd class="hotkey-badge font-mono">Alt + Shift + C</kbd>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="row-between">
+                <div style="min-width:0;">
+                  <div class="item-title" data-i18n="hkTranslateTitle">Mở khung dịch nổi</div>
+                  <div class="item-sub" data-i18n="hkTranslateSub">Gọi popup dịch ngay trên ô nhập liệu</div>
+                </div>
+                <kbd class="hotkey-badge font-mono">Alt + Shift + T</kbd>
+              </div>
+            </div>
+          </section>
+
+          <!-- ====================== TAB 2: FUNNYMODE ======================== -->
+          <section id="panel-funny" class="tab-panel hidden">
+            <div id="funnyHeroCard" class="card card-row">
+              <div class="row-gap">
+                <div id="funnyHeroIcon" class="hero-icon-box">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9.5 12 1.8 1.8 3.7-3.8"/>
+                  </svg>
+                </div>
+                <div style="min-width:0;">
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span style="font-size:13.5px; font-weight:700;">FunnyMode</span>
+                    <span class="pill font-mono">Alt + Shift + C</span>
+                  </div>
+                  <div class="item-sub" data-i18n="funnySub">Biến đổi sang ký tự đồng dạng Unicode</div>
+                </div>
+              </div>
+              <label class="fluent-switch">
+                <input type="checkbox" id="funnyMasterToggle" onchange="setFunnyMode(this.checked)" />
+                <span class="fluent-slider"></span>
+              </label>
+            </div>
+
+            <div class="card">
+              <label class="row-between" style="cursor:pointer;">
+                <div>
+                  <div class="item-title" data-i18n="keepUrlTitle">Giữ nguyên URL, @mention, #hashtag</div>
+                  <div class="item-sub" data-i18n="keepUrlSub">Không làm gãy liên kết https://, thẻ @tên hoặc #chủđề</div>
+                </div>
+                <span class="fluent-switch"><input type="checkbox" id="chkKeepUrl" checked onchange="setKeepUrl(this.checked)" /><span class="fluent-slider"></span></span>
+              </label>
+            </div>
+
+            <div class="card" style="border-color: var(--accent-ui-border);">
+              <div class="section-header">
+                <span style="font-size:12px; font-weight:700; color:var(--accent-ui);" data-i18n="liveTestTitle">Kiểm thử biến đổi trực tiếp</span>
+                <div style="display:flex; gap:4px;">
+                  <button type="button" class="btn btn-sm btn-ghost" onclick="fillFunnySample('social')" data-i18n="sampleComment">Bình luận</button>
+                  <button type="button" class="btn btn-sm btn-ghost" onclick="fillFunnySample('link')">URL / @ / #</button>
+                </div>
+              </div>
+
+              <textarea
+                id="funnyTestInput"
+                rows="2"
+                class="text-area select-text"
+                onfocus="setFunnyTestInputFocus(true)"
+                onblur="setFunnyTestInputFocus(false)"
+                oninput="updateFunnyPreview()"
+                data-i18n-placeholder="funnyPlaceholder"
+                placeholder="Gõ thử để xem kết quả biến đổi..."
+              >Lo lắng bị Mắc xoăn khóa mỏ khi lỡ đưa mồm đi chơi xa? Dùng CMkey nhé.</textarea>
+
+              <div class="funny-result-box">
+                <div class="row-between">
+                  <span id="funnyMutatedCounter" style="font-size:11px; font-weight:600; color:var(--accent-ui);">Đã biến đổi 0 ký tự</span>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="copyFunnyOutput()" data-i18n="copyBtn">Sao chép</button>
+                </div>
+                <div id="funnyTestOutput" class="funny-output-text select-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===================== TAB 3: DỊCH NHANH ======================== -->
+          <section id="panel-translate" class="tab-panel hidden">
+            <div style="display:flex; align-items:center; justify-content:flex-start;">
+              <button type="button" class="btn btn-sm btn-primary" onclick="triggerTranslatePopup()" data-i18n="showTranslateBtn">Hiển thị cửa sổ Dịch nhanh (Alt+Shift+T)</button>
+            </div>
+
+            <div class="card">
+              <div class="section-header">
+                <span class="section-title" data-i18n="translateLangTitle">Lựa chọn ngôn ngữ</span>
+                <span class="hint-text">63 • 84</span>
+              </div>
+
+              <div class="lang-selector-row">
+                <div class="lang-col">
+                  <div class="lang-col-label" data-i18n="sourceLangLabel">Đầu vào (Source)</div>
+                  <button type="button" id="srcLangTrigger" class="lang-trigger" onclick="openLangDropdown('source', this)">
+                    <span id="srcLangLabel" class="truncate">Tự động / Tiếng Việt</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; opacity:0.6;"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+
+                <button type="button" class="swap-btn" onclick="swapLanguages()" title="Hoán đổi ngôn ngữ">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                </button>
+
+                <div class="lang-col">
+                  <div class="lang-col-label" data-i18n="targetLangLabel">Đầu ra (Target)</div>
+                  <button type="button" id="tgtLangTrigger" class="lang-trigger" onclick="openLangDropdown('target', this)">
+                    <span id="tgtLangLabel" class="truncate">Tiếng Anh (English)</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; opacity:0.6;"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title" data-i18n="engineTitle">Lõi dịch thuật</div>
+
+              <label id="engineCardOnline" class="option-card active">
+                <input type="radio" name="translateEngine" value="online" checked onchange="setTranslateEngine('online')" />
+                <div style="flex:1; min-width:0;">
+                  <div class="item-title" data-i18n="engineOnlineTitle">Online miễn phí (Nhẹ, cần mạng)</div>
+                  <div class="item-sub" data-i18n="engineOnlineSub">Nhiều nguồn xoay vòng, hên xui nhà cung cấp chặn mất tiêu.</div>
+                </div>
+              </label>
+
+              <div id="engineCardOffline" class="option-card engine-card-group">
+                <label class="engine-card-head">
+                  <input type="radio" name="translateEngine" value="offline" onchange="setTranslateEngine('offline')" />
+                  <div style="flex:1; min-width:0;">
+                    <div class="item-title">Offline 1 (NLLB-200 INT8 ~620 MB)</div>
+                    <div class="item-sub" data-i18n="engineOfflineSub">Dịch cục bộ trên máy không cần mạng, chạy qua CTranslate2 / ONNX</div>
+                  </div>
+                </label>
+
+                <div id="offlineDownloadCard" class="engine-card-drawer hidden">
+                  <div class="row-between">
+                    <div id="offlineStatusSub" class="item-sub" style="min-width:0;">Chưa tải gói • Hỗ trợ 80+ ngôn ngữ ngoại tuyến</div>
+                    <div id="offlineActionArea" style="display:flex; gap:6px; flex-shrink:0;"></div>
+                  </div>
+                  <div id="offlineProgressWrap" class="hidden">
+                    <div class="progress-track"><div id="offlineProgressBar" class="progress-fill"></div></div>
+                    <div class="row-between font-mono" style="font-size:10px; color:var(--text-muted); margin-top:4px;">
+                      <span id="offlineProgressText">0%</span>
+                      <span id="offlineSpeedText"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="engineCardQwen" class="option-card engine-card-group">
+                <label class="engine-card-head">
+                  <input type="radio" name="translateEngine" value="offline_qwen" onchange="setTranslateEngine('offline_qwen')" />
+                  <div style="flex:1; min-width:0;">
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span class="item-title">Offline 2 (Qwen2.5-1.5B Q4 ~1.1 GB)</span>
+                      <span class="badge-green">AI Context</span>
+                    </div>
+                    <div class="item-sub" data-i18n="engineQwenSub">AI cân hết, máy yếu quá thì chịu.</div>
+                  </div>
+                </label>
+
+                <div id="qwenDownloadCard" class="engine-card-drawer hidden">
+                  <div class="row-between">
+                    <div id="qwenStatusSub" class="item-sub" style="min-width:0;">Chưa tải gói • Hỗ trợ ngữ cảnh Nghiêm túc / Đời thường</div>
+                    <div id="qwenActionArea" style="display:flex; gap:6px; flex-shrink:0;"></div>
+                  </div>
+                  <div id="qwenProgressWrap" class="hidden">
+                    <div class="progress-track"><div id="qwenProgressBar" class="progress-fill"></div></div>
+                    <div class="row-between font-mono" style="font-size:10px; color:var(--text-muted); margin-top:4px;">
+                      <span id="qwenProgressText">0%</span>
+                      <span id="qwenSpeedText"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <label class="row-between" style="cursor:pointer;">
+                <div>
+                  <div class="section-title" data-i18n="hlTitle">DỊCH VĂN BẢN KHI BÔI ĐEN</div>
+                  <div class="item-sub" data-i18n="hlSub">Chỉ kích hoạt khi giữ phím Ctrl</div>
+                </div>
+                <span class="fluent-switch"><input type="checkbox" id="chkHighlightTranslate" checked onchange="setHighlightTranslate(this.checked)" /><span class="fluent-slider"></span></span>
+              </label>
+
+              <div id="highlightSubOptions" class="highlight-sub-box">
+                <label class="highlight-mode-row">
+                  <span class="highlight-mode-label" data-i18n="hlIcon">Hiện nút nổi "Dịch"</span>
+                  <span class="fluent-switch"><input type="checkbox" id="chkHlModeIcon" checked onchange="onHighlightModeSwitch('icon', this.checked)" /><span class="fluent-slider"></span></span>
+                </label>
+
+                <div class="divider"></div>
+
+                <label class="highlight-mode-row">
+                  <span class="highlight-mode-label" data-i18n="hlInstant">Hiện khung dịch ngay</span>
+                  <span class="fluent-switch"><input type="checkbox" id="chkHlModeInstant" onchange="onHighlightModeSwitch('instant', this.checked)" /><span class="fluent-slider"></span></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- ====================== TAB 4: GIỚI THIỆU ======================= -->
+          <section id="panel-about" class="tab-panel hidden">
+            <div class="card card-row" style="align-items:flex-start;">
+              <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:8px;">
+                <p style="font-size:12.5px; color:var(--text-secondary); line-height:1.55;">
+                  <strong style="color:var(--text-primary);">CMkey for Windows</strong> - <span data-i18n="aboutDesc">FunnyMode và Dịch thuật nhanh chóng.</span>
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:14px;">
+                  <button type="button" class="link-btn" onclick="openExternalLink('terms')" data-i18n="aboutTerms">Điều khoản dịch vụ</button>
+                  <button type="button" class="link-btn" onclick="openExternalLink('privacy')" data-i18n="aboutPrivacy">Chính sách bảo mật</button>
+                </div>
+                <span class="about-android-text" data-i18n="aboutAndroid">CMkey cũng có 1 bản dành cho Android đấy nhé bạn hiền!</span>
+              </div>
+
+              <div class="about-logo-lg" id="aboutLogoSlot">
+                <img src="cmkey_logo.png" alt="CMkey" onerror="renderFallbackLogo(this.parentElement)" />
+              </div>
+            </div>
+
+            <div class="disclaimer-box">
+              <div class="disclaimer-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <span data-i18n="aboutDisclaimerTitle">Tuyên bố trách nhiệm</span>
+              </div>
+              <p class="disclaimer-text" data-i18n="aboutDisclaimerBody">
+                Ứng dụng được tạo ra vì mục đích giải trí. T2D Team không chịu trách nhiệm cho bất kỳ hành vi nào lợi dụng sản phẩm với mục đích lừa đảo hoặc vi phạm pháp luật.
+              </p>
+            </div>
+
+            <div class="card accent-card" style="gap:7px;">
+              <div class="section-title" style="color:var(--accent-ui);" data-i18n="aboutDonateTitle">Ủng hộ phát triển CMkey</div>
+              <p style="font-size:11.5px; color:var(--text-secondary);" data-i18n="aboutDonateDesc">
+                Bạn thấy CMkey thế nào? Mời T2D Team một ly cà phê để tụi mình tiếp tục chăm chút CMkey nhé! ☕
+              </p>
+              <div class="donate-chips">
+                <button type="button" class="donate-chip" onclick="copyText('0368161768', 'MoMo: 0368161768 ✓')">
+                  <strong style="color:#db2777;">MoMo:</strong>
+                  <span class="font-mono select-text">0368161768</span>
+                </button>
+                <button type="button" class="donate-chip" onclick="copyText('lazy.cat2509@gmail.com', 'PayPal: lazy.cat2509@gmail.com ✓')">
+                  <strong style="color:#0284c7;">PayPal:</strong>
+                  <span class="font-mono select-text">lazy.cat2509@gmail.com</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="row-between" style="padding:2px 2px 0; font-size:11px; color:var(--text-muted); flex-wrap:wrap; gap:6px;">
+              <span data-i18n="aboutCopyright">© 2026 T2D Team. Bảo lưu mọi quyền.</span>
+              <button type="button" class="footer-link" onclick="copyText('cmkey.t2d@gmail.com', 'cmkey.t2d@gmail.com ✓')">
+                <span data-i18n="aboutContactLabel">Liên hệ:</span> <strong style="color:var(--accent-ui);">cmkey.t2d@gmail.com</strong>
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- 5. CHẾ ĐỘ THU GỌN (COMPACT MODE ~390PX — 3 THẺ GỌN ĐẸP)               -->
+      <!-- ===================================================================== -->
+      <div id="compactPanel" class="compact-body hidden">
+        <div class="card card-row">
+          <button type="button" class="row-gap" onclick="toggleLanguage()" style="flex:1; min-width:0; text-align:left;">
+            <div id="compactLangBadge" class="lang-badge" style="width:34px; height:34px; font-size:15px;">V</div>
+            <div style="min-width:0;">
+              <div class="item-title truncate" data-i18n="typingModeLabel">Chế độ gõ hiện tại</div>
+              <div id="compactLangText" class="compact-lang-name truncate">Tiếng Việt</div>
+            </div>
+          </button>
+
+          <div class="compact-seg" style="flex-shrink:0;">
+            <button type="button" data-compact-method="Telex" class="active" onclick="setInputMethod('Telex')">Telex</button>
+            <button type="button" data-compact-method="VNI" onclick="setInputMethod('VNI')">VNI</button>
+          </div>
+        </div>
+
+        <label id="compactFunnyCard" class="card card-row" style="cursor:pointer;">
+          <div class="row-gap">
+            <div id="compactFunnyIcon" class="hero-icon-box" style="width:34px; height:34px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9.5 12 1.8 1.8 3.7-3.8"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="item-title">FunnyMode</span>
+                <span class="hint-text font-mono">Alt+Shift+C</span>
+              </div>
+              <div id="compactFunnyState" class="hint-text">Đang tắt</div>
+            </div>
+          </div>
+          <span class="fluent-switch"><input type="checkbox" id="compactFunnyChk" onchange="setFunnyMode(this.checked)" /><span class="fluent-slider"></span></span>
+        </label>
+
+        <div class="card card-row">
+          <div class="row-gap" style="flex:1; min-width:0;">
+            <div class="compact-translate-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+              </svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="item-title truncate" data-i18n="tabTranslate">Dịch nhanh</span>
+                <span class="hint-text font-mono">Alt+Shift+T</span>
+              </div>
+              <div id="compactTranslatePair" class="hint-text truncate">Tự động → Tiếng Anh</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-soft" onclick="triggerTranslatePopup()" data-i18n="openBtn">Mở</button>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- 6. THANH CHÂN CỬA SỔ SẠCH                                             -->
+      <!-- ===================================================================== -->
+      <footer class="app-footer">
+        <div class="row-gap" style="gap:7px; flex:1; min-width:0;">
+          <span id="footerDot" class="status-dot"></span>
+          <span id="footerStatusText" class="truncate">CMkey v2.9.45 • Đang hoạt động</span>
+        </div>
+        <button type="button" class="footer-tray-btn" onclick="hideToSystemTray()" title="Thu gọn cửa sổ xuống khay hệ thống (góc phải Taskbar)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+            <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>
+          </svg>
+          <span data-i18n="hideToTrayBtn">Thu xuống khay hệ thống</span>
+        </button>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PORTAL DROPDOWN TÌM KIẾM NGÔN NGỮ DỊCH (63 NGUỒN / 84 ĐÍCH)               -->
+  <!-- ========================================================================= -->
+  <div id="langDropdownPortal" class="lang-portal hidden">
+    <input id="langSearchInput" type="text" class="text-input select-text" data-i18n-placeholder="searchLangPlaceholder" placeholder="Tìm ngôn ngữ..." oninput="renderLangDropdownItems()" />
+    <div id="langDropdownMeta" class="hint-text" style="padding:0 2px;"></div>
+    <div id="langDropdownList" class="lang-portal-list win-scroll"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       1. DỮ LIỆU NGÔN NGỮ DỊCH, ĐA NGÔN NGỮ GIAO DIỆN (9 NGÔN NGỮ) & HOMOGLYPH
+       ========================================================================= */
+    const SOURCE_LANGUAGES = [
+      { code: 'auto', name: 'Tự động / Tiếng Việt' },
+      { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'en', name: 'Tiếng Anh (English)' },
+      { code: 'fr', name: 'Français (Tiếng Pháp)' },
+      { code: 'de', name: 'Deutsch (Tiếng Đức)' },
+      { code: 'es', name: 'Español (Tây Ban Nha)' },
+      { code: 'ru', name: 'Русский (Tiếng Nga)' },
+      { code: 'th', name: 'ไทย (Tiếng Thái)' },
+      { code: 'id', name: 'Bahasa Indonesia' },
+      { code: 'pt', name: 'Português (Bồ Đào Nha)' },
+      { code: 'it', name: 'Italiano (Tiếng Ý)' },
+      { code: 'nl', name: 'Nederlands (Hà Lan)' },
+      { code: 'pl', name: 'Polski (Ba Lan)' },
+      { code: 'tr', name: 'Türkçe (Thổ Nhĩ Kỳ)' },
+      { code: 'uk', name: 'Українська (Ukraina)' },
+      { code: 'ms', name: 'Bahasa Melayu' },
+      { code: 'tl', name: 'Filipino / Tagalog' },
+      { code: 'sv', name: 'Svenska (Thụy Điển)' },
+      { code: 'no', name: 'Norsk (Na Uy)' },
+      { code: 'da', name: 'Dansk (Đan Mạch)' },
+      { code: 'fi', name: 'Suomi (Phần Lan)' },
+      { code: 'cs', name: 'Čeština (Séc)' },
+      { code: 'sk', name: 'Slovenčina (Slovakia)' },
+      { code: 'hu', name: 'Magyar (Hungary)' },
+      { code: 'ro', name: 'Română (Romania)' },
+      { code: 'bg', name: 'Български (Bulgaria)' },
+      { code: 'el', name: 'Ελληνικά (Hy Lạp)' },
+      { code: 'hr', name: 'Hrvatski (Croatia)' },
+      { code: 'sr', name: 'Srpski (Serbia)' },
+      { code: 'sl', name: 'Slovenščina (Slovenia)' },
+      { code: 'lt', name: 'Lietuvių (Litva)' },
+      { code: 'lv', name: 'Latviešu (Latvia)' },
+      { code: 'et', name: 'Eesti (Estonia)' },
+      { code: 'ca', name: 'Català (Catalan)' },
+      { code: 'gl', name: 'Galego (Galicia)' },
+      { code: 'eu', name: 'Euskara (Basque)' },
+      { code: 'is', name: 'Íslenska (Iceland)' },
+      { code: 'ga', name: 'Gaeilge (Ireland)' },
+      { code: 'cy', name: 'Cymraeg (Wales)' },
+      { code: 'mt', name: 'Malti (Malta)' },
+      { code: 'sq', name: 'Shqip (Albania)' },
+      { code: 'bs', name: 'Bosanski (Bosnia)' },
+      { code: 'mk', name: 'Македонски (Macedonia)' },
+      { code: 'be', name: 'Беларуская (Belarus)' },
+      { code: 'kk', name: 'Қазақ тілі (Kazakh)' },
+      { code: 'uz', name: 'Oʻzbekcha (Uzbek)' },
+      { code: 'az', name: 'Azərbaycanca (Azerbaijan)' },
+      { code: 'hy', name: 'Հայերեն (Armenia)' },
+      { code: 'ka', name: 'ქართული (Gruzia)' },
+      { code: 'sw', name: 'Kiswahili (Swahili)' },
+      { code: 'af', name: 'Afrikaans' },
+      { code: 'zu', name: 'isiZulu' },
+      { code: 'yo', name: 'Yorùbá' },
+      { code: 'ha', name: 'Hausa' },
+      { code: 'so', name: 'Soomaali' },
+      { code: 'mg', name: 'Malagasy' },
+      { code: 'mi', name: 'Te Reo Māori' },
+      { code: 'ht', name: 'Kreyòl Ayisyen' },
+      { code: 'la', name: 'Latina (Latin)' },
+      { code: 'eo', name: 'Esperanto' },
+      { code: 'mn', name: 'Монгол (Mông Cổ)' },
+      { code: 'lo', name: 'ລາວ (Tiếng Lào)' },
+      { code: 'km', name: 'ខ្មែរ (Khmer)' }
+    ];
+
+    const TARGET_LANGUAGES = [
+      { code: 'en', name: 'Tiếng Anh (English)' },
+      { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'ja', name: '日本語 (Nhật Bản)' },
+      { code: 'ko', name: '한국어 (Hàn Quốc)' },
+      { code: 'zh', name: '中文 (Trung Quốc - Giản thể)' },
+      { code: 'zh-TW', name: '繁體中文 (Trung Quốc - Phồn thể)' },
+      { code: 'ru', name: 'Русский (Nga)' },
+      { code: 'fr', name: 'Français (Pháp)' },
+      { code: 'de', name: 'Deutsch (Đức)' },
+      { code: 'es', name: 'Español (Tây Ban Nha)' },
+      { code: 'th', name: 'ไทย (Thái Lan)' },
+      { code: 'ar', name: 'العربية (Ả Rập)' },
+      { code: 'hi', name: 'हिन्दी (Hindi)' },
+      { code: 'id', name: 'Bahasa Indonesia' },
+      { code: 'pt', name: 'Português (Bồ Đào Nha)' },
+      { code: 'it', name: 'Italiano (Ý)' },
+      { code: 'nl', name: 'Nederlands (Hà Lan)' },
+      { code: 'pl', name: 'Polski (Ba Lan)' },
+      { code: 'tr', name: 'Türkçe (Thổ Nhĩ Kỳ)' },
+      { code: 'uk', name: 'Українська (Ukraina)' },
+      { code: 'bn', name: 'বাংলা (Bengal)' },
+      { code: 'ur', name: 'اردو (Urdu)' },
+      { code: 'fa', name: 'فارسی (Ba Tư)' },
+      { code: 'he', name: 'עברית (Do Thái)' },
+      { code: 'ta', name: 'தமிழ் (Tamil)' },
+      { code: 'te', name: 'తెలుగు (Telugu)' },
+      { code: 'mr', name: 'मराठी (Marathi)' },
+      { code: 'gu', name: 'ગુજરાતી (Gujarati)' },
+      { code: 'kn', name: 'ಕನ್ನಡ (Kannada)' },
+      { code: 'ml', name: 'മലയാളം (Malayalam)' },
+      { code: 'pa', name: 'ਪੰਜਾਬੀ (Punjabi)' },
+      { code: 'si', name: 'සිංහල (Sinhala)' },
+      { code: 'ne', name: 'नेपाली (Nepal)' },
+      { code: 'my', name: 'မြန်မာ (Myanmar)' },
+      { code: 'km', name: 'ខ្មែរ (Khmer)' },
+      { code: 'lo', name: 'ລາວ (Lào)' },
+      { code: 'ms', name: 'Bahasa Melayu' },
+      { code: 'tl', name: 'Filipino / Tagalog' },
+      { code: 'sv', name: 'Svenska (Thụy Điển)' },
+      { code: 'no', name: 'Norsk (Na Uy)' },
+      { code: 'da', name: 'Dansk (Đan Mạch)' },
+      { code: 'fi', name: 'Suomi (Phần Lan)' },
+      { code: 'cs', name: 'Čeština (Séc)' },
+      { code: 'sk', name: 'Slovenčina (Slovakia)' },
+      { code: 'hu', name: 'Magyar (Hungary)' },
+      { code: 'ro', name: 'Română (Romania)' },
+      { code: 'bg', name: 'Български (Bulgaria)' },
+      { code: 'el', name: 'Ελληνικά (Hy Lạp)' },
+      { code: 'hr', name: 'Hrvatski (Croatia)' },
+      { code: 'sr', name: 'Srpski (Serbia)' },
+      { code: 'sl', name: 'Slovenščina (Slovenia)' },
+      { code: 'lt', name: 'Lietuvių (Litva)' },
+      { code: 'lv', name: 'Latviešu (Latvia)' },
+      { code: 'et', name: 'Eesti (Estonia)' },
+      { code: 'ca', name: 'Català (Catalan)' },
+      { code: 'gl', name: 'Galego (Galicia)' },
+      { code: 'eu', name: 'Euskara (Basque)' },
+      { code: 'is', name: 'Íslenska (Iceland)' },
+      { code: 'ga', name: 'Gaeilge (Ireland)' },
+      { code: 'cy', name: 'Cymraeg (Wales)' },
+      { code: 'mt', name: 'Malti (Malta)' },
+      { code: 'sq', name: 'Shqip (Albania)' },
+      { code: 'bs', name: 'Bosanski (Bosnia)' },
+      { code: 'mk', name: 'Македонски (Macedonia)' },
+      { code: 'be', name: 'Беларуская (Belarus)' },
+      { code: 'kk', name: 'Қазақ тілі (Kazakh)' },
+      { code: 'uz', name: 'Oʻzbekcha (Uzbek)' },
+      { code: 'ky', name: 'Кыргызча (Kyrgyz)' },
+      { code: 'tg', name: 'Тоҷикӣ (Tajik)' },
+      { code: 'az', name: 'Azərbaycanca (Azerbaijan)' },
+      { code: 'hy', name: 'Հայերեն (Armenia)' },
+      { code: 'ka', name: 'ქართული (Gruzia)' },
+      { code: 'mn', name: 'Монгол (Mông Cổ)' },
+      { code: 'am', name: 'አማርኛ (Amharic)' },
+      { code: 'sw', name: 'Kiswahili (Swahili)' },
+      { code: 'af', name: 'Afrikaans' },
+      { code: 'zu', name: 'isiZulu' },
+      { code: 'yo', name: 'Yorùbá' },
+      { code: 'ig', name: 'Igbo' },
+      { code: 'ha', name: 'Hausa' },
+      { code: 'so', name: 'Soomaali' },
+      { code: 'mg', name: 'Malagasy' },
+      { code: 'mi', name: 'Te Reo Māori' },
+      { code: 'eo', name: 'Esperanto' }
+    ];
+
+    const HOMOGLYPH_MAP = {
+      // Bản đồ mặc định CMkey/GhostEngine — phải khớp FunnyModeTransform.cs.
+      'a': 'ɑ', 'e': 'ε', 'i': 'ɩ', 'o': 'σ', 'u': 'υ', 'y': 'γ',
+      'b': 'ხ', 'c': 'с', 'd': 'ᑯ', 'đ': 'ᴆ', 'f': 'ғ', 'g': 'ԍ',
+      'h': 'ҥ', 'j': 'ј', 'k': 'κ', 'l': 'ⅼ', 'm': 'ʍ', 'n': 'ͷ',
+      'p': 'ρ', 'q': 'ԛ', 'r': 'ʀ', 's': 'ຣ', 't': 'τ', 'v': 'ѵ',
+      'w': 'ω', 'x': 'х', 'z': 'ⴭ',
+      'A': 'ᗅ', 'B': 'β', 'C': 'С', 'Đ': 'Ð', 'E': '԰',
+      'F': 'Ғ', 'G': 'Ԍ', 'H': 'Ң', 'I': 'l', 'J': 'Ꭻ', 'K': '₭',
+      'L': 'Լ', 'M': 'Ϻ', 'N': 'Ν', 'O': 'ϴ', 'P': 'ᑭ', 'Q': 'Ԛ',
+      'R': 'Ʀ', 'S': 'ჽ', 'T': 'Ͳ', 'U': 'Ս', 'Ư': 'Մ', 'V': 'Ѵ',
+      'W': 'Ԝ', 'X': 'Х', 'Y': 'ϒ', 'Z': 'Ζ',
+      '0': 'θ', '2': '２', '3': 'ვ', '4': 'Ꮞ', '5': 'Ƽ',
+      '6': 'б', '7': '⁊', '8': 'Ȣ', '9': '୨'
+    };
+
+    const UI_LANGUAGES = [
+      { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'en', name: 'English' },
+      { code: 'fr', name: 'Français' },
+      { code: 'de', name: 'Deutsch' },
+      { code: 'es', name: 'Español' },
+      { code: 'ja', name: '日本語' },
+      { code: 'ko', name: '한국어' },
+      { code: 'zh', name: '中文 (简体)' },
+      { code: 'ru', name: 'Русский' }
+    ];
+
+    const UI_I18N = {
+      vi: {
+        accentColor: 'Màu chủ đạo:', compact: 'Thu gọn', expand: 'Mở rộng',
+        tabBasic: 'Cơ bản', tabTranslate: 'Dịch nhanh', tabAbout: 'Giới thiệu',
+        typingModeLabel: 'Chế độ gõ hiện tại', modeVi: 'Tiếng Việt', modeEn: 'Tiếng Anh',
+        autoRestoreSub: 'Tự nhận diện & khôi phục từ ngoại ngữ', switchVE: 'Chuyển V / E',
+        inputMethodTitle: 'Kiểu gõ tiếng Việt', hotkeysTitle: 'Phím tắt',
+        hkFunnyTitle: 'Bật/Tắt FunnyMode', hkFunnySub: 'Biến đổi ký tự đồng dạng nhanh',
+        hkTranslateTitle: 'Mở khung dịch nổi', hkTranslateSub: 'Gọi popup dịch ngay trên ô nhập liệu',
+        funnySub: 'Biến đổi sang ký tự đồng dạng Unicode',
+        keepUrlTitle: 'Giữ nguyên URL, @mention, #hashtag', keepUrlSub: 'Không làm gãy liên kết https://, thẻ @tên hoặc #chủđề',
+        liveTestTitle: 'Kiểm thử biến đổi trực tiếp', sampleComment: 'Bình luận', copyBtn: 'Sao chép',
+        funnyPlaceholder: 'Gõ thử để xem kết quả biến đổi...',
+        funnySampleComment: 'Lo lắng bị Mắc xoăn khóa mỏ khi lỡ đưa mồm đi chơi xa? Dùng CMkey nhé.',
+        funnySampleLink: 'Xem thêm tại https://cmkey.app hoặc nhắn @T2DTeam #CMkeyPC nhé!',
+        funnyMutatedLabel: 'Đã biến đổi {n} ký tự',
+        funnyEmptyOutput: '(Kết quả biến đổi sẽ hiển thị tại đây)',
+        translateModeTitle: 'Dịch nhanh', translateModeSub: 'Mở cửa sổ Dịch nhanh để nhập và dịch văn bản.', showTranslateBtn: 'Hiển thị cửa sổ Dịch nhanh (Alt+Shift+T)',
+        modePopupTitle: 'Popup dịch nổi theo yêu cầu', recommended: 'Khuyên dùng',
+        modePopupSub: 'Nhấn', modePopupSub2: '→ gõ trong popup → Enter để chèn vào mọi app/game.',
+        modeAttachTitle: 'Tự bám phía trên ô nhập liệu (Auto-attach UIA)', modeAttachSub: 'Hiện tự động khi gõ trong các ứng dụng hỗ trợ UI Automation.',
+        translateLangTitle: 'Lựa chọn ngôn ngữ', sourceLangLabel: 'Đầu vào (Source)', targetLangLabel: 'Đầu ra (Target)',
+        engineTitle: 'Lõi dịch thuật',
+        engineOnlineTitle: 'Online miễn phí (Nhẹ, cần mạng)', engineOnlineSub: 'Nhiều nguồn xoay vòng, hên xui nhà cung cấp chặn mất tiêu.',
+        engineOfflineSub: 'Dịch cục bộ trên máy không cần mạng, chạy qua CTranslate2 / ONNX',
+        engineQwenSub: 'AI cân hết, máy yếu quá thì chịu.',
+        hlTitle: 'Dịch văn bản khi bôi đen', hlSub: 'Chỉ kích hoạt khi giữ phím Ctrl',
+        hlIcon: 'Hiện nút nổi "Dịch"', hlInstant: 'Hiện khung dịch ngay',
+        searchLangPlaceholder: 'Tìm ngôn ngữ...',
+        aboutDesc: 'FunnyMode và Dịch thuật nhanh chóng.',
+        aboutTerms: 'Điều khoản dịch vụ', aboutPrivacy: 'Chính sách bảo mật',
+        aboutAndroid: 'CMkey cũng có 1 bản dành cho Android đấy nhé bạn hiền!',
+        aboutDisclaimerTitle: 'Tuyên bố trách nhiệm',
+        aboutDisclaimerBody: 'Ứng dụng được tạo ra vì mục đích giải trí. T2D Team không chịu trách nhiệm cho bất kỳ hành vi nào lợi dụng sản phẩm với mục đích lừa đảo hoặc vi phạm pháp luật.',
+        aboutDonateTitle: 'Ủng hộ phát triển CMkey',
+        aboutDonateDesc: 'Bạn thấy CMkey thế nào? Mời T2D Team một ly cà phê để tụi mình tiếp tục chăm chút CMkey nhé! ☕',
+        aboutCopyright: '© 2026 T2D Team. Bảo lưu mọi quyền.', aboutContactLabel: 'Liên hệ:',
+        hideToTrayBtn: 'Thu xuống khay hệ thống', openBtn: 'Mở', statusActive: 'Đang hoạt động', stateOn: 'Đang bật', stateOff: 'Đang tắt'
+      },
+      en: {
+        accentColor: 'Accent color:', compact: 'Compact', expand: 'Expand',
+        tabBasic: 'Basic', tabTranslate: 'Translate', tabAbout: 'About',
+        typingModeLabel: 'Current typing mode', modeVi: 'Vietnamese', modeEn: 'English',
+        autoRestoreSub: 'Auto-detect & restore foreign words', switchVE: 'Switch V / E',
+        inputMethodTitle: 'Vietnamese input method', hotkeysTitle: 'Hotkeys',
+        hkFunnyTitle: 'Toggle FunnyMode', hkFunnySub: 'Quick Unicode homoglyph transform',
+        hkTranslateTitle: 'Open floating translator', hkTranslateSub: 'Show translate popup above input box',
+        funnySub: 'Real-time Unicode homoglyph transformation',
+        keepUrlTitle: 'Preserve URL, @mention, #hashtag', keepUrlSub: 'Keep https:// links, @mentions and #hashtags intact',
+        liveTestTitle: 'Live transformation preview', sampleComment: 'Comment', copyBtn: 'Copy',
+        funnyPlaceholder: 'Type something to preview transformation...',
+        funnySampleComment: 'Worried about getting muted by Zuck when speaking your mind? Try CMkey!',
+        funnySampleLink: 'Learn more at https://cmkey.app or ping @T2DTeam #CMkeyPC!',
+        funnyMutatedLabel: 'Transformed {n} characters',
+        funnyEmptyOutput: '(Transformed output will appear here)',
+        translateModeTitle: 'Translator', translateModeSub: 'Open the Quick Translate window to enter and translate text.', showTranslateBtn: 'Show Quick Translate window (Alt+Shift+T)',
+        modePopupTitle: 'On-demand floating popup', recommended: 'Recommended',
+        modePopupSub: 'Press', modePopupSub2: '→ type in popup → Enter to insert into any app/game.',
+        modeAttachTitle: 'Auto-attach above input box (UIA)', modeAttachSub: 'Automatically appears in apps supporting UI Automation.',
+        translateLangTitle: 'Language selection', sourceLangLabel: 'Source language', targetLangLabel: 'Target language',
+        engineTitle: 'Translation core',
+        engineOnlineTitle: 'Free Online (Lightweight, internet required)', engineOnlineSub: 'Rotating free sources - fingers crossed providers don’t block them.',
+        engineOfflineSub: 'Local offline translation via CTranslate2 / ONNX',
+        engineQwenSub: 'AI handles everything - unless your PC is a potato.',
+        hlTitle: 'Highlight to translate', hlSub: 'Only trigger while holding Ctrl',
+        hlIcon: 'Show floating "Translate" button', hlInstant: 'Show popup instantly',
+        searchLangPlaceholder: 'Search language...',
+        aboutDesc: 'FunnyMode and fast translation.',
+        aboutTerms: 'Terms of Service', aboutPrivacy: 'Privacy Policy',
+        aboutAndroid: 'CMkey also has an Android version ready for you, friend!',
+        aboutDisclaimerTitle: 'Disclaimer',
+        aboutDisclaimerBody: 'This application is created for entertainment purposes. T2D Team is not responsible for any misuse of the product for fraud or illegal activities.',
+        aboutDonateTitle: 'Support CMkey Development',
+        aboutDonateDesc: 'How do you like CMkey? Buy T2D Team a cup of coffee so we can keep improving CMkey! ☕',
+        aboutCopyright: '© 2026 T2D Team. All rights reserved.', aboutContactLabel: 'Contact:',
+        hideToTrayBtn: 'Hide to tray', openBtn: 'Open', statusActive: 'Active', stateOn: 'On', stateOff: 'Off'
+      },
+      fr: {
+        accentColor: 'Couleur :', compact: 'Réduire', expand: 'Agrandir',
+        tabBasic: 'Général', tabTranslate: 'Traduire', tabAbout: 'À propos',
+        typingModeLabel: 'Mode de saisie actuel', modeVi: 'Vietnamien', modeEn: 'Anglais',
+        autoRestoreSub: 'Détection et restauration auto des mots étrangers', switchVE: 'Basculer V / E',
+        inputMethodTitle: 'Méthode de saisie vietnamienne', hotkeysTitle: 'Raccourcis',
+        hkFunnyTitle: 'Activer/Désactiver FunnyMode', hkFunnySub: 'Transformation rapide en homoglyphes Unicode',
+        hkTranslateTitle: 'Ouvrir la fenêtre de traduction', hkTranslateSub: 'Afficher le popup au-dessus du champ de texte',
+        funnySub: 'Transformation en temps réel en caractères Unicode',
+        keepUrlTitle: 'Préserver URL, @mention, #hashtag', keepUrlSub: 'Ne pas casser les liens https://, @mentions ou #hashtags',
+        liveTestTitle: 'Aperçu en direct', sampleComment: 'Exemple', copyBtn: 'Copier',
+        funnyPlaceholder: 'Saisissez un texte pour voir l’aperçu...',
+        funnySampleComment: 'Peur de vous faire censurer en parlant librement ? Utilisez CMkey !',
+        funnySampleLink: 'Plus d’infos sur https://cmkey.app ou @T2DTeam #CMkeyPC !',
+        funnyMutatedLabel: '{n} caractères transformés',
+        funnyEmptyOutput: '(Le résultat transformé apparaîtra ici)',
+        translateModeTitle: 'Traducteur', translateModeSub: 'Ouvrir la fenêtre Dịch nhanh pour saisir et traduire du texte.', showTranslateBtn: 'Afficher la fenêtre Dịch nhanh (Alt+Shift+T)',
+        modePopupTitle: 'Popup flottant à la demande', recommended: 'Recommandé',
+        modePopupSub: 'Appuyez sur', modePopupSub2: '→ saisissez → Entrée pour insérer partout.',
+        modeAttachTitle: 'Ancrage auto au-dessus du champ (UIA)', modeAttachSub: 'Apparaît automatiquement dans les applis UI Automation.',
+        translateLangTitle: 'Choix des langues', sourceLangLabel: 'Langue source', targetLangLabel: 'Langue cible',
+        engineTitle: 'Noyau de traduction',
+        engineOnlineTitle: 'En ligne gratuit (Léger, internet requis)', engineOnlineSub: 'Sources rotatives - au petit bonheur si un fournisseur bloque.',
+        engineOfflineSub: 'Traduction locale hors ligne via CTranslate2 / ONNX',
+        engineQwenSub: 'L’IA gère tout - sauf si votre PC est trop faible.',
+        hlTitle: 'Traduire à la sélection', hlSub: 'Activer uniquement en maintenant Ctrl',
+        hlIcon: 'Bouton flottant « Traduire »', hlInstant: 'Afficher immédiatement',
+        searchLangPlaceholder: 'Rechercher une langue...',
+        aboutDesc: 'FunnyMode et traduction rapide.',
+        aboutTerms: 'Conditions d’utilisation', aboutPrivacy: 'Politique de confidentialité',
+        aboutAndroid: 'CMkey dispose aussi d’une version Android disponible pour toi, l’ami !',
+        aboutDisclaimerTitle: 'Clause de non-responsabilité',
+        aboutDisclaimerBody: 'Cette application est créée à des fins de divertissement. T2D Team n’est pas responsable de toute utilisation abusive à des fins frauduleuses ou illégales.',
+        aboutDonateTitle: 'Soutenir le développement de CMkey',
+        aboutDonateDesc: 'Vous aimez CMkey ? Offrez un café à T2D Team pour nous aider à continuer d’améliorer CMkey ! ☕',
+        aboutCopyright: '© 2026 T2D Team. Tous droits réservés.', aboutContactLabel: 'Contact :',
+        hideToTrayBtn: 'Réduire dans la barre', openBtn: 'Ouvrir', statusActive: 'Actif', stateOn: 'Activé', stateOff: 'Désactivé'
+      },
+      de: {
+        accentColor: 'Akzentfarbe:', compact: 'Kompakt', expand: 'Erweitern',
+        tabBasic: 'Basis', tabTranslate: 'Übersetzen', tabAbout: 'Info',
+        typingModeLabel: 'Aktueller Eingabemodus', modeVi: 'Vietnamesisch', modeEn: 'Englisch',
+        autoRestoreSub: 'Fremdwörter automatisch erkennen & wiederherstellen', switchVE: 'Wechseln V / E',
+        inputMethodTitle: 'Vietnamesische Eingabemethode', hotkeysTitle: 'Tastenkürzel',
+        hkFunnyTitle: 'FunnyMode umschalten', hkFunnySub: 'Schnelle Unicode-Homoglyph-Umwandlung',
+        hkTranslateTitle: 'Übersetzungs-Popup öffnen', hkTranslateSub: 'Popup über dem Eingabefeld anzeigen',
+        funnySub: 'Echtzeit-Umwandlung in Unicode-Homoglyphen',
+        keepUrlTitle: 'URL, @mention, #hashtag behalten', keepUrlSub: 'Links, @Erwähnungen und #Hashtags schützen',
+        liveTestTitle: 'Live-Vorschau', sampleComment: 'Beispiel', copyBtn: 'Kopieren',
+        funnyPlaceholder: 'Text eingeben für Live-Vorschau...',
+        funnySampleComment: 'Angst vor einer Sperre, wenn du frei sprichst? Nutze einfach CMkey!',
+        funnySampleLink: 'Mehr auf https://cmkey.app oder @T2DTeam #CMkeyPC!',
+        funnyMutatedLabel: '{n} Zeichen umgewandelt',
+        funnyEmptyOutput: '(Das umgewandelte Ergebnis erscheint hier)',
+        translateModeTitle: 'Übersetzer', translateModeSub: 'Das Fenster Dịch nhanh zum Eingeben und Übersetzen öffnen.', showTranslateBtn: 'Dịch nhanh-Fenster anzeigen (Alt+Shift+T)',
+        modePopupTitle: 'Schwebendes Popup auf Abruf', recommended: 'Empfohlen',
+        modePopupSub: 'Drücke', modePopupSub2: '→ tippen → Enter zum Einfügen in jede App.',
+        modeAttachTitle: 'Automatisch am Eingabefeld (UIA)', modeAttachSub: 'Erscheint automatisch bei UI Automation-Apps.',
+        translateLangTitle: 'Sprachauswahl', sourceLangLabel: 'Ausgangssprache', targetLangLabel: 'Zielsprache',
+        engineTitle: 'Übersetzungskern',
+        engineOnlineTitle: 'Kostenlos Online (Leicht, Internet nötig)', engineOnlineSub: 'Mehrere Quellen im Wechsel - Glückssache, ob Anbieter blocken.',
+        engineOfflineSub: 'Lokale Offline-Übersetzung über CTranslate2 / ONNX',
+        engineQwenSub: 'KI schafft alles - außer dein PC ist zu schwach.',
+        hlTitle: 'Markieren zum Übersetzen', hlSub: 'Nur bei gedrückter Strg-Taste',
+        hlIcon: 'Schwebende „Übersetzen“-Taste', hlInstant: 'Sofort anzeigen',
+        searchLangPlaceholder: 'Sprache suchen...',
+        aboutDesc: 'FunnyMode und schnelle Übersetzung.',
+        aboutTerms: 'Nutzungsbedingungen', aboutPrivacy: 'Datenschutzrichtlinie',
+        aboutAndroid: 'CMkey gibt es übrigens auch als Android-Version, mein Freund!',
+        aboutDisclaimerTitle: 'Haftungsausschluss',
+        aboutDisclaimerBody: 'Diese Anwendung wurde zu Unterhaltungszwecken erstellt. T2D Team übernimmt keine Verantwortung für betrügerische oder rechtswidrige Nutzung.',
+        aboutDonateTitle: 'CMkey-Entwicklung unterstützen',
+        aboutDonateDesc: 'Wie gefällt dir CMkey? Spendiere T2D Team einen Kaffee, damit wir CMkey weiter verbessern können! ☕',
+        aboutCopyright: '© 2026 T2D Team. Alle Rechte vorbehalten.', aboutContactLabel: 'Kontakt:',
+        hideToTrayBtn: 'In den Infobereich', openBtn: 'Öffnen', statusActive: 'Aktiv', stateOn: 'An', stateOff: 'Aus'
+      },
+      es: {
+        accentColor: 'Color:', compact: 'Compacto', expand: 'Expandir',
+        tabBasic: 'Básico', tabTranslate: 'Traducir', tabAbout: 'Acerca de',
+        typingModeLabel: 'Modo de escritura actual', modeVi: 'Vietnamita', modeEn: 'Inglés',
+        autoRestoreSub: 'Detecta y restaura palabras extranjeras', switchVE: 'Cambiar V / E',
+        inputMethodTitle: 'Método de entrada vietnamita', hotkeysTitle: 'Atajos',
+        hkFunnyTitle: 'Activar/Desactivar FunnyMode', hkFunnySub: 'Transformación rápida de homóglifos Unicode',
+        hkTranslateTitle: 'Abrir traductor flotante', hkTranslateSub: 'Mostrar ventana sobre el campo de texto',
+        funnySub: 'Transformación en tiempo real a Unicode',
+        keepUrlTitle: 'Conservar URL, @mention, #hashtag', keepUrlSub: 'No altera enlaces https://, @menciones ni #hashtags',
+        liveTestTitle: 'Prueba en vivo', sampleComment: 'Ejemplo', copyBtn: 'Copiar',
+        funnyPlaceholder: 'Escribe algo para ver la transformación...',
+        funnySampleComment: '¿Miedo a que te silencien por hablar sin filtro? ¡Usa CMkey!',
+        funnySampleLink: 'Más info en https://cmkey.app o menciona a @T2DTeam #CMkeyPC.',
+        funnyMutatedLabel: '{n} caracteres transformados',
+        funnyEmptyOutput: '(El resultado transformado aparecerá aquí)',
+        translateModeTitle: 'Visualización del traductor', showTranslateBtn: 'Mostrar traductor',
+        modePopupTitle: 'Ventana flotante bajo demanda', recommended: 'Recomendado',
+        modePopupSub: 'Pulsa', modePopupSub2: '→ escribe → Enter para insertar en cualquier app.',
+        modeAttachTitle: 'Acoplar sobre el campo de texto (UIA)', modeAttachSub: 'Aparece automáticamente en apps compatibles con UIA.',
+        translateLangTitle: 'Selección de idiomas', sourceLangLabel: 'Idioma origen', targetLangLabel: 'Idioma destino',
+        engineTitle: 'Núcleo de traducción',
+        engineOnlineTitle: 'Online gratuito (Ligero, requiere red)', engineOnlineSub: 'Fuentes rotativas, cuestión de suerte si algún proveedor bloquea.',
+        engineOfflineSub: 'Traducción local sin internet mediante CTranslate2 / ONNX',
+        engineQwenSub: 'La IA puede con todo, salvo si tu PC es demasiado lento.',
+        hlTitle: 'Traducir al seleccionar', hlSub: 'Activar solo manteniendo Ctrl',
+        hlIcon: 'Botón flotante "Traducir"', hlInstant: 'Mostrar al instante',
+        searchLangPlaceholder: 'Buscar idioma...',
+        aboutDesc: 'FunnyMode y traducción rápida.',
+        aboutTerms: 'Términos de servicio', aboutPrivacy: 'Política de privacidad',
+        aboutAndroid: '¡CMkey también tiene una versión disponible para Android, amigo!',
+        aboutDisclaimerTitle: 'Aviso de responsabilidad',
+        aboutDisclaimerBody: 'Esta aplicación fue creada con fines de entretenimiento. T2D Team no se hace responsable de ningún uso indebido con fines fraudulentos o ilegales.',
+        aboutDonateTitle: 'Apoya el desarrollo de CMkey',
+        aboutDonateDesc: '¿Qué te parece CMkey? ¡Invítale un café a T2D Team para que sigamos cuidando de CMkey! ☕',
+        aboutCopyright: '© 2026 T2D Team. Todos los derechos reservados.', aboutContactLabel: 'Contacto:',
+        hideToTrayBtn: 'Ocultar en bandeja', openBtn: 'Abrir', statusActive: 'Activo', stateOn: 'Activado', stateOff: 'Desactivado'
+      },
+      ja: {
+        accentColor: 'テーマ色:', compact: '縮小', expand: '展開',
+        tabBasic: '基本', tabTranslate: '翻訳', tabAbout: '情報',
+        typingModeLabel: '現在の入力モード', modeVi: 'ベトナム語', modeEn: '英語',
+        autoRestoreSub: '外国語を自動認識・復元', switchVE: 'V / E 切替',
+        inputMethodTitle: 'ベトナム語入力方式', hotkeysTitle: 'ショートカット',
+        hkFunnyTitle: 'FunnyMode 切替', hkFunnySub: 'Unicode同形文字へ高速変換',
+        hkTranslateTitle: '翻訳ポップアップを開く', hkTranslateSub: '入力欄の上に翻訳枠を表示',
+        funnySub: 'リアルタイム Unicode 同形文字変換',
+        keepUrlTitle: 'URL・@mention・#hashtag を保護', keepUrlSub: 'リンクやタグを変換せずそのまま保持',
+        liveTestTitle: 'リアルタイム変換テスト', sampleComment: '例文', copyBtn: 'コピー',
+        funnyPlaceholder: '変換をテストするテキストを入力...',
+        funnySampleComment: 'SNSで発言制限されるのが心配？そんな時は CMkey を使おう！',
+        funnySampleLink: '詳細は https://cmkey.app または @T2DTeam #CMkeyPC まで！',
+        funnyMutatedLabel: '{n} 文字を変換しました',
+        funnyEmptyOutput: '（変換結果がここに表示されます）',
+        translateModeTitle: '翻訳枠の表示方法', showTranslateBtn: '翻訳枠を表示',
+        modePopupTitle: 'オンデマンド翻訳ポップアップ', recommended: '推奨',
+        modePopupSub: 'キー', modePopupSub2: '→ 入力 → Enter でどのアプリにも挿入。',
+        modeAttachTitle: '入力欄の上に自動追従 (UIA)', modeAttachSub: 'UI Automation 対応アプリで自動表示します。',
+        translateLangTitle: '言語の選択', sourceLangLabel: '入力言語 (Source)', targetLangLabel: '出力言語 (Target)',
+        engineTitle: '翻訳コア',
+        engineOnlineTitle: '無料オンライン (軽量・要ネット)', engineOnlineSub: '複数ソースを自動切替、提供元にブロックされるかは運次第。',
+        engineOfflineSub: 'CTranslate2 / ONNX によるローカルオフライン翻訳',
+        engineQwenSub: 'AIにお任せ。ただし低スペックPCは厳しいかも。',
+        hlTitle: '選択テキスト翻訳', hlSub: 'Ctrl キーを押しながら選択時のみ',
+        hlIcon: '「翻訳」ボタンを表示', hlInstant: 'すぐに翻訳枠を表示',
+        searchLangPlaceholder: '言語を検索...',
+        aboutDesc: 'FunnyMode と高速翻訳。',
+        aboutTerms: '利用規約', aboutPrivacy: 'プライバシーポリシー',
+        aboutAndroid: 'CMkey には Android 版も用意されているよ！',
+        aboutDisclaimerTitle: '免責事項',
+        aboutDisclaimerBody: '本アプリは娯楽目的で制作されています。詐欺や違法行為などへの悪用について、T2D Team は一切の責任を負いません。',
+        aboutDonateTitle: 'CMkey の開発を応援する',
+        aboutDonateDesc: 'CMkey はいかがですか？T2D Team にコーヒーを一杯ご馳走して開発を応援してください！☕',
+        aboutCopyright: '© 2026 T2D Team. All rights reserved.', aboutContactLabel: '連絡先:',
+        hideToTrayBtn: 'トレイに格納', openBtn: '開く', statusActive: '稼働中', stateOn: 'オン', stateOff: 'オフ'
+      },
+      ko: {
+        accentColor: '강조 색상:', compact: '축소', expand: '확장',
+        tabBasic: '기본', tabTranslate: '빠른 번역', tabAbout: '정보',
+        typingModeLabel: '현재 입력 모드', modeVi: '베트남어', modeEn: '영어',
+        autoRestoreSub: '외국어 단어 자동 인식 및 복원', switchVE: 'V / E 전환',
+        inputMethodTitle: '베트남어 입력 방식', hotkeysTitle: '단축키',
+        hkFunnyTitle: 'FunnyMode 전환', hkFunnySub: '빠른 유니코드 유사 문자 변환',
+        hkTranslateTitle: '번역 팝업 열기', hkTranslateSub: '입력창 위에 번역 팝업 표시',
+        funnySub: '실시간 유니코드 유사 문자 변환',
+        keepUrlTitle: 'URL, @mention, #hashtag 유지', keepUrlSub: '링크와 태그가 깨지지 않도록 보호',
+        liveTestTitle: '실시간 변환 테스트', sampleComment: '예시', copyBtn: '복사',
+        funnyPlaceholder: '변환 결과를 미리 보려면 입력하세요...',
+        funnySampleComment: '솔직하게 말했다가 차단당할까 걱정되나요? CMkey를 써보세요!',
+        funnySampleLink: '자세한 내용은 https://cmkey.app 또는 @T2DTeam #CMkeyPC 참고!',
+        funnyMutatedLabel: '{n}개 문자 변환됨',
+        funnyEmptyOutput: '(변환된 결과가 여기에 표시됩니다)',
+        translateModeTitle: '번역 창 표시 방식', showTranslateBtn: '번역 창 표시',
+        modePopupTitle: '요청 시 플로팅 팝업', recommended: '추천',
+        modePopupSub: '단축키', modePopupSub2: '→ 팝업 입력 → Enter로 모든 앱/게임에 삽입.',
+        modeAttachTitle: '입력창 상단 자동 부착 (UIA)', modeAttachSub: 'UI Automation 지원 앱에서 자동으로 표시됩니다.',
+        translateLangTitle: '언어 선택', sourceLangLabel: '입력 언어 (Source)', targetLangLabel: '출력 언어 (Target)',
+        engineTitle: '번역 코어',
+        engineOnlineTitle: '무료 온라인 (가벼움, 인터넷 필요)', engineOnlineSub: '여러 무료 소스 순환, 제공업체 차단 여부는 복불복.',
+        engineOfflineSub: 'CTranslate2 / ONNX 기반 로컬 오프라인 번역',
+        engineQwenSub: 'AI가 다 처리해 줌 - 저사양 PC만 아니라면요.',
+        hlTitle: '드래그 번역', hlSub: 'Ctrl 키를 누른 상태에서만 실행',
+        hlIcon: '"번역" 플로팅 버튼 표시', hlInstant: '즉시 팝업 표시',
+        searchLangPlaceholder: '언어 검색...',
+        aboutDesc: 'FunnyMode 및 빠른 번역.',
+        aboutTerms: '이용약관', aboutPrivacy: '개인정보 처리방침',
+        aboutAndroid: 'CMkey는 Android 버전도 준비되어 있답니다!',
+        aboutDisclaimerTitle: '면책 조항',
+        aboutDisclaimerBody: '이 애플리케이션은 엔터테인먼트 목적으로 제작되었습니다. T2D Team은 사기 또는 불법 행위를 위한 어떠한 악용에 대해서도 책임지지 않습니다.',
+        aboutDonateTitle: 'CMkey 개발 후원하기',
+        aboutDonateDesc: 'CMkey가 마음에 드시나요? T2D Team에 커피 한 잔을 선물해 계속 발전할 수 있도록 응원해 주세요! ☕',
+        aboutCopyright: '© 2026 T2D Team. All rights reserved.', aboutContactLabel: '문의:',
+        hideToTrayBtn: '트레이로 숨기기', openBtn: '열기', statusActive: '작동 중', stateOn: '켜짐', stateOff: '꺼짐'
+      },
+      zh: {
+        accentColor: '主题色：', compact: '精简', expand: '展开',
+        tabBasic: '基础', tabTranslate: '快捷翻译', tabAbout: '关于',
+        typingModeLabel: '当前输入模式', modeVi: '越南语', modeEn: '英语',
+        autoRestoreSub: '自动识别并恢复外语单词', switchVE: '切换 V / E',
+        inputMethodTitle: '越南语输入方式', hotkeysTitle: '快捷键',
+        hkFunnyTitle: '开关 FunnyMode', hkFunnySub: '快速切换 Unicode 形近字变换',
+        hkTranslateTitle: '打开悬浮翻译框', hkTranslateSub: '在输入框上方呼出翻译窗口',
+        funnySub: '实时 Unicode 形近字变换',
+        keepUrlTitle: '保留 URL、@提及、#话题', keepUrlSub: '不破坏 https:// 链接和标签',
+        liveTestTitle: '实时变换预览', sampleComment: '示例', copyBtn: '复制',
+        funnyPlaceholder: '输入内容以预览变换效果...',
+        funnySampleComment: '担心畅所欲言时被平台禁言？试试 CMkey 吧！',
+        funnySampleLink: '更多信息请访问 https://cmkey.app 或联系 @T2DTeam #CMkeyPC！',
+        funnyMutatedLabel: '已变换 {n} 个字符',
+        funnyEmptyOutput: '（变换结果将显示在此处）',
+        translateModeTitle: '翻译框显示方式', showTranslateBtn: '显示翻译框',
+        modePopupTitle: '按需呼出悬浮翻译框', recommended: '推荐',
+        modePopupSub: '按', modePopupSub2: '→ 输入 → 回车直接插入任意应用/游戏。',
+        modeAttachTitle: '自动吸附在输入框上方 (UIA)', modeAttachSub: '在支持 UI Automation 的应用中自动显示。',
+        translateLangTitle: '语言选择', sourceLangLabel: '源语言 (Source)', targetLangLabel: '目标语言 (Target)',
+        engineTitle: '翻译核心',
+        engineOnlineTitle: '免费在线 (轻量，需联网)', engineOnlineSub: '多源自动轮换，全看运气会不会被服务商封禁。',
+        engineOfflineSub: '基于 CTranslate2 / ONNX 的本地离线翻译',
+        engineQwenSub: 'AI 全能搞定，电脑配置太低就没辙了。',
+        hlTitle: '划词翻译', hlSub: '仅在按住 Ctrl 键时触发',
+        hlIcon: '显示悬浮“翻译”按钮', hlInstant: '直接弹出结果',
+        searchLangPlaceholder: '搜索语言...',
+        aboutDesc: 'FunnyMode 与快速翻译。',
+        aboutTerms: '服务条款', aboutPrivacy: '隐私政策',
+        aboutAndroid: 'CMkey 也提供了 Android 版本哦，朋友！',
+        aboutDisclaimerTitle: '免责声明',
+        aboutDisclaimerBody: '本应用仅供娱乐用途。T2D Team 对任何利用本产品从事欺诈或违法行为的后果概不负责。',
+        aboutDonateTitle: '支持 CMkey 开发',
+        aboutDonateDesc: '觉得 CMkey 怎么样？请 T2D Team 喝杯咖啡，助力我们持续打磨 CMkey 吧！☕',
+        aboutCopyright: '© 2026 T2D Team. 保留所有权利。', aboutContactLabel: '联系：',
+        hideToTrayBtn: '隐藏到托盘', openBtn: '打开', statusActive: '运行中', stateOn: '已开启', stateOff: '已关闭'
+      },
+      ru: {
+        accentColor: 'Цвет:', compact: 'Свернуть', expand: 'Развернуть',
+        tabBasic: 'Основное', tabTranslate: 'Перевод', tabAbout: 'О программе',
+        typingModeLabel: 'Текущий режим ввода', modeVi: 'Вьетнамский', modeEn: 'Английский',
+        autoRestoreSub: 'Автоопределение и возврат иностранных слов', switchVE: 'Сменить V / E',
+        inputMethodTitle: 'Раскладка вьетнамского', hotkeysTitle: 'Горячие клавиши',
+        hkFunnyTitle: 'Вкл/Выкл FunnyMode', hkFunnySub: 'Быстрая замена на Unicode-омоглифы',
+        hkTranslateTitle: 'Открыть окно перевода', hkTranslateSub: 'Показать переводчик над полем ввода',
+        funnySub: 'Замена символов на омоглифы Unicode в реальном времени',
+        keepUrlTitle: 'Сохранять URL, @mention, #hashtag', keepUrlSub: 'Не изменять ссылки и теги',
+        liveTestTitle: 'Проверка преобразования', sampleComment: 'Пример', copyBtn: 'Копировать',
+        funnyPlaceholder: 'Введите текст для предпросмотра...',
+        funnySampleComment: 'Боишься получить бан за лишнее слово? Используй CMkey!',
+        funnySampleLink: 'Подробнее на https://cmkey.app или у @T2DTeam #CMkeyPC!',
+        funnyMutatedLabel: 'Преобразовано символов: {n}',
+        funnyEmptyOutput: '(Результат преобразования появится здесь)',
+        translateModeTitle: 'Отображение окна перевода', showTranslateBtn: 'Показать перевод',
+        modePopupTitle: 'Всплывающее окно по запросу', recommended: 'Рекомендуется',
+        modePopupSub: 'Нажмите', modePopupSub2: '→ введите текст → Enter для вставки везде.',
+        modeAttachTitle: 'Автопривязка над полем ввода (UIA)', modeAttachSub: 'Появляется в приложениях с поддержкой UI Automation.',
+        translateLangTitle: 'Выбор языков', sourceLangLabel: 'Исходный язык', targetLangLabel: 'Целевой язык',
+        engineTitle: 'Ядро перевода',
+        engineOnlineTitle: 'Бесплатный онлайн (Лёгкий, нужен интернет)', engineOnlineSub: 'Ротация бесплатных источников - как повезёт с блокировками.',
+        engineOfflineSub: 'Локальный офлайн-перевод через CTranslate2 / ONNX',
+        engineQwenSub: 'ИИ справится со всем - но слабый ПК не потянет.',
+        hlTitle: 'Перевод при выделении', hlSub: 'Срабатывать только при зажатом Ctrl',
+        hlIcon: 'Кнопка «Перевести»', hlInstant: 'Показать сразу',
+        searchLangPlaceholder: 'Поиск языка...',
+        aboutDesc: 'FunnyMode и быстрый перевод.',
+        aboutTerms: 'Условия использования', aboutPrivacy: 'Политика конфиденциальности',
+        aboutAndroid: 'У CMkey также есть версия для Android, друг!',
+        aboutDisclaimerTitle: 'Отказ от ответственности',
+        aboutDisclaimerBody: 'Приложение создано в развлекательных целях. T2D Team не несёт ответственности за любое использование продукта в мошеннических или незаконных целях.',
+        aboutDonateTitle: 'Поддержать разработку CMkey',
+        aboutDonateDesc: 'Как вам CMkey? Угостите T2D Team чашкой кофе, чтобы мы продолжали улучшать CMkey! ☕',
+        aboutCopyright: '© 2026 T2D Team. Все права защищены.', aboutContactLabel: 'Контакты:',
+        hideToTrayBtn: 'Свернуть в трей', openBtn: 'Открыть', statusActive: 'Активно', stateOn: 'Вкл', stateOff: 'Выкл'
+      }
+    };
+
+    const ALL_BUILTIN_COMMENT_SAMPLES = Object.values(UI_I18N).map(p => p.funnySampleComment);
+    const ALL_BUILTIN_LINK_SAMPLES = Object.values(UI_I18N).map(p => p.funnySampleLink);
+
+    /* =========================================================================
+       2. TRẠNG THÁI ỨNG DỤNG & CẦU NỐI WEBVIEW2 (NATIVE BRIDGE)
+       ========================================================================= */
+    const STORAGE_KEY = 'cmkey_webview2_settings_v2945';
+
+    function getDefaultState() {
+      return {
+        brandHex: '#7C3AED',
+        uiLang: 'vi',
+        isDark: false,
+        isCompact: false,
+        activeTab: 'basic',
+        isVietnamese: true,
+        inputMethod: 'Telex',
+        isFunnyMode: false,
+        funnyTransformMap: { ...HOMOGLYPH_MAP },
+        keepUrlMention: true,
+        translateUiMode: 'popup',
+        translateEngine: 'online', // 'online' | 'offline' | 'offline_qwen'
+        offlineStatus: 'idle',
+        offlineProgress: 0,
+        qwenStatus: 'idle',
+        qwenProgress: 0,
+        sourceLang: 'auto',
+        targetLang: 'en',
+        highlightTranslateEnabled: true,
+        highlightRequireCtrl: true,
+        highlightMode: 'icon'
+      };
+    }
+
+    let state = getDefaultState();
+    let toastTimer = null;
+    let activeLangSide = null;
+    let activeLangTrigger = null;
+    let offlineDownloadTimer = null;
+    let qwenDownloadTimer = null;
+
+    function postToNative(type, payload) {
+      try {
+        if (window.chrome && window.chrome.webview && typeof window.chrome.webview.postMessage === 'function') {
+          window.chrome.webview.postMessage({ type, payload: payload || {} });
+        }
+      } catch (e) {}
+    }
+
+    function persistAndSync(changeType) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      postToNative(changeType || 'settingsUpdated', state);
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = {
+            ...getDefaultState(),
+            ...parsed,
+            highlightRequireCtrl: true
+          };
+          if (state.activeTab === 'macro' || state.activeTab === 'exclude') state.activeTab = 'basic';
+        }
+      } catch (e) {}
+    }
+
+    /* API để ứng dụng C#/C++ (WebView2 ExecuteScriptAsync) gọi trực tiếp vào UI */
+    window.CMkeyBridge = {
+      setLogoUrl(url) {
+        if (!url) return;
+        ['headerLogoSlot', 'aboutLogoSlot'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = `<img src="${url}" alt="CMkey" onerror="renderFallbackLogo(this.parentElement)" />`;
+        });
+      },
+      setUniKeyConflict(isDetected, appName) {
+        const banner = document.getElementById('conflictBanner');
+        const title = document.getElementById('conflictTitleText');
+        if (appName && title) title.textContent = `Phát hiện bộ gõ khác (${appName}) đang chạy`;
+        if (banner) banner.classList.toggle('hidden', !isDetected);
+        requestWindowResize();
+      },
+      setOfflineDownloadProgress(percent, status, speedText) {
+        state.offlineStatus = status || 'downloading';
+        state.offlineProgress = Math.max(0, Math.min(100, Number(percent) || 0));
+        renderOfflineCard();
+        const bar = document.getElementById('offlineProgressBar');
+        const txt = document.getElementById('offlineProgressText');
+        const spd = document.getElementById('offlineSpeedText');
+        if (bar) bar.style.width = `${state.offlineProgress}%`;
+        if (txt) txt.textContent = `${state.offlineProgress}% (${Math.round(state.offlineProgress * 6.2)} / 620 MB)`;
+        if (spd && speedText) spd.textContent = speedText;
+      },
+      setQwenDownloadProgress(percent, status, speedText) {
+        state.qwenStatus = status || 'downloading';
+        state.qwenProgress = Math.max(0, Math.min(100, Number(percent) || 0));
+        renderQwenCard();
+        const bar = document.getElementById('qwenProgressBar');
+        const txt = document.getElementById('qwenProgressText');
+        const spd = document.getElementById('qwenSpeedText');
+        if (bar) bar.style.width = `${state.qwenProgress}%`;
+        if (txt) txt.textContent = `${state.qwenProgress}% (${Math.round(state.qwenProgress * 11.2)} / 1120 MB)`;
+        if (spd && speedText) spd.textContent = speedText;
+      },
+      applyNativeState(patch) {
+        if (!patch || typeof patch !== 'object') return;
+        const normalized = { ...patch };
+
+        // Chuẩn hóa cả PascalCase / camelCase / alias từ C# System.Text.Json
+        if (typeof patch.IsVietnamese === 'boolean') normalized.isVietnamese = patch.IsVietnamese;
+        if (typeof patch.IsFunnyMode === 'boolean') normalized.isFunnyMode = patch.IsFunnyMode;
+        else if (typeof patch.funnyMode === 'boolean') normalized.isFunnyMode = patch.funnyMode;
+
+        const rawMethod = patch.inputMethod ?? patch.InputMethod ?? patch.method ?? patch.Method;
+        if (typeof rawMethod === 'string' && rawMethod.trim()) {
+          normalized.inputMethod = rawMethod.trim().toUpperCase() === 'VNI' ? 'VNI' : 'Telex';
+        }
+
+        if (typeof patch.KeepUrlMention === 'boolean') normalized.keepUrlMention = patch.KeepUrlMention;
+        if (typeof patch.BrandHex === 'string') normalized.brandHex = patch.BrandHex;
+        if (typeof patch.UiLang === 'string') normalized.uiLang = patch.UiLang;
+        if (typeof patch.IsDark === 'boolean') normalized.isDark = patch.IsDark;
+        if (typeof patch.TranslateEngine === 'string') normalized.translateEngine = patch.TranslateEngine;
+        if (typeof patch.TranslateUiMode === 'string') normalized.translateUiMode = patch.TranslateUiMode;
+        if (typeof patch.SourceLang === 'string') normalized.sourceLang = patch.SourceLang;
+        if (typeof patch.TargetLang === 'string') normalized.targetLang = patch.TargetLang;
+        if (typeof patch.HighlightTranslateEnabled === 'boolean') normalized.highlightTranslateEnabled = patch.HighlightTranslateEnabled;
+        if (typeof patch.HighlightMode === 'string') normalized.highlightMode = patch.HighlightMode;
+        if (patch.funnyTransformMap && typeof patch.funnyTransformMap === 'object') {
+          normalized.funnyTransformMap = patch.funnyTransformMap;
+        }
+
+        state = {
+          ...state,
+          ...normalized,
+          highlightRequireCtrl: true
+        };
+        if (state.activeTab === 'macro' || state.activeTab === 'exclude') state.activeTab = 'basic';
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        applyAllStateToUI();
+      }
+    };
+
+    /* =========================================================================
+       3. TIỆN ÍCH CHUNG, MÀU CHỦ ĐẠO, NGÔN NGỮ GIAO DIỆN & KÍCH THƯỚC
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || '✓');
+      } catch (e) {
+        showToast('Không thể sao chép');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function openExternalLink(linkKey) {
+      postToNative('openExternalLink', { key: linkKey });
+      const labels = { terms: t('aboutTerms'), privacy: t('aboutPrivacy'), android: 'CMkey Android' };
+      showToast(`${labels[linkKey] || linkKey}...`);
+    }
+
+    function hexToRgb(hex) {
+      const c = hex.replace('#', '');
+      const n = parseInt(c.length === 3 ? c.split('').map(x => x + x).join('') : c, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function mixHex(hex, targetHex, w) {
+      const a = hexToRgb(hex), b = hexToRgb(targetHex);
+      const r = Math.round(a.r * (1 - w) + b.r * w);
+      const g = Math.round(a.g * (1 - w) + b.g * w);
+      const bl = Math.round(a.b * (1 - w) + b.b * w);
+      return `#${((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1).toUpperCase()}`;
+    }
+
+    function applyBrandColor(hex, skipSync) {
+      if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
+      const upper = hex.toUpperCase();
+      state.brandHex = upper;
+
+      const rgb = hexToRgb(upper);
+      const hover = mixHex(upper, '#000000', 0.14);
+      const dark = mixHex(upper, '#FFFFFF', 0.34);
+      const darkHover = mixHex(upper, '#FFFFFF', 0.48);
+      const darkRgb = hexToRgb(dark);
+
+      const root = document.documentElement;
+      root.style.setProperty('--accent', upper);
+      root.style.setProperty('--accent-hover', hover);
+      root.style.setProperty('--accent-soft', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.11)`);
+      root.style.setProperty('--accent-border', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.38)`);
+      root.style.setProperty('--accent-glow', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.32)`);
+      root.style.setProperty('--accent-dark', dark);
+      root.style.setProperty('--accent-dark-hover', darkHover);
+      root.style.setProperty('--accent-dark-soft', `rgba(${darkRgb.r}, ${darkRgb.g}, ${darkRgb.b}, 0.18)`);
+      root.style.setProperty('--accent-dark-border', `rgba(${darkRgb.r}, ${darkRgb.g}, ${darkRgb.b}, 0.46)`);
+
+      const picker = document.getElementById('customColorPicker');
+      if (picker) picker.value = upper;
+
+      document.querySelectorAll('.swatch-btn[data-swatch]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-swatch').toUpperCase() === upper);
+      });
+
+      if (!skipSync) persistAndSync('brandColorChanged');
+    }
+
+    function t(key) {
+      const pack = UI_I18N[state.uiLang] || UI_I18N.vi;
+      return pack[key] || UI_I18N.vi[key] || key;
+    }
+
+    function renderUiLangMenu() {
+      const menu = document.getElementById('uiLangMenu');
+      if (!menu) return;
+      menu.innerHTML = '';
+      UI_LANGUAGES.forEach(item => {
+        const isActive = item.code === state.uiLang;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `ui-lang-item${isActive ? ' active' : ''}`;
+        btn.innerHTML = `<span class="truncate">${escapeHtml(item.name)}</span>${isActive ? '<span>✓</span>' : ''}`;
+        btn.onclick = () => setUiLanguage(item.code);
+        menu.appendChild(btn);
+      });
+    }
+
+    function toggleUiLangMenu() {
+      const menu = document.getElementById('uiLangMenu');
+      const btn = document.getElementById('uiLangBtn');
+      if (!menu || !btn) return;
+      const willOpen = menu.classList.contains('hidden');
+      closeLangDropdown();
+      if (willOpen) {
+        renderUiLangMenu();
+        menu.classList.remove('hidden');
+        btn.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeUiLangMenu();
+      }
+    }
+
+    function closeUiLangMenu() {
+      const menu = document.getElementById('uiLangMenu');
+      const btn = document.getElementById('uiLangBtn');
+      if (menu) menu.classList.add('hidden');
+      if (btn) {
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setUiLanguage(langCode, skipSync) {
+      if (!UI_I18N[langCode]) langCode = 'vi';
+      state.uiLang = langCode;
+      document.documentElement.lang = langCode;
+      const found = UI_LANGUAGES.find(l => l.code === langCode) || UI_LANGUAGES[0];
+      const lbl = document.getElementById('uiLangLabel');
+      if (lbl) lbl.textContent = found.name;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key) el.textContent = t(key);
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (key) el.setAttribute('placeholder', t(key));
+      });
+
+      const funnyInput = document.getElementById('funnyTestInput');
+      if (funnyInput) {
+        const curVal = funnyInput.value.trim();
+        if (!curVal || ALL_BUILTIN_COMMENT_SAMPLES.includes(curVal)) {
+          funnyInput.value = t('funnySampleComment');
+        } else if (ALL_BUILTIN_LINK_SAMPLES.includes(curVal)) {
+          funnyInput.value = t('funnySampleLink');
+        }
+      }
+
+      const compactBtnText = document.getElementById('compactBtnText');
+      if (compactBtnText) compactBtnText.textContent = state.isCompact ? t('expand') : t('compact');
+      syncIndicators();
+      updateFunnyPreview();
+      closeUiLangMenu();
+
+      if (!skipSync) {
+        persistAndSync('uiLanguageChanged');
+        showToast(found.name);
+      }
+    }
+
+    function toggleTheme() {
+      state.isDark = !state.isDark;
+      applyThemeUI();
+      persistAndSync('themeChanged');
+    }
+
+    function applyThemeUI() {
+      document.documentElement.classList.toggle('dark', state.isDark);
+      const sun = document.getElementById('iconSun');
+      const moon = document.getElementById('iconMoon');
+      if (sun) sun.classList.toggle('hidden', !state.isDark);
+      if (moon) moon.classList.toggle('hidden', state.isDark);
+    }
+
+    function measureWindowHeight() {
+      const titleBar = document.getElementById('windowTitleBar');
+      const accentBar = document.querySelector('.accent-bar');
+      const conflictBanner = document.getElementById('conflictBanner');
+      const footer = document.querySelector('.app-footer');
+
+      const chromeHeight =
+        (titleBar ? titleBar.offsetHeight : 44) +
+        (accentBar ? accentBar.offsetHeight : 36) +
+        (conflictBanner && !conflictBanner.classList.contains('hidden') ? conflictBanner.offsetHeight + 10 : 0) +
+        (footer ? footer.offsetHeight : 38);
+
+      if (state.isCompact) {
+        const compactPanel = document.getElementById('compactPanel');
+        const bodyH = compactPanel ? Math.ceil(compactPanel.scrollHeight) : 210;
+        return chromeHeight + bodyH;
+      }
+
+      const tabsNav = document.querySelector('.tabs-nav');
+      const basicPanel = document.getElementById('panel-basic');
+      const tabsH = tabsNav ? tabsNav.offsetHeight : 40;
+      if (basicPanel && !basicPanel.classList.contains('hidden')) {
+        return chromeHeight + tabsH + Math.ceil(basicPanel.scrollHeight) + 24;
+      }
+      return 518;
+    }
+
+    function requestWindowResize() {
+      requestAnimationFrame(() => {
+        const targetWidth = state.isCompact ? 390 : 520;
+        const targetHeight = measureWindowHeight();
+        postToNative('windowResizeRequest', {
+          width: targetWidth,
+          height: targetHeight,
+          isCompact: state.isCompact,
+          devicePixelRatio: window.devicePixelRatio || 1
+        });
+      });
+    }
+
+    function toggleCompactMode(skipSync) {
+      if (skipSync !== true) state.isCompact = !state.isCompact;
+      closeLangDropdown();
+      closeUiLangMenu();
+
+      const toggleBtn = document.getElementById('btnCompactToggle');
+      if (toggleBtn) toggleBtn.blur();
+
+      const win = document.getElementById('appWindow');
+      const expanded = document.getElementById('expandedPanel');
+      const compact = document.getElementById('compactPanel');
+      const chevron = document.getElementById('compactChevron');
+      const label = document.getElementById('compactBtnText');
+
+      if (win) win.classList.toggle('is-compact', state.isCompact);
+      if (expanded) expanded.classList.toggle('hidden', state.isCompact);
+      if (compact) compact.classList.toggle('hidden', !state.isCompact);
+      if (chevron) chevron.style.transform = state.isCompact ? 'rotate(180deg)' : 'rotate(0deg)';
+      if (label) label.textContent = state.isCompact ? t('expand') : t('compact');
+
+      if (skipSync !== true) {
+        persistAndSync('compactModeChanged');
+        requestWindowResize();
+      }
+    }
+
+    function minimizeWindowNormal() {
+      postToNative('windowMinimizeToTaskbar', {});
+    }
+
+    function closeAppNormal() {
+      postToNative('windowCloseApp', {});
+    }
+
+    function hideToSystemTray() {
+      // CHỈ gửi lệnh ẩn cửa sổ xuống khay hệ thống — tuyệt đối không đụng vào FunnyMode hay cấu hình
+      postToNative('hideToSystemTray', {});
+      showToast(`${t('hideToTrayBtn')} ✓`);
+    }
+
+    function switchTab(tabId) {
+      if (tabId === 'macro' || tabId === 'exclude') tabId = 'basic';
+      state.activeTab = tabId;
+      closeLangDropdown();
+      closeUiLangMenu();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`panel-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+    }
+
+    /* =========================================================================
+       4. TAB CƠ BẢN & FUNNYMODE
+       ========================================================================= */
+    function toggleLanguage() {
+      state.isVietnamese = !state.isVietnamese;
+      syncIndicators();
+      persistAndSync('typingLanguageChanged');
+    }
+
+    function setInputMethod(method, skipSync) {
+      state.inputMethod = String(method || '').trim().toUpperCase() === 'VNI' ? 'VNI' : 'Telex';
+      document.querySelectorAll('[data-method]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-method') === state.inputMethod);
+      });
+      document.querySelectorAll('[data-compact-method]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-compact-method') === state.inputMethod);
+      });
+      if (!skipSync) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        postToNative('inputMethodChanged', {
+          ...state,
+          inputMethod: state.inputMethod,
+          method: state.inputMethod
+        });
+      }
+    }
+
+    function setFunnyMode(enabled, skipSync) {
+      state.isFunnyMode = Boolean(enabled);
+      syncIndicators();
+      if (!skipSync) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        postToNative('funnyModeChanged', {
+          ...state,
+          isFunnyMode: state.isFunnyMode,
+          funnyMode: state.isFunnyMode
+        });
+      }
+    }
+
+    function setKeepUrl(enabled) {
+      state.keepUrlMention = Boolean(enabled);
+      updateFunnyPreview();
+      persistAndSync('keepUrlChanged');
+    }
+
+    function syncIndicators() {
+      const basicBadge = document.getElementById('basicLangBadge');
+      const basicName = document.getElementById('basicLangName');
+      const compactBadge = document.getElementById('compactLangBadge');
+      const compactText = document.getElementById('compactLangText');
+
+      if (basicBadge) {
+        basicBadge.textContent = state.isVietnamese ? 'V' : 'E';
+        basicBadge.classList.toggle('is-en', !state.isVietnamese);
+      }
+      if (basicName) {
+        basicName.textContent = state.isVietnamese ? t('modeVi') : t('modeEn');
+        basicName.classList.toggle('is-en', !state.isVietnamese);
+      }
+
+      if (compactBadge) {
+        compactBadge.textContent = state.isVietnamese ? 'V' : 'E';
+        compactBadge.classList.toggle('is-en', !state.isVietnamese);
+      }
+      if (compactText) {
+        compactText.textContent = state.isVietnamese ? t('modeVi') : t('modeEn');
+        compactText.classList.toggle('is-en', !state.isVietnamese);
+      }
+
+      const masterToggle = document.getElementById('funnyMasterToggle');
+      const compactFunnyChk = document.getElementById('compactFunnyChk');
+      if (masterToggle) masterToggle.checked = state.isFunnyMode;
+      if (compactFunnyChk) compactFunnyChk.checked = state.isFunnyMode;
+
+      const heroCard = document.getElementById('funnyHeroCard');
+      const heroIcon = document.getElementById('funnyHeroIcon');
+      const compactFunnyCard = document.getElementById('compactFunnyCard');
+      const compactFunnyIcon = document.getElementById('compactFunnyIcon');
+      const tabFunnyDot = document.getElementById('tabFunnyDot');
+
+      if (heroCard) heroCard.classList.toggle('accent-card', state.isFunnyMode);
+      if (heroIcon) heroIcon.classList.toggle('active', state.isFunnyMode);
+      if (compactFunnyCard) compactFunnyCard.classList.toggle('accent-card', state.isFunnyMode);
+      if (compactFunnyIcon) compactFunnyIcon.classList.toggle('active', state.isFunnyMode);
+      if (tabFunnyDot) tabFunnyDot.classList.toggle('hidden', !state.isFunnyMode);
+
+      const compactState = document.getElementById('compactFunnyState');
+      if (compactState) {
+        compactState.textContent = state.isFunnyMode ? t('stateOn') : t('stateOff');
+        compactState.style.color = state.isFunnyMode ? 'var(--accent-ui)' : '';
+      }
+
+      const footerDot = document.getElementById('footerDot');
+      const footerText = document.getElementById('footerStatusText');
+      if (footerDot) footerDot.classList.toggle('is-funny', state.isFunnyMode);
+      if (footerText) footerText.textContent = `CMkey v2.9.45 • ${t('statusActive')}`;
+    }
+
+    function transformFunnyText(text, preserveSpecial) {
+      let mutatedCount = 0;
+      const map = state.funnyTransformMap || HOMOGLYPH_MAP;
+      const tokenRegex = /(https?:\/\/[^\s]+|www\.[^\s]+|@[A-Za-z0-9_.-]+|#[A-Za-z0-9_\u00C0-\u1EF9]+)/g;
+      const parts = preserveSpecial ? text.split(tokenRegex) : [text];
+
+      const output = parts.map(seg => {
+        if (preserveSpecial && tokenRegex.test(seg)) {
+          tokenRegex.lastIndex = 0;
+          return seg;
+        }
+        tokenRegex.lastIndex = 0;
+        let out = '';
+        for (const ch of seg) {
+          if (map[ch]) {
+            out += map[ch];
+            mutatedCount++;
+            continue;
+          }
+          out += ch;
+        }
+        return out;
+      }).join('');
+
+      return { output, mutatedCount };
+    }
+
+    function setFunnyTestInputFocus(focused) {
+      postToNative('funnyTestInputFocusChanged', { focused: Boolean(focused) });
+    }
+
+    function updateFunnyPreview() {
+      const inputEl = document.getElementById('funnyTestInput');
+      const outEl = document.getElementById('funnyTestOutput');
+      const counterEl = document.getElementById('funnyMutatedCounter');
+      if (!inputEl || !outEl || !counterEl) return;
+      const val = inputEl.value || '';
+      const { output, mutatedCount } = transformFunnyText(val, state.keepUrlMention);
+      outEl.textContent = output || t('funnyEmptyOutput');
+      counterEl.textContent = t('funnyMutatedLabel').replace('{n}', String(mutatedCount));
+    }
+
+    function fillFunnySample(kind) {
+      const el = document.getElementById('funnyTestInput');
+      if (!el) return;
+      el.value = kind === 'link' ? t('funnySampleLink') : t('funnySampleComment');
+      updateFunnyPreview();
+    }
+
+    function copyFunnyOutput() {
+      const el = document.getElementById('funnyTestOutput');
+      const txt = el ? el.textContent : '';
+      if (txt && txt !== t('funnyEmptyOutput')) copyText(txt, `${t('copyBtn')} ✓`);
+    }
+
+    /* =========================================================================
+       5. TAB DỊCH NHANH (POPUP, 63 NGUỒN / 84 ĐÍCH, 3 LÕI DỊCH THUẬT)
+       ========================================================================= */
+    function triggerTranslatePopup() {
+      postToNative('toggleTranslatePopup', {
+        sourceLang: state.sourceLang,
+        targetLang: state.targetLang,
+        engine: state.translateEngine
+      });
+    }
+
+    function setTranslateUiMode(mode, skipSync) {
+      state.translateUiMode = mode === 'attach' ? 'attach' : 'popup';
+      const cardPopup = document.getElementById('modeCardPopup');
+      const cardAttach = document.getElementById('modeCardAttach');
+      if (cardPopup) cardPopup.classList.toggle('active', state.translateUiMode === 'popup');
+      if (cardAttach) cardAttach.classList.toggle('active', state.translateUiMode === 'attach');
+      if (!skipSync) persistAndSync('translateUiModeChanged');
+    }
+
+    function setTranslateEngine(engine, skipSync) {
+      state.translateEngine = (engine === 'offline' || engine === 'offline_qwen') ? engine : 'online';
+      const cardOnline = document.getElementById('engineCardOnline');
+      const cardOffline = document.getElementById('engineCardOffline');
+      const cardQwen = document.getElementById('engineCardQwen');
+      const dlCard = document.getElementById('offlineDownloadCard');
+      const qwenCard = document.getElementById('qwenDownloadCard');
+      if (cardOnline) cardOnline.classList.toggle('active', state.translateEngine === 'online');
+      if (cardOffline) cardOffline.classList.toggle('active', state.translateEngine === 'offline');
+      if (cardQwen) cardQwen.classList.toggle('active', state.translateEngine === 'offline_qwen');
+      if (dlCard) dlCard.classList.toggle('hidden', state.translateEngine !== 'offline');
+      if (qwenCard) qwenCard.classList.toggle('hidden', state.translateEngine !== 'offline_qwen');
+      renderOfflineCard();
+      renderQwenCard();
+      if (!skipSync) persistAndSync('translateEngineChanged');
+    }
+
+    function renderOfflineCard() {
+      const sub = document.getElementById('offlineStatusSub');
+      const act = document.getElementById('offlineActionArea');
+      const prog = document.getElementById('offlineProgressWrap');
+      if (!sub || !act || !prog) return;
+
+      if (state.offlineStatus === 'idle') {
+        prog.classList.add('hidden');
+        sub.textContent = 'Chưa tải gói • Hỗ trợ 80+ ngôn ngữ ngoại tuyến';
+        act.innerHTML = `<button type="button" class="btn btn-sm btn-primary" onclick="startOfflineDownload()">Tải gói</button>`;
+      } else if (state.offlineStatus === 'downloading') {
+        prog.classList.remove('hidden');
+        sub.textContent = 'Đang tải gói dữ liệu về máy...';
+        act.innerHTML = `<button type="button" class="btn btn-sm btn-ghost" onclick="cancelOfflineDownload()">Hủy</button>`;
+      } else {
+        prog.classList.add('hidden');
+        sub.textContent = 'Đã cài đặt • Sẵn sàng dịch ngoại tuyến';
+        act.innerHTML = `
+          <span class="badge-green" style="align-self:center;">Sẵn sàng</span>
+          <button type="button" class="btn btn-sm btn-danger-soft" onclick="deleteOfflineModel()">Xóa</button>`;
+      }
+    }
+
+    function startOfflineDownload() {
+      state.offlineStatus = 'downloading';
+      state.offlineProgress = 0;
+      renderOfflineCard();
+      postToNative('offlineModelDownloadStart', { modelId: 'nllb' });
+
+      if (!(window.chrome && window.chrome.webview)) {
+        clearInterval(offlineDownloadTimer);
+        offlineDownloadTimer = setInterval(() => {
+          state.offlineProgress = Math.min(100, state.offlineProgress + 12);
+          window.CMkeyBridge.setOfflineDownloadProgress(state.offlineProgress, state.offlineProgress >= 100 ? 'ready' : 'downloading', '22.4 MB/s');
+          if (state.offlineProgress >= 100) clearInterval(offlineDownloadTimer);
+        }, 180);
+      }
+    }
+
+    function cancelOfflineDownload() {
+      clearInterval(offlineDownloadTimer);
+      state.offlineStatus = 'idle';
+      state.offlineProgress = 0;
+      renderOfflineCard();
+      postToNative('offlineModelDownloadCancel', { modelId: 'nllb' });
+    }
+
+    function deleteOfflineModel() {
+      state.offlineStatus = 'idle';
+      state.offlineProgress = 0;
+      renderOfflineCard();
+      postToNative('offlineModelDelete', { modelId: 'nllb' });
+    }
+
+    function renderQwenCard() {
+      const sub = document.getElementById('qwenStatusSub');
+      const act = document.getElementById('qwenActionArea');
+      const prog = document.getElementById('qwenProgressWrap');
+      if (!sub || !act || !prog) return;
+
+      if (state.qwenStatus === 'idle') {
+        prog.classList.add('hidden');
+        sub.textContent = 'Chưa tải gói • Hỗ trợ ngữ cảnh Nghiêm túc / Đời thường';
+        act.innerHTML = `<button type="button" class="btn btn-sm btn-primary" onclick="startQwenDownload()">Tải gói</button>`;
+      } else if (state.qwenStatus === 'downloading') {
+        prog.classList.remove('hidden');
+        sub.textContent = 'Đang tải mô hình AI về máy...';
+        act.innerHTML = `<button type="button" class="btn btn-sm btn-ghost" onclick="cancelQwenDownload()">Hủy</button>`;
+      } else {
+        prog.classList.add('hidden');
+        sub.textContent = 'Đã cài đặt • Sẵn sàng dịch AI ngoại tuyến';
+        act.innerHTML = `
+          <span class="badge-green" style="align-self:center;">Sẵn sàng</span>
+          <button type="button" class="btn btn-sm btn-danger-soft" onclick="deleteQwenModel()">Xóa</button>`;
+      }
+    }
+
+    function startQwenDownload() {
+      state.qwenStatus = 'downloading';
+      state.qwenProgress = 0;
+      renderQwenCard();
+      postToNative('qwenModelDownloadStart', { modelId: 'qwen2.5-1.5b-q4' });
+
+      if (!(window.chrome && window.chrome.webview)) {
+        clearInterval(qwenDownloadTimer);
+        qwenDownloadTimer = setInterval(() => {
+          state.qwenProgress = Math.min(100, state.qwenProgress + 12);
+          window.CMkeyBridge.setQwenDownloadProgress(state.qwenProgress, state.qwenProgress >= 100 ? 'ready' : 'downloading', '28.5 MB/s');
+          if (state.qwenProgress >= 100) clearInterval(qwenDownloadTimer);
+        }, 170);
+      }
+    }
+
+    function cancelQwenDownload() {
+      clearInterval(qwenDownloadTimer);
+      state.qwenStatus = 'idle';
+      state.qwenProgress = 0;
+      renderQwenCard();
+      postToNative('qwenModelDownloadCancel', { modelId: 'qwen2.5-1.5b-q4' });
+    }
+
+    function deleteQwenModel() {
+      state.qwenStatus = 'idle';
+      state.qwenProgress = 0;
+      renderQwenCard();
+      postToNative('qwenModelDelete', { modelId: 'qwen2.5-1.5b-q4' });
+    }
+
+    function getLangName(list, code) {
+      const f = list.find(i => i.code === code);
+      return f ? f.name : code;
+    }
+
+    function syncLanguageLabels() {
+      const srcName = getLangName(SOURCE_LANGUAGES, state.sourceLang);
+      const tgtName = getLangName(TARGET_LANGUAGES, state.targetLang);
+      const srcEl = document.getElementById('srcLangLabel');
+      const tgtEl = document.getElementById('tgtLangLabel');
+      if (srcEl) srcEl.textContent = srcName;
+      if (tgtEl) tgtEl.textContent = tgtName;
+
+      const compactPair = document.getElementById('compactTranslatePair');
+      if (compactPair) {
+        compactPair.textContent = `${srcName.split(' (')[0]} → ${tgtName.split(' (')[0]}`;
+      }
+    }
+
+    function openLangDropdown(side, triggerEl) {
+      const portal = document.getElementById('langDropdownPortal');
+      if (!portal) return;
+      closeUiLangMenu();
+      if (activeLangSide === side && activeLangTrigger === triggerEl && !portal.classList.contains('hidden')) {
+        closeLangDropdown();
+        return;
+      }
+      activeLangSide = side;
+      activeLangTrigger = triggerEl;
+
+      const rect = triggerEl.getBoundingClientRect();
+      const width = Math.max(230, rect.width);
+      let left = rect.left;
+      if (left + width > window.innerWidth - 10) left = window.innerWidth - width - 10;
+      let top = rect.bottom + 5;
+      if (top + 275 > window.innerHeight - 10) top = Math.max(10, rect.top - 275);
+
+      portal.style.width = `${width}px`;
+      portal.style.left = `${left}px`;
+      portal.style.top = `${top}px`;
+      portal.classList.remove('hidden');
+
+      const input = document.getElementById('langSearchInput');
+      if (input) {
+        input.value = '';
+        renderLangDropdownItems();
+        setTimeout(() => input.focus(), 15);
+      }
+    }
+
+    function closeLangDropdown() {
+      activeLangSide = null;
+      activeLangTrigger = null;
+      const portal = document.getElementById('langDropdownPortal');
+      if (portal) portal.classList.add('hidden');
+    }
+
+    function renderLangDropdownItems() {
+      const listEl = document.getElementById('langDropdownList');
+      const metaEl = document.getElementById('langDropdownMeta');
+      const searchEl = document.getElementById('langSearchInput');
+      if (!listEl || !metaEl) return;
+
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const isSrc = activeLangSide === 'source';
+      const data = isSrc ? SOURCE_LANGUAGES : TARGET_LANGUAGES;
+      const selected = isSrc ? state.sourceLang : state.targetLang;
+
+      const filtered = data.filter(i => i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q));
+      metaEl.textContent = `${filtered.length} / ${data.length}`;
+
+      listEl.innerHTML = '';
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="hint-text" style="text-align:center; padding:12px;">—</div>';
+        return;
+      }
+      filtered.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `lang-option${item.code === selected ? ' active' : ''}`;
+        btn.innerHTML = `<span class="truncate">${escapeHtml(item.name)}</span>${item.code === selected ? '<span>✓</span>' : ''}`;
+        btn.onclick = () => {
+          if (isSrc) state.sourceLang = item.code;
+          else state.targetLang = item.code;
+          syncLanguageLabels();
+          closeLangDropdown();
+          persistAndSync('translateLanguageChanged');
+        };
+        listEl.appendChild(btn);
+      });
+    }
+
+    function swapLanguages() {
+      if (state.sourceLang === 'auto') state.sourceLang = 'vi';
+      if (!SOURCE_LANGUAGES.some(l => l.code === state.targetLang)) {
+        showToast('Target-only language');
+        return;
+      }
+      const tmp = state.sourceLang;
+      state.sourceLang = state.targetLang;
+      state.targetLang = tmp;
+      syncLanguageLabels();
+      persistAndSync('translateLanguageChanged');
+    }
+
+    function setHighlightTranslate(enabled, skipSync) {
+      state.highlightTranslateEnabled = Boolean(enabled);
+      const sub = document.getElementById('highlightSubOptions');
+      const iconChk = document.getElementById('chkHlModeIcon');
+      const instantChk = document.getElementById('chkHlModeInstant');
+      if (sub) {
+        sub.style.opacity = state.highlightTranslateEnabled ? '1' : '0.45';
+        sub.style.pointerEvents = state.highlightTranslateEnabled ? 'auto' : 'none';
+      }
+      if (iconChk) iconChk.disabled = !state.highlightTranslateEnabled;
+      if (instantChk) instantChk.disabled = !state.highlightTranslateEnabled;
+      if (!skipSync) persistAndSync('highlightTranslateChanged');
+    }
+
+    function syncHighlightModeSwitches() {
+      const iconChk = document.getElementById('chkHlModeIcon');
+      const instantChk = document.getElementById('chkHlModeInstant');
+      if (iconChk) iconChk.checked = state.highlightMode === 'icon';
+      if (instantChk) instantChk.checked = state.highlightMode === 'instant';
+    }
+
+    function onHighlightModeSwitch(mode, checked) {
+      if (checked) {
+        setHighlightMode(mode);
+      } else {
+        setHighlightMode(mode === 'icon' ? 'instant' : 'icon');
+      }
+    }
+
+    function setHighlightMode(mode, skipSync) {
+      state.highlightMode = mode === 'instant' ? 'instant' : 'icon';
+      syncHighlightModeSwitches();
+      if (!skipSync) persistAndSync('highlightModeChanged');
+    }
+
+    /* =========================================================================
+       6. XUNG ĐỘT BỘ GÕ & KHỞI TẠO TOÀN BỘ GIAO DIỆN
+       ========================================================================= */
+    function resolveConflictKillOther() {
+      const banner = document.getElementById('conflictBanner');
+      if (banner) banner.classList.add('hidden');
+      postToNative('killConflictingIme');
+      requestWindowResize();
+    }
+
+    function dismissConflictBanner() {
+      const banner = document.getElementById('conflictBanner');
+      if (banner) banner.classList.add('hidden');
+      requestWindowResize();
+    }
+
+    function applyAllStateToUI() {
+      applyThemeUI();
+      applyBrandColor(state.brandHex, true);
+      setUiLanguage(state.uiLang || 'vi', true);
+      toggleCompactMode(true);
+      switchTab(state.activeTab || 'basic');
+      setInputMethod(state.inputMethod, true);
+
+      const chkKeepUrl = document.getElementById('chkKeepUrl');
+      const chkHl = document.getElementById('chkHighlightTranslate');
+
+      if (chkKeepUrl) chkKeepUrl.checked = state.keepUrlMention;
+      if (chkHl) chkHl.checked = state.highlightTranslateEnabled;
+
+      const uiModeEl = document.querySelector(`input[name="translateUiMode"][value="${state.translateUiMode}"]`);
+      if (uiModeEl) uiModeEl.checked = true;
+      const engEl = document.querySelector(`input[name="translateEngine"][value="${state.translateEngine}"]`);
+      if (engEl) engEl.checked = true;
+
+      setTranslateUiMode(state.translateUiMode, true);
+      setTranslateEngine(state.translateEngine, true);
+      setHighlightMode(state.highlightMode, true);
+      setHighlightTranslate(state.highlightTranslateEnabled, true);
+
+      syncLanguageLabels();
+      updateFunnyPreview();
+      syncIndicators();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLangDropdown();
+        closeUiLangMenu();
+      }
+    });
+
+    document.addEventListener('mousedown', (e) => {
+      const portal = document.getElementById('langDropdownPortal');
+      if (portal && !portal.contains(e.target) && !e.target.closest('.lang-trigger')) {
+        closeLangDropdown();
+      }
+      const uiLangWrap = document.getElementById('uiLangWrap');
+      if (uiLangWrap && !uiLangWrap.contains(e.target)) {
+        closeUiLangMenu();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      applyAllStateToUI();
+
+      const titleBar = document.getElementById('windowTitleBar');
+      if (titleBar) {
+        titleBar.addEventListener('mousedown', (e) => {
+          if (e.button === 0 && !e.target.closest('button')) {
+            postToNative('windowDrag', {});
+          }
+        });
+      }
+
+      postToNative('uiReady', { version: '2.9.45' });
+      requestWindowResize();
+    });
+  </script>
+</body>
+</html>

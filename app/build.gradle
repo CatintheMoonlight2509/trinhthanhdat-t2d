@@ -1,0 +1,203 @@
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(new FileInputStream(localPropertiesFile))
+}
+def cmkeyAdmobAppId = localProperties.getProperty(
+        "cmkeyAdmobAppId", "ca-app-pub-3940256099942544~3347511713")
+def cmkeyAdmobBannerId = localProperties.getProperty(
+        "cmkeyAdmobBannerId", "ca-app-pub-3940256099942544/6300978111")
+def cmkeyAdmobRewardedId = localProperties.getProperty(
+        "cmkeyAdmobRewardedId", "ca-app-pub-3940256099942544/5224354917")
+def quoteBuildConfigString = { String value ->
+    '"' + value.replace('\\', '\\\\').replace('"', '\\"') + '"'
+}
+
+android {
+    compileSdk 36
+    namespace 'org.dslul.openboard.inputmethod.latin'
+
+    defaultConfig {
+        applicationId "com.trinhthanhdat.cmkey"
+        minSdkVersion 24
+        targetSdkVersion 36
+        versionCode 22
+        versionName '2.9.45'
+        manifestPlaceholders = [
+            hideSoftInputPermission: "org.dslul.openboard.inputmethod.latin.HIDE_SOFT_INPUT",
+            dictionaryUnknownClientAction: "org.dslul.openboard.inputmethod.dictionarypack.aosp.UNKNOWN_CLIENT"
+        ]
+        buildConfigField "String", "HIDE_SOFT_INPUT_ACTION", '"org.dslul.openboard.inputmethod.latin.HIDE_SOFT_INPUT"'
+        buildConfigField "String", "DICTIONARY_PACK_DOMAIN", '"org.dslul.openboard.inputmethod.dictionarypack.aosp"'
+        buildConfigField "String", "PROMO_YLITE_URL", '"https://play.google.com/store/apps/details?id=com.ysmart.v2"'
+        buildConfigField "String", "ADMOB_APP_ID", quoteBuildConfigString(cmkeyAdmobAppId)
+        buildConfigField "String", "ADMOB_BANNER_ID", quoteBuildConfigString(cmkeyAdmobBannerId)
+        buildConfigField "String", "ADMOB_REWARDED_ID", quoteBuildConfigString(cmkeyAdmobRewardedId)
+        buildConfigField "boolean", "PREMIUM_USE_TEST_DURATIONS", "false"
+        // Chỉ đóng gói bản dịch tiếng Anh + Việt; loại bỏ ~88 gói ngôn ngữ AOSP thừa khỏi APK.
+        resConfigs "en", "vi"
+        ndk {
+            // ARM-only (32-bit v7a for older devices + 64-bit v8a). x86 is not shipped.
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(keystoreProperties['storeFile'] ?: "ThanhDat.jks")
+            storePassword keystoreProperties['storePassword']
+            keyAlias keystoreProperties['keyAlias']
+            keyPassword keystoreProperties['keyPassword']
+        }
+    }
+
+    buildTypes {
+        debug {
+            buildConfigField "boolean", "PREMIUM_USE_TEST_DURATIONS", "false"
+        }
+        release {
+            buildConfigField "boolean", "PREMIUM_USE_TEST_DURATIONS", "false"
+            minifyEnabled true
+            shrinkResources true
+            debuggable false
+            jniDebuggable false
+            renderscriptDebuggable false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+
+    // externalNativeBuild bị tắt: NDK ndkBuild không xử lý được đường dẫn chứa
+    // dấu cách ("keyboard - Copy"). Thư viện .so đã build sẵn được đặt trong
+    // src/main/jniLibs/ nên không cần biên dịch native lại.
+    // externalNativeBuild {
+    //     ndkBuild {
+    //         path 'src/main/jni/Android.mk'
+    //     }
+    // }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false  // Disable lintVitalRelease; pre-existing MissingDefaultResource issues in resources
+    }
+
+    // NDK r28: libjni_latinime.so was rebuilt with Clang 19 + 16KB LOAD alignment
+    // (required by Play's 16 KB page-size policy). jniLibs/ holds the prebuilt .so;
+    // externalNativeBuild stays off (spaced path), ndk-build is run manually.
+    ndkVersion '28.2.13676358'
+    androidResources {
+        noCompress 'dict'
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.google.code.findbugs:jsr305:3.0.2'
+    // Force recent fragment/activity so the Play Console "outdated SDK" warnings clear.
+    // App code uses android.app.Fragment (framework), not androidx.fragment, so the bump
+    // only changes the packaged support-library version — no API-compat risk on our code.
+    constraints {
+        implementation('androidx.fragment:fragment:1.8.5')
+        implementation('androidx.activity:activity:1.10.1')
+    }
+    implementation 'androidx.fragment:fragment:1.8.5'
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    releaseImplementation 'com.google.android.gms:play-services-ads:24.7.0'
+    // Billing lives only in the release monetization impl; debug keeps its no-op stub.
+    releaseImplementation 'com.android.billingclient:billing:8.0.0'
+    testImplementation 'junit:junit:4.13.2'
+}
+repositories {
+    mavenCentral()
+}
+
+// Deletes the previous release APK/AAB BEFORE assemble/bundle run, so an "UP-TO-DATE"
+// verdict can't silently leave a stale binary in place. Without this a skipped
+// assembleRelease keeps last build's app-release.apk while bundleRelease still produces a
+// fresh AAB — the "only the AAB is new" failure. Registered as a real task so it can be
+// wired as a dependency; the copy step also takes it so ordering is guaranteed.
+tasks.register("clearReleaseOutputs") {
+    doLast {
+        delete "$buildDir/outputs/apk/release/app-release.apk"
+        delete "$buildDir/outputs/bundle/release/app-release.aab"
+    }
+}
+
+// Both producers must run after the stale outputs are gone — otherwise the up-to-date
+// check would still see the old file present and skip the rebuild. assembleRelease /
+// bundleRelease are registered by AGP lazily, so configure them once they exist.
+tasks.matching { it.name in ["assembleRelease", "bundleRelease"] }.configureEach {
+    mustRunAfter "clearReleaseOutputs"
+}
+
+tasks.register("copyOutputs") {
+    dependsOn "clearReleaseOutputs", "assembleRelease", "bundleRelease"
+
+    doLast {
+        // Gom cả APK + AAB vào 1 thư mục release-output/ ở root cho dễ lấy.
+        def outDir = file("${project.rootDir}/release-output")
+        outDir.mkdirs()
+
+        // 1. Copy APK
+        def apkSrc = file("$buildDir/outputs/apk/release/app-release.apk")
+        def apkDest = file("$outDir/CMkey.apk")
+        if (apkSrc.exists()) {
+            java.nio.file.Files.copy(
+                apkSrc.toPath(),
+                apkDest.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING
+            )
+            println "✅ Copied APK to $apkDest"
+        } else {
+            println "⚠️ Source APK not found at $apkSrc"
+        }
+
+        // 2. Copy AAB
+        def aabSrc = file("$buildDir/outputs/bundle/release/app-release.aab")
+        def aabDest = file("$outDir/CMkey.aab")
+        if (aabSrc.exists()) {
+            java.nio.file.Files.copy(
+                aabSrc.toPath(),
+                aabDest.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING
+            )
+            println "✅ Copied AAB to $aabDest"
+        } else {
+            println "⚠️ Source AAB not found at $aabSrc"
+        }
+    }
+}

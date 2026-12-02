@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Custom layout for "How to Use" dialog.
+     Root is ScrollView so content is never clipped on small screens. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/tv_how_to_use_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:lineSpacingMultiplier="1.3"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="16dp"
+        android:textColor="?android:attr/textColorPrimary"
+        android:text="@string/how_to_use_content" />
+
+</ScrollView>

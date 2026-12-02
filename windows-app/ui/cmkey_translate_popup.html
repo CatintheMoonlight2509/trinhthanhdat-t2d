@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMkey v2.9.45 — Dịch nhanh</title>
+  <script>
+    window.FALLBACK_LOGO_SVG = '';
+    window.renderFallbackLogo = function (container) {
+      if (container) container.innerHTML = window.FALLBACK_LOGO_SVG;
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — ĐỒNG BỘ 100% VỚI CỬA SỔ CHÍNH CMKEY (CSS THUẦN OFFLINE)
+       ========================================================================= */
+    :root {
+      --accent: #7C3AED;
+      --accent-hover: #6D28D9;
+      --accent-soft: rgba(124, 58, 237, 0.11);
+      --accent-border: rgba(124, 58, 237, 0.36);
+
+      --accent-dark: #A78BFA;
+      --accent-dark-hover: #C4B5FD;
+      --accent-dark-soft: rgba(167, 139, 250, 0.18);
+      --accent-dark-border: rgba(167, 139, 250, 0.45);
+
+      --accent-ui: var(--accent);
+      --accent-ui-hover: var(--accent-hover);
+      --accent-ui-soft: var(--accent-soft);
+      --accent-ui-border: var(--accent-border);
+      --accent-ui-contrast: #FFFFFF;
+
+      --bg-canvas: #eef1f7;
+      --bg-window: #f6f7fb;
+      --bg-titlebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-muted: #f2f4f9;
+      --bg-output: #faf8ff;
+      --bg-input: #ffffff;
+      --bg-hover: rgba(15, 23, 42, 0.06);
+      --bg-flyout: #ffffff;
+      --bg-footer: #f1f3f8;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --border-subtle: rgba(15, 23, 42, 0.085);
+      --border-input: rgba(15, 23, 42, 0.15);
+
+      --shadow-window: 0 20px 50px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      --shadow-flyout: 0 14px 34px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba(15, 23, 42, 0.09);
+      --radius-window: 12px;
+    }
+
+    html.dark {
+      --accent-ui: var(--accent-dark);
+      --accent-ui-hover: var(--accent-dark-hover);
+      --accent-ui-soft: var(--accent-dark-soft);
+      --accent-ui-border: var(--accent-dark-border);
+      --accent-ui-contrast: #0f172a;
+
+      --bg-canvas: #10121a;
+      --bg-window: #1c1f2b;
+      --bg-titlebar: #232736;
+      --bg-card: #242838;
+      --bg-card-muted: #181b26;
+      --bg-output: #212236;
+      --bg-input: #171a24;
+      --bg-hover: rgba(255, 255, 255, 0.08);
+      --bg-flyout: #262a3b;
+      --bg-footer: #181b25;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --border-subtle: rgba(255, 255, 255, 0.085);
+      --border-input: rgba(255, 255, 255, 0.16);
+
+      --shadow-window: 0 24px 58px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.11);
+      --shadow-flyout: 0 18px 42px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    /* =========================================================================
+       2. RESET & KHUNG CỬA SỔ DỊCH THUẬT (HỖ TRỢ THU NHỎ / PHÓNG TO / WEBVIEW2)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    button:focus { outline: none; }
+    button:focus-visible {
+      outline: 2px solid var(--accent-ui);
+      outline-offset: 1px;
+    }
+
+    .hidden { display: none !important; }
+    .select-text { user-select: text; }
+    .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .font-mono {
+      font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+    }
+
+    /* Shell căn giữa khi chạy Preview; khi nhúng WebView2 sẽ phủ kín 100% Form */
+    .viewport-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .translate-window {
+      width: 100%;
+      max-width: 500px;
+      height: 440px;
+      max-height: 100%;
+      background-color: var(--bg-window);
+      border-radius: var(--radius-window);
+      box-shadow: var(--shadow-window);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transform: translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0);
+      transition: max-width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.18s ease,
+                  transform 0.18s ease;
+    }
+
+    .translate-window.is-dragging {
+      transition: none !important;
+    }
+
+    /* Trạng thái Phóng to: mở rộng và tự chuyển 2 ô sang bố cục song song 2 cột */
+    .translate-window.is-maximized {
+      max-width: 860px;
+      height: 540px;
+      transform: none;
+    }
+
+    /* Trạng thái giả lập Thu nhỏ / Đóng chỉ dùng khi test trên trình duyệt Preview */
+    .translate-window.is-preview-hidden {
+      opacity: 0;
+      transform: translate3d(var(--drag-x, 0px), calc(var(--drag-y, 0px) + 14px), 0) scale(0.94);
+      pointer-events: none;
+    }
+
+    /* Khi chạy thật trong WebView2 (host Windows đặt kích thước Form chuẩn) */
+    body.in-webview .viewport-shell {
+      padding: 0;
+    }
+    body.in-webview .translate-window,
+    body.in-webview .translate-window.is-maximized {
+      max-width: 100%;
+      height: 100%;
+      border-radius: 0;
+      box-shadow: none;
+      transform: none;
+    }
+
+    @media (max-width: 540px) {
+      .viewport-shell { padding: 0; }
+      .translate-window,
+      .translate-window.is-maximized {
+        max-width: 100%;
+        height: 100%;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Thanh cuộn mảnh chuẩn Win11 */
+    .win-scroll {
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .win-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .win-scroll::-webkit-scrollbar-track { background: transparent; }
+    .win-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.3);
+      border-radius: 999px;
+    }
+    .win-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.52);
+    }
+
+    /* =========================================================================
+       3. THANH TIÊU ĐỀ (KÉO THẢ DI CHUYỂN + THU NHỎ / PHÓNG TO / ĐÓNG)
+       ========================================================================= */
+    .titlebar {
+      height: 42px;
+      padding: 0 8px 0 12px;
+      background-color: var(--bg-titlebar);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      cursor: grab;
+      touch-action: none;
+    }
+    .titlebar:active {
+      cursor: grabbing;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .engine-pill {
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .engine-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #10b981;
+    }
+
+    .title-controls {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .win-btn {
+      width: 30px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .win-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .win-btn.active {
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+    }
+    .win-btn.close-btn:hover {
+      background-color: #c42b1c;
+      color: #ffffff;
+    }
+
+    .title-sep {
+      width: 1px;
+      height: 14px;
+      background-color: var(--border-subtle);
+      margin: 0 3px;
+    }
+
+    /* =========================================================================
+       4. THANH CHỌN NGÔN NGỮ (GRID CÂN ĐỐI 1FR - 34PX - 1FR, KHÔNG LỆCH LAYOUT)
+       ========================================================================= */
+    .lang-bar {
+      padding: 9px 12px;
+      background-color: var(--bg-card-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .lang-trigger {
+      width: 100%;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .lang-trigger:hover {
+      border-color: var(--accent-ui);
+    }
+    .lang-trigger.target-trigger {
+      color: var(--accent-ui);
+      border-color: var(--accent-ui-border);
+    }
+
+    .swap-btn {
+      width: 34px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-ui);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s ease, transform 0.14s ease, border-color 0.14s ease;
+    }
+    .swap-btn:hover {
+      background-color: var(--accent-ui-soft);
+      border-color: var(--accent-ui-border);
+    }
+    .swap-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* =========================================================================
+       5. KHU VỰC DỊCH CHÍNH (XẾP DỌC KHI GỌN / 2 CỘT NGANG KHI PHÓNG TO)
+       ========================================================================= */
+    .translate-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Tự động chuyển sang bố cục 2 cột song song khi Phóng to (hoặc Form rộng >= 660px) */
+    .translate-window.is-maximized .translate-body {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr;
+    }
+    @media (min-width: 660px) {
+      body.in-webview .translate-body {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr;
+      }
+    }
+
+    .pane-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .pane-card.input-card:focus-within {
+      border-color: var(--accent-ui);
+      box-shadow: 0 0 0 2.5px var(--accent-ui-soft);
+    }
+    .pane-card.output-card {
+      background-color: var(--bg-output);
+      border-color: var(--accent-ui-border);
+    }
+
+    .pane-header {
+      height: 32px;
+      padding: 0 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pane-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .pane-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-ui);
+      white-space: nowrap;
+    }
+
+    .status-badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 600;
+      background-color: var(--bg-card-muted);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .status-badge.is-live {
+      background-color: rgba(16, 185, 129, 0.15);
+      color: #059669;
+    }
+    html.dark .status-badge.is-live { color: #34d399; }
+    .status-badge.is-loading {
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+    }
+
+    .pane-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--bg-hover);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .tool-btn:hover {
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+    }
+    .tool-btn.danger:hover {
+      background-color: rgba(239, 68, 68, 0.13);
+      color: #dc2626;
+    }
+    html.dark .tool-btn.danger:hover { color: #f87171; }
+    .tool-btn.paste-mini {
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+    }
+    .tool-btn.paste-mini:hover {
+      background-color: var(--accent-ui);
+      color: var(--accent-ui-contrast);
+    }
+
+    .history-count-badge {
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background-color: var(--accent-ui);
+      color: var(--accent-ui-contrast);
+      font-size: 9.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .funny-chip {
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card-muted);
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .funny-chip:hover {
+      border-color: var(--accent-ui-border);
+      color: var(--text-primary);
+    }
+    .funny-chip.active {
+      background-color: var(--accent-ui-soft);
+      border-color: var(--accent-ui-border);
+      color: var(--accent-ui);
+    }
+    .funny-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--text-muted);
+    }
+    .funny-chip.active .funny-chip-dot {
+      background-color: #e879f9;
+      box-shadow: 0 0 7px rgba(232, 121, 249, 0.9);
+    }
+
+    .source-textarea {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      padding: 10px 11px;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 13px;
+      line-height: 1.5;
+      user-select: text;
+    }
+    .source-textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.78;
+    }
+
+    .output-display {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      padding: 10px 11px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.52;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+    }
+    .output-display.is-empty {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-style: italic;
+      opacity: 0.8;
+      user-select: none;
+    }
+
+    .pane-footer {
+      height: 30px;
+      padding: 0 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .pane-footer-btn {
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent-ui);
+      background-color: var(--accent-ui-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .pane-footer-btn:hover {
+      background-color: var(--accent-ui);
+      color: var(--accent-ui-contrast);
+    }
+
+    /* Bộ chọn Ngữ cảnh bản dịch (Nghiêm túc / Đời thường) */
+    .tone-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 6px;
+      background-color: var(--bg-card-muted);
+      border: 1px solid var(--border-subtle);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .tone-btn {
+      height: 20px;
+      padding: 0 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+      white-space: nowrap;
+    }
+    .tone-btn:hover {
+      color: var(--text-primary);
+    }
+    .tone-btn.active {
+      background-color: var(--accent-ui);
+      color: var(--accent-ui-contrast);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+    }
+
+    .btn {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background-color 0.14s ease, opacity 0.14s ease;
+    }
+    .btn-primary {
+      background-color: var(--accent-ui);
+      color: var(--accent-ui-contrast);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-ui-hover);
+    }
+
+    /* =========================================================================
+       6. NGĂN LỊCH SỬ & CLIPBOARD (GHIM / DÁN / XÓA)
+       ========================================================================= */
+    .history-overlay {
+      position: absolute;
+      inset: 42px 0 0 0;
+      z-index: 120;
+      background-color: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(2px);
+      display: flex;
+      justify-content: flex-end;
+    }
+    html.dark .history-overlay {
+      background-color: rgba(0, 0, 0, 0.48);
+    }
+
+    .history-drawer {
+      width: 310px;
+      max-width: 90%;
+      height: 100%;
+      background-color: var(--bg-flyout);
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: -10px 0 28px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    html.dark .history-drawer {
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .history-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .history-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .history-toolbar {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-card-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .history-tabs {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 7px;
+      background-color: var(--bg-hover);
+      gap: 2px;
+    }
+    .history-tab {
+      height: 22px;
+      padding: 0 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.14s ease;
+    }
+    .history-tab.active {
+      background-color: var(--bg-card);
+      color: var(--accent-ui);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .history-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-item {
+      padding: 8px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .history-item:hover {
+      border-color: var(--accent-ui-border);
+      background-color: var(--bg-card-muted);
+    }
+    .history-item.is-pinned {
+      background-color: var(--accent-ui-soft);
+      border-color: var(--accent-ui-border);
+    }
+
+    .history-item-main {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .history-item-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .history-item-meta {
+      margin-top: 4px;
+      font-size: 10px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .history-pin-tag {
+      color: var(--accent-ui);
+      font-weight: 700;
+    }
+
+    .history-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .history-icon-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .history-icon-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .history-icon-btn.pinned {
+      color: var(--accent-ui);
+      background-color: var(--accent-ui-soft);
+    }
+    .history-icon-btn.del:hover {
+      background-color: rgba(239, 68, 68, 0.14);
+      color: #dc2626;
+    }
+    html.dark .history-icon-btn.del:hover { color: #f87171; }
+
+    .history-empty {
+      padding: 30px 14px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    /* =========================================================================
+       7. DROPDOWN TÌM KIẾM NGÔN NGỮ (63 NGUỒN / 84 ĐÍCH) & TOAST
+       ========================================================================= */
+    .lang-portal {
+      position: fixed;
+      z-index: 200;
+      width: 240px;
+      padding: 8px;
+      border-radius: 10px;
+      background-color: var(--bg-flyout);
+      box-shadow: var(--shadow-flyout);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .search-input {
+      width: 100%;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 12px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent-ui);
+      box-shadow: 0 0 0 2px var(--accent-ui-soft);
+    }
+    .lang-portal-list {
+      max-height: 205px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .lang-option {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: left;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lang-option:hover { background-color: var(--bg-hover); }
+    .lang-option.active {
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translate(-50%, 8px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 300;
+      padding: 6px 13px;
+      border-radius: 8px;
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      white-space: nowrap;
+      max-width: calc(100% - 24px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html.dark .toast {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Thanh khôi phục khi bấm thử Thu nhỏ / Đóng trong trình duyệt Preview */
+    .preview-restore-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-flyout);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      z-index: 250;
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-shell">
+    <main id="translateWindow" class="translate-window" role="dialog" aria-label="Cửa sổ Dịch nhanh CMkey">
+
+      <!-- =================================================================== -->
+      <!-- 1. THANH TIÊU ĐỀ: LOGO + SÁNG/TỐI + THU NHỎ / PHÓNG TO / ĐÓNG      -->
+      <!-- =================================================================== -->
+      <header id="windowTitleBar" class="titlebar" title="Giữ chuột trái để di chuyển cửa sổ (tự ghi nhớ vị trí mới)">
+        <div class="brand-group">
+          <div class="brand-logo" id="logoSlot">
+            <img src="cmkey_logo.png" alt="CMkey" onerror="renderFallbackLogo(this.parentElement)" />
+          </div>
+          <span class="brand-title truncate">CMkey — Dịch nhanh</span>
+          <span class="engine-pill" id="enginePill" title="Lõi dịch thuật hiện tại">
+            <span class="engine-dot" id="engineDot"></span>
+            <span id="enginePillText">Online</span>
+          </span>
+        </div>
+
+        <div class="title-controls">
+          <!-- Nút chuyển Sáng/Tối -->
+          <button type="button" class="win-btn" onclick="toggleTheme()" title="Sáng / Tối">
+            <svg id="iconSun" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+
+          <div class="title-sep"></div>
+
+          <!-- Thu nhỏ -->
+          <button type="button" class="win-btn" onclick="minimizeTranslateWindow()" title="Thu nhỏ">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/></svg>
+          </button>
+
+          <!-- Phóng to / Khôi phục -->
+          <button type="button" id="btnMaximizeWindow" class="win-btn" onclick="toggleMaximizeTranslateWindow()" title="Phóng to">
+            <svg id="iconMax" width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+            </svg>
+            <svg id="iconRestore" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <rect x="8" y="4" width="12" height="12" rx="1.8"/>
+              <path d="M4 10v8a2 2 0 0 0 2 2h8"/>
+            </svg>
+          </button>
+
+          <!-- Đóng cửa sổ dịch -->
+          <button type="button" class="win-btn close-btn" onclick="closeTranslateWindow()" title="Đóng cửa sổ dịch (Esc)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- =================================================================== -->
+      <!-- 2. THANH CHỌN NGÔN NGỮ (63 ĐẦU VÀO ↔ 84 ĐẦU RA)                    -->
+      <!-- =================================================================== -->
+      <div class="lang-bar">
+        <button type="button" id="srcLangTrigger" class="lang-trigger" onclick="openLangDropdown('source', this)" title="Chọn ngôn ngữ đầu vào (63 ngôn ngữ)">
+          <span id="srcLangLabel" class="truncate">Tự động / Tiếng Việt</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:0.6; flex-shrink:0;"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+
+        <button type="button" class="swap-btn" onclick="swapLanguages()" title="Hoán đổi ngôn ngữ">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+        </button>
+
+        <button type="button" id="tgtLangTrigger" class="lang-trigger target-trigger" onclick="openLangDropdown('target', this)" title="Chọn ngôn ngữ đầu ra (84 ngôn ngữ)">
+          <span id="tgtLangLabel" class="truncate">Tiếng Anh (English)</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:0.7; flex-shrink:0;"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- 3. KHU VỰC DỊCH CHÍNH (Ô VĂN BẢN GỐC & Ô BẢN DỊCH)                 -->
+      <!-- =================================================================== -->
+      <div class="translate-body">
+
+        <!-- Ô 1: VĂN BẢN GỐC (BỎ QUA FUNNYMODE KHI NHẬP) -->
+        <section class="pane-card input-card">
+          <div class="pane-header">
+            <div class="pane-title-wrap">
+              <span class="pane-label">Văn bản gốc</span>
+              <span id="detectedLangBadge" class="status-badge hidden">Tiếng Việt</span>
+            </div>
+            <div class="pane-tools">
+              <button type="button" id="btnToggleHistory" class="tool-btn" onclick="toggleHistoryDrawer()" title="Lịch sử văn bản đã nhập (Ghim / Xóa)">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
+                </svg>
+                <span>Lịch sử</span>
+                <span id="historyCountBadge" class="history-count-badge hidden">0</span>
+              </button>
+              <button type="button" id="btnToggleClipboard" class="tool-btn" onclick="toggleClipboardDrawer()" title="Danh sách Clipboard đã sao chép (Ghim / Dán / Xóa)">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                </svg>
+                <span>Clipboard</span>
+                <span id="clipboardCountBadge" class="history-count-badge hidden">0</span>
+              </button>
+              <button type="button" id="btnClearInput" class="tool-btn danger hidden" onclick="clearSourceText()" title="Xóa toàn bộ nội dung">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                <span>Xóa</span>
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="sourceInput"
+            class="source-textarea win-scroll"
+            maxlength="2000"
+            placeholder="Nhập hoặc dán nội dung cần dịch tại đây..."
+            oninput="handleSourceInput()"
+          ></textarea>
+
+          <div class="pane-footer">
+            <span id="charCountLabel" class="font-mono">0 / 2000</span>
+            <button type="button" id="btnPinCurrent" class="pane-footer-btn hidden" onclick="pinCurrentSourceText()" title="Ghim nhanh câu hiện tại vào Lịch sử">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+              </svg>
+              <span>Ghim vào lịch sử</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Ô 2: KẾT QUẢ DỊCH -->
+        <section class="pane-card output-card">
+          <div class="pane-header">
+            <div class="pane-title-wrap">
+              <span class="pane-label">Bản dịch</span>
+              <span id="translateStatusBadge" class="status-badge">Sẵn sàng</span>
+            </div>
+            <div class="pane-tools">
+              <!-- Bật/Tắt nhanh FunnyMode cho kết quả dịch -->
+              <button type="button" id="funnyChipBtn" class="funny-chip" onclick="toggleFunnyOutput()" title="Áp dụng FunnyMode lên bản dịch đầu ra (Alt + Shift + C)">
+                <span class="funny-chip-dot"></span>
+                <span>FunnyMode</span>
+              </button>
+              <button type="button" class="tool-btn" onclick="copyTranslatedOutput()" title="Sao chép bản dịch">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                <span>Sao chép</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="outputDisplay" class="output-display win-scroll is-empty">Bản dịch sẽ hiển thị tức thì tại đây...</div>
+
+          <div class="pane-footer">
+            <span id="outputPairLabel" class="truncate">Tự động → Tiếng Anh</span>
+            <div class="tone-switch" role="radiogroup" aria-label="Ngữ cảnh dịch thuật">
+              <button type="button" id="toneBtnFormal" class="tone-btn active" onclick="setTranslateTone('formal')" title="Đầy đủ ngữ pháp, không viết tắt, lịch sự &amp; trang trọng">Nghiêm túc</button>
+              <button type="button" id="toneBtnCasual" class="tone-btn" onclick="setTranslateTone('casual')" title="Tự nhiên, dùng từ gộp (gonna, wanna...) và tiếng lóng đời thường">Đời thường</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- 4. NGĂN LỊCH SỬ NHẬP VĂN BẢN GỐC (GHIM / XÓA / CHỌN LẠI NHANH)     -->
+      <!-- =================================================================== -->
+      <div id="historyOverlay" class="history-overlay hidden" onclick="if(event.target === this) toggleHistoryDrawer(false)">
+        <aside class="history-drawer" role="region" aria-label="Lịch sử văn bản gốc">
+          <div class="history-header">
+            <span class="history-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" style="color:var(--accent-ui);">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
+              </svg>
+              <span>Lịch sử văn bản gốc</span>
+            </span>
+            <button type="button" class="win-btn" onclick="toggleHistoryDrawer(false)" title="Đóng lịch sử (Esc)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <div class="history-toolbar">
+            <div class="history-tabs">
+              <button type="button" id="histTabAll" class="history-tab active" onclick="setHistoryFilter('all')">Tất cả</button>
+              <button type="button" id="histTabPinned" class="history-tab" onclick="setHistoryFilter('pinned')">Đã ghim</button>
+            </div>
+            <button type="button" id="btnClearUnpinned" class="tool-btn danger" onclick="clearUnpinnedHistory()" title="Xóa các mục chưa ghim">
+              <span>Dọn lịch sử</span>
+            </button>
+          </div>
+
+          <div id="historyList" class="history-list win-scroll"></div>
+        </aside>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- 5. NGĂN CLIPBOARD NHIỀU MỤC (GHIM / DÁN / XÓA / LẤY MỚI NHẤT)      -->
+      <!-- =================================================================== -->
+      <div id="clipboardOverlay" class="history-overlay hidden" onclick="if(event.target === this) toggleClipboardDrawer(false)">
+        <aside class="history-drawer" role="region" aria-label="Danh sách Clipboard">
+          <div class="history-header">
+            <span class="history-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" style="color:var(--accent-ui);">
+                <rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              </svg>
+              <span>Clipboard</span>
+            </span>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <button type="button" class="tool-btn paste-mini" onclick="captureSystemClipboard()" title="Lấy văn bản vừa Ctrl+C từ hệ thống và dán ngay">
+                <span>+ Dán mới nhất</span>
+              </button>
+              <button type="button" class="win-btn" onclick="toggleClipboardDrawer(false)" title="Đóng Clipboard (Esc)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="history-toolbar">
+            <div class="history-tabs">
+              <button type="button" id="clipTabAll" class="history-tab active" onclick="setClipboardFilter('all')">Tất cả</button>
+              <button type="button" id="clipTabPinned" class="history-tab" onclick="setClipboardFilter('pinned')">Đã ghim</button>
+            </div>
+            <button type="button" id="btnClearUnpinnedClip" class="tool-btn danger" onclick="clearUnpinnedClipboard()" title="Xóa các mục chưa ghim">
+              <span>Dọn Clipboard</span>
+            </button>
+          </div>
+
+          <div id="clipboardList" class="history-list win-scroll"></div>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- PORTAL DROPDOWN TÌM KIẾM NGÔN NGỮ -->
+  <div id="langDropdownPortal" class="lang-portal hidden">
+    <input id="langSearchInput" type="text" class="search-input select-text" placeholder="Tìm ngôn ngữ..." oninput="renderLangDropdownItems()" />
+    <div id="langDropdownMeta" style="font-size:10.5px; color:var(--text-muted); padding:0 2px;"></div>
+    <div id="langDropdownList" class="lang-portal-list win-scroll"></div>
+  </div>
+
+  <!-- THANH KHÔI PHỤC CHỈ HIỆN TRONG PREVIEW KHI BẤM THỬ THU NHỎ / ĐÓNG -->
+  <div id="previewRestoreBar" class="preview-restore-bar hidden">
+    <span id="previewRestoreText">Cửa sổ Dịch nhanh đang thu nhỏ</span>
+    <button type="button" class="btn btn-primary" style="height:26px; padding:0 10px; font-size:11.5px;" onclick="restorePreviewWindow()">Mở lại</button>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       1. DỮ LIỆU NGÔN NGỮ ĐẦY ĐỦ (63 ĐẦU VÀO / 84 ĐẦU RA) & HOMOGLYPH
+       ========================================================================= */
+    const SOURCE_LANGUAGES = [
+      { code: 'auto', name: 'Tự động / Tiếng Việt' },
+      { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'en', name: 'Tiếng Anh (English)' },
+      { code: 'fr', name: 'Français (Tiếng Pháp)' },
+      { code: 'de', name: 'Deutsch (Tiếng Đức)' },
+      { code: 'es', name: 'Español (Tây Ban Nha)' },
+      { code: 'ru', name: 'Русский (Tiếng Nga)' },
+      { code: 'th', name: 'ไทย (Tiếng Thái)' },
+      { code: 'id', name: 'Bahasa Indonesia' },
+      { code: 'pt', name: 'Português (Bồ Đào Nha)' },
+      { code: 'it', name: 'Italiano (Tiếng Ý)' },
+      { code: 'nl', name: 'Nederlands (Hà Lan)' },
+      { code: 'pl', name: 'Polski (Ba Lan)' },
+      { code: 'tr', name: 'Türkçe (Thổ Nhĩ Kỳ)' },
+      { code: 'uk', name: 'Українська (Ukraina)' },
+      { code: 'ms', name: 'Bahasa Melayu' },
+      { code: 'tl', name: 'Filipino / Tagalog' },
+      { code: 'sv', name: 'Svenska (Thụy Điển)' },
+      { code: 'no', name: 'Norsk (Na Uy)' },
+      { code: 'da', name: 'Dansk (Đan Mạch)' },
+      { code: 'fi', name: 'Suomi (Phần Lan)' },
+      { code: 'cs', name: 'Čeština (Séc)' },
+      { code: 'sk', name: 'Slovenčina (Slovakia)' },
+      { code: 'hu', name: 'Magyar (Hungary)' },
+      { code: 'ro', name: 'Română (Romania)' },
+      { code: 'bg', name: 'Български (Bulgaria)' },
+      { code: 'el', name: 'Ελληνικά (Hy Lạp)' },
+      { code: 'hr', name: 'Hrvatski (Croatia)' },
+      { code: 'sr', name: 'Srpski (Serbia)' },
+      { code: 'sl', name: 'Slovenščina (Slovenia)' },
+      { code: 'lt', name: 'Lietuvių (Litva)' },
+      { code: 'lv', name: 'Latviešu (Latvia)' },
+      { code: 'et', name: 'Eesti (Estonia)' },
+      { code: 'ca', name: 'Català (Catalan)' },
+      { code: 'gl', name: 'Galego (Galicia)' },
+      { code: 'eu', name: 'Euskara (Basque)' },
+      { code: 'is', name: 'Íslenska (Iceland)' },
+      { code: 'ga', name: 'Gaeilge (Ireland)' },
+      { code: 'cy', name: 'Cymraeg (Wales)' },
+      { code: 'mt', name: 'Malti (Malta)' },
+      { code: 'sq', name: 'Shqip (Albania)' },
+      { code: 'bs', name: 'Bosanski (Bosnia)' },
+      { code: 'mk', name: 'Македонски (Macedonia)' },
+      { code: 'be', name: 'Беларуская (Belarus)' },
+      { code: 'kk', name: 'Қазақ тілі (Kazakh)' },
+      { code: 'uz', name: 'Oʻzbekcha (Uzbek)' },
+      { code: 'az', name: 'Azərbaycanca (Azerbaijan)' },
+      { code: 'hy', name: 'Հայերեն (Armenia)' },
+      { code: 'ka', name: 'ქართული (Gruzia)' },
+      { code: 'sw', name: 'Kiswahili (Swahili)' },
+      { code: 'af', name: 'Afrikaans' },
+      { code: 'zu', name: 'isiZulu' },
+      { code: 'yo', name: 'Yorùbá' },
+      { code: 'ha', name: 'Hausa' },
+      { code: 'so', name: 'Soomaali' },
+      { code: 'mg', name: 'Malagasy' },
+      { code: 'mi', name: 'Te Reo Māori' },
+      { code: 'ht', name: 'Kreyòl Ayisyen' },
+      { code: 'la', name: 'Latina (Latin)' },
+      { code: 'eo', name: 'Esperanto' },
+      { code: 'mn', name: 'Монгол (Mông Cổ)' },
+      { code: 'lo', name: 'ລາວ (Tiếng Lào)' },
+      { code: 'km', name: 'ខ្មែរ (Khmer)' }
+    ];
+
+    const TARGET_LANGUAGES = [
+      { code: 'en', name: 'Tiếng Anh (English)' },
+      { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'ja', name: '日本語 (Nhật Bản)' },
+      { code: 'ko', name: '한국어 (Hàn Quốc)' },
+      { code: 'zh', name: '中文 (Trung Quốc - Giản thể)' },
+      { code: 'zh-TW', name: '繁體中文 (Trung Quốc - Phồn thể)' },
+      { code: 'ru', name: 'Русский (Nga)' },
+      { code: 'fr', name: 'Français (Pháp)' },
+      { code: 'de', name: 'Deutsch (Đức)' },
+      { code: 'es', name: 'Español (Tây Ban Nha)' },
+      { code: 'th', name: 'ไทย (Thái Lan)' },
+      { code: 'ar', name: 'العربية (Ả Rập)' },
+      { code: 'hi', name: 'हिन्दी (Hindi)' },
+      { code: 'id', name: 'Bahasa Indonesia' },
+      { code: 'pt', name: 'Português (Bồ Đào Nha)' },
+      { code: 'it', name: 'Italiano (Ý)' },
+      { code: 'nl', name: 'Nederlands (Hà Lan)' },
+      { code: 'pl', name: 'Polski (Ba Lan)' },
+      { code: 'tr', name: 'Türkçe (Thổ Nhĩ Kỳ)' },
+      { code: 'uk', name: 'Українська (Ukraina)' },
+      { code: 'bn', name: 'বাংলা (Bengal)' },
+      { code: 'ur', name: 'اردو (Urdu)' },
+      { code: 'fa', name: 'فارسی (Ba Tư)' },
+      { code: 'he', name: 'עברית (Do Thái)' },
+      { code: 'ta', name: 'தமிழ் (Tamil)' },
+      { code: 'te', name: 'తెలుగు (Telugu)' },
+      { code: 'mr', name: 'मराठी (Marathi)' },
+      { code: 'gu', name: 'ગુજરાતી (Gujarati)' },
+      { code: 'kn', name: 'ಕನ್ನಡ (Kannada)' },
+      { code: 'ml', name: 'മലയാളം (Malayalam)' },
+      { code: 'pa', name: 'ਪੰਜਾਬੀ (Punjabi)' },
+      { code: 'si', name: 'සිංහල (Sinhala)' },
+      { code: 'ne', name: 'नेपाली (Nepal)' },
+      { code: 'my', name: 'မြန်မာ (Myanmar)' },
+      { code: 'km', name: 'ខ្មែរ (Khmer)' },
+      { code: 'lo', name: 'ລາວ (Lào)' },
+      { code: 'ms', name: 'Bahasa Melayu' },
+      { code: 'tl', name: 'Filipino / Tagalog' },
+      { code: 'sv', name: 'Svenska (Thụy Điển)' },
+      { code: 'no', name: 'Norsk (Na Uy)' },
+      { code: 'da', name: 'Dansk (Đan Mạch)' },
+      { code: 'fi', name: 'Suomi (Phần Lan)' },
+      { code: 'cs', name: 'Čeština (Séc)' },
+      { code: 'sk', name: 'Slovenčina (Slovakia)' },
+      { code: 'hu', name: 'Magyar (Hungary)' },
+      { code: 'ro', name: 'Română (Romania)' },
+      { code: 'bg', name: 'Български (Bulgaria)' },
+      { code: 'el', name: 'Ελληνικά (Hy Lạp)' },
+      { code: 'hr', name: 'Hrvatski (Croatia)' },
+      { code: 'sr', name: 'Srpski (Serbia)' },
+      { code: 'sl', name: 'Slovenščina (Slovenia)' },
+      { code: 'lt', name: 'Lietuvių (Litva)' },
+      { code: 'lv', name: 'Latviešu (Latvia)' },
+      { code: 'et', name: 'Eesti (Estonia)' },
+      { code: 'ca', name: 'Català (Catalan)' },
+      { code: 'gl', name: 'Galego (Galicia)' },
+      { code: 'eu', name: 'Euskara (Basque)' },
+      { code: 'is', name: 'Íslenska (Iceland)' },
+      { code: 'ga', name: 'Gaeilge (Ireland)' },
+      { code: 'cy', name: 'Cymraeg (Wales)' },
+      { code: 'mt', name: 'Malti (Malta)' },
+      { code: 'sq', name: 'Shqip (Albania)' },
+      { code: 'bs', name: 'Bosanski (Bosnia)' },
+      { code: 'mk', name: 'Македонски (Macedonia)' },
+      { code: 'be', name: 'Беларуская (Belarus)' },
+      { code: 'kk', name: 'Қазақ тілі (Kazakh)' },
+      { code: 'uz', name: 'Oʻzbekcha (Uzbek)' },
+      { code: 'ky', name: 'Кыргызча (Kyrgyz)' },
+      { code: 'tg', name: 'Тоҷикӣ (Tajik)' },
+      { code: 'az', name: 'Azərbaycanca (Azerbaijan)' },
+      { code: 'hy', name: 'Հայերեն (Armenia)' },
+      { code: 'ka', name: 'ქართული (Gruzia)' },
+      { code: 'mn', name: 'Монгол (Mông Cổ)' },
+      { code: 'am', name: 'አማርኛ (Amharic)' },
+      { code: 'sw', name: 'Kiswahili (Swahili)' },
+      { code: 'af', name: 'Afrikaans' },
+      { code: 'zu', name: 'isiZulu' },
+      { code: 'yo', name: 'Yorùbá' },
+      { code: 'ig', name: 'Igbo' },
+      { code: 'ha', name: 'Hausa' },
+      { code: 'so', name: 'Soomaali' },
+      { code: 'mg', name: 'Malagasy' },
+      { code: 'mi', name: 'Te Reo Māori' },
+      { code: 'eo', name: 'Esperanto' }
+    ];
+
+    const HOMOGLYPH_MAP = {
+      // Chu thuong (a-z, d-stroke)
+      'a': '\u0430', 'b': '\u10EE', 'c': '\u0441',
+      'd': '\u0500', '\u0111': '\u1D06', 'e': '\u03F5',
+      'f': '\u0493', 'g': '\u050D', 'h': '\u043D',
+      'i': '\u13A5', 'j': '\u0458', 'k': '\u043A',
+      'l': '\u2113', 'm': '\u03FB', 'n': '\u2D16',
+      'o': '\u03BF', 'p': '\u03C1', 'q': '\u051B',
+      'r': '\u044F', 's': '\u0455', 't': '\u03C4',
+      'u': '\u03C5', 'v': '\u0475', 'w': '\u03C9',
+      'x': '\u0445', 'y': '\u03B3', 'z': '\u01B6',
+      // Chu hoa (A-Z, D-stroke, U-horn) - D giu nguyen
+      'A': '\u0391', 'B': '\u03B2', 'C': '\u0421',
+      '\u0110': '\u00D0', 'E': '\u0510', 'F': '\u0492',
+      'G': '\u050C', 'H': '\u04A2', 'I': '\u006C',
+      'J': '\u13AB', 'K': '\u20AD', 'L': '\u053C',
+      'M': '\u03FA', 'N': '\u039D', 'O': '\u039F',
+      'P': '\u0420', 'Q': '\u051A', 'R': '\u01A6',
+      'S': '\u054F', 'T': '\u0372', 'U': '\u054D',
+      '\u01AF': '\u0544', 'V': '\u0474', 'W': '\u051C',
+      'X': '\u0425', 'Y': '\u03D2', 'Z': '\u0396',
+      // Chu so (0-9) - 1 giu nguyen
+      '\u0030': '\u17E0', '\u0032': '\u0577', '\u0033': '\u10D5',
+      '\u0034': '\u13CE', '\u0035': '\u01BC', '\u0036': '\u0431',
+      '\u0037': '\u204A', '\u0038': '\u0222', '\u0039': '\u0B68',
+    };
+
+    /* =========================================================================
+       2. TRẠNG THÁI, BIẾN TOÀN CỤC & CẦU NỐI WEBVIEW2 (NATIVE BRIDGE)
+       ========================================================================= */
+    const isWebView2 = Boolean(window.chrome && window.chrome.webview && typeof window.chrome.webview.postMessage === 'function');
+    if (isWebView2) document.body.classList.add('in-webview');
+
+    const state = {
+      brandHex: '#7C3AED',
+      isDark: false,
+      isMaximized: false,
+      isFunnyMode: false,
+      keepUrlMention: true,
+      engine: 'online', // 'online' | 'offline'
+      tone: 'formal',   // 'formal' (Nghiêm túc) | 'casual' (Đời thường)
+      sourceLang: 'auto',
+      targetLang: 'en',
+      rawTranslatedText: '',
+      finalOutputText: '',
+      history: [],
+      historyFilter: 'all',
+      isHistoryOpen: false,
+      clipboardHistory: [],
+      clipboardFilter: 'all',
+      isClipboardOpen: false
+    };
+
+    const PREVIEW_POS_KEY = 'cmkey_translate_popup_pos';
+    const HISTORY_STORAGE_KEY = 'cmkey_translate_source_history_v1';
+    const CLIPBOARD_STORAGE_KEY = 'cmkey_translate_clipboard_v1';
+    const TONE_STORAGE_KEY = 'cmkey_translate_tone_v1';
+    const MAX_UNPINNED_HISTORY = 50;
+    const MAX_UNPINNED_CLIPBOARD = 40;
+
+    let requestSeq = 0;
+    let toastTimer = null;
+    let debounceTimer = null;
+    let abortCtrl = null;
+    let historySaveTimer = null;
+    let activeLangSide = null;
+    let activeLangTrigger = null;
+    let dragOffset = { x: 0, y: 0 };
+
+    function postToNative(type, payload) {
+      try {
+        if (isWebView2) {
+          window.chrome.webview.postMessage({ type, payload: payload || {} });
+        }
+      } catch (e) {}
+    }
+
+    /* API để phía C# (FloatingTranslateForm) gọi trực tiếp vào cửa sổ Dịch */
+    window.CMkeyTranslateBridge = {
+      applyConfig(cfg) {
+        if (!cfg || typeof cfg !== 'object') return;
+        if (cfg.brandHex) applyBrandColor(cfg.brandHex);
+        if (typeof cfg.isDark === 'boolean') { state.isDark = cfg.isDark; applyThemeUI(); }
+        if (typeof cfg.isFunnyMode === 'boolean') { state.isFunnyMode = cfg.isFunnyMode; syncFunnyUI(); }
+        if (typeof cfg.keepUrlMention === 'boolean') state.keepUrlMention = cfg.keepUrlMention;
+        if (cfg.engine === 'online' || cfg.engine === 'offline' || cfg.engine === 'offline_qwen') { state.engine = cfg.engine; syncEngineUI(); }
+        if (cfg.tone === 'formal' || cfg.tone === 'casual') { setTranslateTone(cfg.tone, true); }
+        if (cfg.sourceLang) state.sourceLang = cfg.sourceLang;
+        if (cfg.targetLang) state.targetLang = cfg.targetLang;
+        syncLanguageLabels();
+        renderOutputText();
+      },
+      setLogoUrl(url) {
+        const slot = document.getElementById('logoSlot');
+        if (slot && url) slot.innerHTML = `<img src="${url}" alt="CMkey" onerror="renderFallbackLogo(this.parentElement)" />`;
+      },
+      setSourceText(text, shouldFocus) {
+        const el = document.getElementById('sourceInput');
+        if (!el) return;
+        el.value = String(text || '');
+        handleSourceInput();
+        if (shouldFocus) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      },
+      /* C# trả kết quả Paste từ Clipboard Windows và lưu luôn vào danh sách Clipboard */
+      receiveClipboardPaste(text) {
+        if (typeof text !== 'string' || !text.trim()) return;
+        recordClipboardEntry(text, false);
+        insertTextIntoSource(text, false);
+        toggleClipboardDrawer(false);
+        showToast('Đã dán từ Clipboard');
+      },
+      /* C# đẩy tự động mỗi khi người dùng bấm Ctrl+C ở bất kỳ app Windows nào */
+      pushClipboardItem(text) {
+        if (typeof text !== 'string' || !text.trim()) return;
+        recordClipboardEntry(text, false);
+      },
+      /* C# nạp danh sách Clipboard đã lưu từ %APPDATA%\CMkey\clipboard_history.json */
+      setClipboardHistory(items) {
+        if (!Array.isArray(items)) return;
+        state.clipboardHistory = items
+          .filter(it => it && typeof it.text === 'string' && it.text.trim().length > 0)
+          .map(it => ({
+            id: String(it.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`),
+            text: it.text.trim(),
+            pinned: Boolean(it.pinned),
+            updatedAt: Number(it.updatedAt) || Date.now()
+          }));
+        updateClipboardBadge();
+        if (state.isClipboardOpen) renderClipboardList();
+      },
+      /* C# trả kết quả dịch thật từ TranslationService (Online/Offline/Context LLM) */
+      receiveTranslationResult(res) {
+        if (!res) return;
+        if (typeof res.requestId === 'number' && res.requestId !== requestSeq) return;
+        state.rawTranslatedText = String(res.translatedText || '');
+        renderOutputText();
+        const defaultLabel = state.engine === 'offline_qwen'
+          ? 'AI Qwen2.5'
+          : (state.engine === 'offline' ? 'Offline NLLB' : 'Live API');
+        setTranslateBadge(res.sourceLabel || defaultLabel, 'live');
+      },
+      setMaximizedState(isMax) {
+        state.isMaximized = Boolean(isMax);
+        syncMaximizeUI();
+      },
+      /* C# nạp lịch sử văn bản gốc đã lưu từ %APPDATA%\CMkey\translate_history.json */
+      setHistory(items) {
+        if (!Array.isArray(items)) return;
+        state.history = items
+          .filter(it => it && typeof it.text === 'string' && it.text.trim().length > 0)
+          .map(it => ({
+            id: String(it.id || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`),
+            text: it.text.trim(),
+            pinned: Boolean(it.pinned),
+            updatedAt: Number(it.updatedAt) || Date.now()
+          }));
+        updateHistoryBadge();
+        if (state.isHistoryOpen) renderHistoryList();
+      }
+    };
+
+    /* =========================================================================
+       3. TIỆN ÍCH GIAO DIỆN, MÀU SẮC, SÁNG/TỐI & ĐIỀU KHIỂN CỬA SỔ
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function hexToRgb(hex) {
+      const c = hex.replace('#', '');
+      const n = parseInt(c.length === 3 ? c.split('').map(x => x + x).join('') : c, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function mixHex(hex, targetHex, w) {
+      const a = hexToRgb(hex), b = hexToRgb(targetHex);
+      const r = Math.round(a.r * (1 - w) + b.r * w);
+      const g = Math.round(a.g * (1 - w) + b.g * w);
+      const bl = Math.round(a.b * (1 - w) + b.b * w);
+      return `#${((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1).toUpperCase()}`;
+    }
+
+    function applyBrandColor(hex) {
+      if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
+      state.brandHex = hex.toUpperCase();
+      const rgb = hexToRgb(state.brandHex);
+      const dark = mixHex(state.brandHex, '#FFFFFF', 0.34);
+      const darkRgb = hexToRgb(dark);
+      const root = document.documentElement;
+      root.style.setProperty('--accent', state.brandHex);
+      root.style.setProperty('--accent-hover', mixHex(state.brandHex, '#000000', 0.14));
+      root.style.setProperty('--accent-soft', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.11)`);
+      root.style.setProperty('--accent-border', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.36)`);
+      root.style.setProperty('--accent-dark', dark);
+      root.style.setProperty('--accent-dark-hover', mixHex(state.brandHex, '#FFFFFF', 0.48));
+      root.style.setProperty('--accent-dark-soft', `rgba(${darkRgb.r}, ${darkRgb.g}, ${darkRgb.b}, 0.18)`);
+      root.style.setProperty('--accent-dark-border', `rgba(${darkRgb.r}, ${darkRgb.g}, ${darkRgb.b}, 0.45)`);
+    }
+
+    function toggleTheme() {
+      state.isDark = !state.isDark;
+      applyThemeUI();
+    }
+
+    function applyThemeUI() {
+      document.documentElement.classList.toggle('dark', state.isDark);
+      const sun = document.getElementById('iconSun');
+      const moon = document.getElementById('iconMoon');
+      if (sun) sun.classList.toggle('hidden', !state.isDark);
+      if (moon) moon.classList.toggle('hidden', state.isDark);
+    }
+
+    function syncEngineUI() {
+      const txt = document.getElementById('enginePillText');
+      const dot = document.getElementById('engineDot');
+      if (!txt || !dot) return;
+      if (state.engine === 'offline_qwen') {
+        txt.textContent = 'AI Qwen2.5';
+        dot.style.backgroundColor = '#f59e0b';
+      } else if (state.engine === 'offline') {
+        txt.textContent = 'Offline NLLB';
+        dot.style.backgroundColor = '#8b5cf6';
+      } else {
+        txt.textContent = 'Online';
+        dot.style.backgroundColor = '#10b981';
+      }
+    }
+
+    function toggleFunnyOutput() {
+      state.isFunnyMode = !state.isFunnyMode;
+      syncFunnyUI();
+      renderOutputText();
+      postToNative('funnyModeChanged', { isFunnyMode: state.isFunnyMode });
+    }
+
+    function syncFunnyUI() {
+      const btn = document.getElementById('funnyChipBtn');
+      if (btn) btn.classList.toggle('active', state.isFunnyMode);
+    }
+
+    function minimizeTranslateWindow() {
+      closeLangDropdown();
+      if (isWebView2) {
+        postToNative('translateWindowMinimize', {});
+      } else {
+        document.getElementById('translateWindow').classList.add('is-preview-hidden');
+        document.getElementById('previewRestoreText').textContent = 'Cửa sổ Dịch nhanh đang thu nhỏ';
+        document.getElementById('previewRestoreBar').classList.remove('hidden');
+      }
+    }
+
+    function toggleMaximizeTranslateWindow() {
+      state.isMaximized = !state.isMaximized;
+      syncMaximizeUI();
+      postToNative('translateWindowMaximize', { isMaximized: state.isMaximized });
+    }
+
+    function syncMaximizeUI() {
+      const win = document.getElementById('translateWindow');
+      const btn = document.getElementById('btnMaximizeWindow');
+      const iconMax = document.getElementById('iconMax');
+      const iconRestore = document.getElementById('iconRestore');
+      if (win) win.classList.toggle('is-maximized', state.isMaximized);
+      if (iconMax) iconMax.classList.toggle('hidden', state.isMaximized);
+      if (iconRestore) iconRestore.classList.toggle('hidden', !state.isMaximized);
+      if (btn) btn.title = state.isMaximized ? 'Khôi phục kích thước' : 'Phóng to';
+    }
+
+    function closeTranslateWindow() {
+      closeLangDropdown();
+      if (isWebView2) {
+        postToNative('translateWindowClose', {});
+      } else {
+        document.getElementById('translateWindow').classList.add('is-preview-hidden');
+        document.getElementById('previewRestoreText').textContent = 'Đã đóng cửa sổ Dịch nhanh';
+        document.getElementById('previewRestoreBar').classList.remove('hidden');
+      }
+    }
+
+    function restorePreviewWindow() {
+      applyPreviewDragOffset(dragOffset.x, dragOffset.y);
+      document.getElementById('translateWindow').classList.remove('is-preview-hidden');
+      document.getElementById('previewRestoreBar').classList.add('hidden');
+      const src = document.getElementById('sourceInput');
+      if (src) src.focus();
+    }
+
+    function applyPreviewDragOffset(x, y) {
+      const win = document.getElementById('translateWindow');
+      if (!win) return;
+      const maxX = Math.max(40, Math.floor((window.innerWidth - win.offsetWidth) / 2) + 120);
+      const maxY = Math.max(40, Math.floor((window.innerHeight - win.offsetHeight) / 2) + 80);
+      dragOffset.x = Math.max(-maxX, Math.min(maxX, x));
+      dragOffset.y = Math.max(-maxY, Math.min(maxY, y));
+      win.style.setProperty('--drag-x', `${dragOffset.x}px`);
+      win.style.setProperty('--drag-y', `${dragOffset.y}px`);
+    }
+
+    function loadSavedPreviewPosition() {
+      if (isWebView2) return;
+      try {
+        const raw = localStorage.getItem(PREVIEW_POS_KEY);
+        if (!raw) return;
+        const pos = JSON.parse(raw);
+        if (pos && typeof pos.x === 'number' && typeof pos.y === 'number') {
+          applyPreviewDragOffset(pos.x, pos.y);
+        }
+      } catch (e) {}
+    }
+
+    function savePreviewPosition() {
+      if (isWebView2) return;
+      try {
+        localStorage.setItem(PREVIEW_POS_KEY, JSON.stringify(dragOffset));
+      } catch (e) {}
+    }
+
+    function initPreviewWindowDrag(titleBar) {
+      const win = document.getElementById('translateWindow');
+      let dragging = false;
+      let startClientX = 0;
+      let startClientY = 0;
+      let originX = 0;
+      let originY = 0;
+
+      function startDrag(clientX, clientY) {
+        if (state.isMaximized) return;
+        dragging = true;
+        closeLangDropdown();
+        startClientX = clientX;
+        startClientY = clientY;
+        originX = dragOffset.x;
+        originY = dragOffset.y;
+        win.classList.add('is-dragging');
+      }
+
+      function moveDrag(clientX, clientY) {
+        if (!dragging) return;
+        applyPreviewDragOffset(originX + (clientX - startClientX), originY + (clientY - startClientY));
+      }
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        win.classList.remove('is-dragging');
+        savePreviewPosition();
+      }
+
+      titleBar.addEventListener('mousedown', (e) => {
+        if (e.button === 0 && !e.target.closest('button')) {
+          startDrag(e.clientX, e.clientY);
+        }
+      });
+      window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+
+      titleBar.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1 && !e.target.closest('button')) {
+          startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (dragging && e.touches.length === 1) {
+          moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', endDrag);
+    }
+
+    /* =========================================================================
+       4. COPY / CLIPBOARD NHIỀU MỤC / CLEAR
+       ========================================================================= */
+    function insertTextIntoSource(text, replaceAll) {
+      const el = document.getElementById('sourceInput');
+      if (!el) return;
+      if (replaceAll) {
+        el.value = text;
+        el.focus();
+        el.setSelectionRange(el.value.length, el.value.length);
+      } else {
+        const start = el.selectionStart || 0;
+        const end = el.selectionEnd || 0;
+        el.value = el.value.slice(0, start) + text + el.value.slice(end);
+        const caret = start + text.length;
+        el.focus();
+        el.setSelectionRange(caret, caret);
+      }
+      handleSourceInput();
+    }
+
+    async function captureSystemClipboard() {
+      // Trong WebView2: yêu cầu C# đọc Clipboard Windows gốc (ổn định 100%, không bị hỏi quyền)
+      if (isWebView2) {
+        postToNative('requestClipboardPaste', {});
+        return;
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text && text.trim()) {
+            window.CMkeyTranslateBridge.receiveClipboardPaste(text);
+            return;
+          }
+        }
+      } catch (e) {}
+      const src = document.getElementById('sourceInput');
+      if (src) src.focus();
+      showToast('Nhấn Ctrl + V vào ô nhập để dán & lưu Clipboard');
+    }
+
+    function loadClipboardHistory() {
+      try {
+        const raw = localStorage.getItem(CLIPBOARD_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.clipboardHistory = parsed.filter(it => it && typeof it.text === 'string' && it.text.trim());
+          }
+        } else if (!isWebView2) {
+          // Dữ liệu mẫu để xem thử tính năng Clipboard (Ghim / Dán / Xóa) ngay trong Preview
+          const now = Date.now();
+          state.clipboardHistory = [
+            { id: 'clip_1', text: 'Tôi sẽ gửi báo cáo hoàn chỉnh cho bạn vào sáng ngày mai nhé.', pinned: true, updatedAt: now - 90000 },
+            { id: 'clip_2', text: 'Trận này đánh đỉnh vãi, làm thêm ván nữa đi bạn ơi!', pinned: false, updatedAt: now - 300000 },
+            { id: 'clip_3', text: 'Tôi không muốn tham gia cuộc họp đó vì hôm nay rất bận.', pinned: false, updatedAt: now - 900000 }
+          ];
+        }
+      } catch (e) {
+        state.clipboardHistory = [];
+      }
+      updateClipboardBadge();
+    }
+
+    function saveClipboardHistory() {
+      try {
+        localStorage.setItem(CLIPBOARD_STORAGE_KEY, JSON.stringify(state.clipboardHistory));
+      } catch (e) {}
+      postToNative('clipboardHistoryUpdated', { items: state.clipboardHistory });
+      updateClipboardBadge();
+    }
+
+    function updateClipboardBadge() {
+      const badge = document.getElementById('clipboardCountBadge');
+      if (!badge) return;
+      const count = state.clipboardHistory.length;
+      badge.textContent = count > 99 ? '99+' : String(count);
+      badge.classList.toggle('hidden', count === 0);
+    }
+
+    function recordClipboardEntry(rawText, forcePin) {
+      const text = String(rawText || '').trim();
+      if (!text) return false;
+
+      const idx = state.clipboardHistory.findIndex(it => it.text === text);
+      if (idx >= 0) {
+        const existing = state.clipboardHistory.splice(idx, 1)[0];
+        existing.updatedAt = Date.now();
+        if (forcePin) existing.pinned = true;
+        state.clipboardHistory.unshift(existing);
+      } else {
+        state.clipboardHistory.unshift({
+          id: `clip_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          text,
+          pinned: Boolean(forcePin),
+          updatedAt: Date.now()
+        });
+      }
+
+      const pinned = state.clipboardHistory.filter(it => it.pinned);
+      const unpinned = state.clipboardHistory.filter(it => !it.pinned).slice(0, MAX_UNPINNED_CLIPBOARD);
+      state.clipboardHistory = [...pinned, ...unpinned].sort((a, b) => {
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      saveClipboardHistory();
+      if (state.isClipboardOpen) renderClipboardList();
+      return true;
+    }
+
+    function toggleClipboardDrawer(forceState) {
+      const next = typeof forceState === 'boolean' ? forceState : !state.isClipboardOpen;
+      state.isClipboardOpen = next;
+      closeLangDropdown();
+      if (state.isClipboardOpen && state.isHistoryOpen) toggleHistoryDrawer(false);
+      const overlay = document.getElementById('clipboardOverlay');
+      if (overlay) overlay.classList.toggle('hidden', !state.isClipboardOpen);
+      if (state.isClipboardOpen) renderClipboardList();
+    }
+
+    function setClipboardFilter(filter) {
+      state.clipboardFilter = filter === 'pinned' ? 'pinned' : 'all';
+      const tabAll = document.getElementById('clipTabAll');
+      const tabPin = document.getElementById('clipTabPinned');
+      if (tabAll) tabAll.classList.toggle('active', state.clipboardFilter === 'all');
+      if (tabPin) tabPin.classList.toggle('active', state.clipboardFilter === 'pinned');
+      renderClipboardList();
+    }
+
+    function renderClipboardList() {
+      const listEl = document.getElementById('clipboardList');
+      const clearBtn = document.getElementById('btnClearUnpinnedClip');
+      if (!listEl) return;
+
+      const sorted = [...state.clipboardHistory].sort((a, b) => {
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      const items = state.clipboardFilter === 'pinned'
+        ? sorted.filter(it => it.pinned)
+        : sorted;
+
+      const hasUnpinned = state.clipboardHistory.some(it => !it.pinned);
+      if (clearBtn) clearBtn.classList.toggle('hidden', !hasUnpinned);
+
+      listEl.innerHTML = '';
+      if (!items.length) {
+        listEl.innerHTML = `<div class="history-empty">${
+          state.clipboardFilter === 'pinned'
+            ? 'Chưa có mục Clipboard nào được ghim.<br/>Bấm biểu tượng ghim để giữ lại đoạn hay dùng.'
+            : 'Danh sách Clipboard đang trống.<br/>Các đoạn bạn sao chép (Ctrl + C) sẽ tự động lưu tại đây.'
+        }</div>`;
+        return;
+      }
+
+      items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = `history-item${item.pinned ? ' is-pinned' : ''}`;
+        row.onclick = () => pasteClipboardItem(item.id);
+        row.innerHTML = `
+          <div class="history-item-main">
+            <div class="history-item-text">${escapeHtml(item.text)}</div>
+            <div class="history-item-meta">
+              ${item.pinned ? '<span class="history-pin-tag">Đã ghim</span><span>•</span>' : ''}
+              <span>${formatRelativeTime(item.updatedAt)}</span>
+            </div>
+          </div>
+          <div class="history-item-actions">
+            <button type="button" class="tool-btn paste-mini" onclick="pasteClipboardItem('${escapeHtml(item.id)}', event)" title="Dán vào ô Văn bản gốc">Dán</button>
+            <button type="button" class="history-icon-btn${item.pinned ? ' pinned' : ''}" onclick="togglePinClipboardItem('${escapeHtml(item.id)}', event)" title="${item.pinned ? 'Bỏ ghim' : 'Ghim mục này'}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="${item.pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+              </svg>
+            </button>
+            <button type="button" class="history-icon-btn del" onclick="deleteClipboardItem('${escapeHtml(item.id)}', event)" title="Xóa mục này">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+            </button>
+          </div>`;
+        listEl.appendChild(row);
+      });
+    }
+
+    function pasteClipboardItem(id, event) {
+      if (event) event.stopPropagation();
+      const item = state.clipboardHistory.find(it => it.id === id);
+      if (!item) return;
+      toggleClipboardDrawer(false);
+      insertTextIntoSource(item.text, true);
+      showToast('Đã dán từ Clipboard ✓');
+    }
+
+    function togglePinClipboardItem(id, event) {
+      if (event) event.stopPropagation();
+      const item = state.clipboardHistory.find(it => it.id === id);
+      if (!item) return;
+      item.pinned = !item.pinned;
+      saveClipboardHistory();
+      renderClipboardList();
+      showToast(item.pinned ? 'Đã ghim mục Clipboard' : 'Đã bỏ ghim');
+    }
+
+    function deleteClipboardItem(id, event) {
+      if (event) event.stopPropagation();
+      state.clipboardHistory = state.clipboardHistory.filter(it => it.id !== id);
+      saveClipboardHistory();
+      renderClipboardList();
+    }
+
+    function clearUnpinnedClipboard() {
+      const before = state.clipboardHistory.length;
+      state.clipboardHistory = state.clipboardHistory.filter(it => it.pinned);
+      if (state.clipboardHistory.length !== before) {
+        saveClipboardHistory();
+        renderClipboardList();
+        showToast('Đã xóa các mục Clipboard chưa ghim');
+      }
+    }
+
+    function clearSourceText() {
+      const el = document.getElementById('sourceInput');
+      if (!el) return;
+      el.value = '';
+      state.rawTranslatedText = '';
+      state.finalOutputText = '';
+      handleSourceInput();
+      el.focus();
+    }
+
+    function copyTranslatedOutput() {
+      if (!state.finalOutputText) {
+        showToast('Chưa có bản dịch để sao chép');
+        return;
+      }
+      const srcEl = document.getElementById('sourceInput');
+      const srcVal = srcEl ? (srcEl.value || '').trim() : '';
+      if (srcVal.length >= 2) recordHistoryEntry(srcVal, false);
+
+      if (isWebView2) {
+        postToNative('copyTranslatedText', { text: state.finalOutputText });
+      }
+      const ta = document.createElement('textarea');
+      ta.value = state.finalOutputText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép bản dịch ✓');
+      } catch (e) {
+        if (!isWebView2) showToast('Không thể sao chép tự động');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    /* =========================================================================
+       4B. LỊCH SỬ NHẬP VĂN BẢN GỐC (TỰ LƯU, GHIM, XÓA, CHỌN LẠI NHANH)
+       ========================================================================= */
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.history = parsed.filter(it => it && typeof it.text === 'string' && it.text.trim());
+          }
+        } else if (!isWebView2) {
+          const now = Date.now();
+          state.history = [
+            { id: 'demo_1', text: 'Chào mọi người, bản cập nhật CMkey PC này dùng mượt quá!', pinned: true, updatedAt: now - 120000 },
+            { id: 'demo_2', text: 'Trận này đánh hay quá, làm thêm ván nữa không bạn ơi?', pinned: false, updatedAt: now - 600000 },
+            { id: 'demo_3', text: 'Cảm ơn bạn đã chia sẻ thông tin hữu ích nhé!', pinned: false, updatedAt: now - 1800000 }
+          ];
+        }
+      } catch (e) {
+        state.history = [];
+      }
+      updateHistoryBadge();
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(state.history));
+      } catch (e) {}
+      postToNative('translateHistoryUpdated', { history: state.history });
+      updateHistoryBadge();
+    }
+
+    function updateHistoryBadge() {
+      const badge = document.getElementById('historyCountBadge');
+      if (!badge) return;
+      const count = state.history.length;
+      badge.textContent = count > 99 ? '99+' : String(count);
+      badge.classList.toggle('hidden', count === 0);
+    }
+
+    function recordHistoryEntry(rawText, forcePin) {
+      const text = String(rawText || '').trim();
+      if (text.length < 2) return false;
+
+      const idx = state.history.findIndex(it => it.text === text);
+      if (idx >= 0) {
+        const existing = state.history.splice(idx, 1)[0];
+        existing.updatedAt = Date.now();
+        if (forcePin) existing.pinned = true;
+        state.history.unshift(existing);
+      } else {
+        state.history.unshift({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          text,
+          pinned: Boolean(forcePin),
+          updatedAt: Date.now()
+        });
+      }
+
+      const pinnedItems = state.history.filter(it => it.pinned);
+      const unpinnedItems = state.history.filter(it => !it.pinned).slice(0, MAX_UNPINNED_HISTORY);
+      state.history = [...pinnedItems, ...unpinnedItems].sort((a, b) => {
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      saveHistory();
+      if (state.isHistoryOpen) renderHistoryList();
+      return true;
+    }
+
+    function scheduleHistorySave(text) {
+      clearTimeout(historySaveTimer);
+      const trimmed = String(text || '').trim();
+      if (trimmed.length < 2) return;
+      historySaveTimer = setTimeout(() => {
+        recordHistoryEntry(trimmed, false);
+      }, 1400);
+    }
+
+    function pinCurrentSourceText() {
+      const srcEl = document.getElementById('sourceInput');
+      const val = srcEl ? (srcEl.value || '').trim() : '';
+      if (val.length < 2) {
+        showToast('Nhập ít nhất 2 ký tự để ghim');
+        return;
+      }
+      clearTimeout(historySaveTimer);
+      recordHistoryEntry(val, true);
+      showToast('Đã ghim vào Lịch sử ✓');
+    }
+
+    function toggleHistoryDrawer(forceState) {
+      const next = typeof forceState === 'boolean' ? forceState : !state.isHistoryOpen;
+      state.isHistoryOpen = next;
+      closeLangDropdown();
+      if (state.isHistoryOpen && state.isClipboardOpen) toggleClipboardDrawer(false);
+      const overlay = document.getElementById('historyOverlay');
+      if (overlay) overlay.classList.toggle('hidden', !state.isHistoryOpen);
+      if (state.isHistoryOpen) renderHistoryList();
+    }
+
+    function setHistoryFilter(filter) {
+      state.historyFilter = filter === 'pinned' ? 'pinned' : 'all';
+      const tabAll = document.getElementById('histTabAll');
+      const tabPin = document.getElementById('histTabPinned');
+      if (tabAll) tabAll.classList.toggle('active', state.historyFilter === 'all');
+      if (tabPin) tabPin.classList.toggle('active', state.historyFilter === 'pinned');
+      renderHistoryList();
+    }
+
+    function formatRelativeTime(ts) {
+      const diffSec = Math.max(0, Math.floor((Date.now() - (ts || Date.now())) / 1000));
+      if (diffSec < 60) return 'Vừa xong';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin} phút trước`;
+      const diffHour = Math.floor(diffMin / 60);
+      if (diffHour < 24) return `${diffHour} giờ trước`;
+      return `${Math.floor(diffHour / 24)} ngày trước`;
+    }
+
+    function renderHistoryList() {
+      const listEl = document.getElementById('historyList');
+      const clearBtn = document.getElementById('btnClearUnpinned');
+      if (!listEl) return;
+
+      const sorted = [...state.history].sort((a, b) => {
+        if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+        return (b.updatedAt || 0) - (a.updatedAt || 0);
+      });
+
+      const items = state.historyFilter === 'pinned'
+        ? sorted.filter(it => it.pinned)
+        : sorted;
+
+      const hasUnpinned = state.history.some(it => !it.pinned);
+      if (clearBtn) clearBtn.classList.toggle('hidden', !hasUnpinned);
+
+      listEl.innerHTML = '';
+      if (!items.length) {
+        listEl.innerHTML = `<div class="history-empty">${
+          state.historyFilter === 'pinned'
+            ? 'Chưa có câu nào được ghim.<br/>Bấm biểu tượng ghim để giữ lại câu hay dùng.'
+            : 'Chưa có lịch sử nhập.<br/>Văn bản bạn gõ vào ô gốc sẽ tự động lưu tại đây.'
+        }</div>`;
+        return;
+      }
+
+      items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = `history-item${item.pinned ? ' is-pinned' : ''}`;
+        row.onclick = () => useHistoryItem(item.id);
+        row.innerHTML = `
+          <div class="history-item-main">
+            <div class="history-item-text">${escapeHtml(item.text)}</div>
+            <div class="history-item-meta">
+              ${item.pinned ? '<span class="history-pin-tag">Đã ghim</span><span>•</span>' : ''}
+              <span>${formatRelativeTime(item.updatedAt)}</span>
+            </div>
+          </div>
+          <div class="history-item-actions">
+            <button type="button" class="history-icon-btn${item.pinned ? ' pinned' : ''}" onclick="togglePinHistoryItem('${escapeHtml(item.id)}', event)" title="${item.pinned ? 'Bỏ ghim' : 'Ghim câu này'}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="${item.pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+              </svg>
+            </button>
+            <button type="button" class="history-icon-btn del" onclick="deleteHistoryItem('${escapeHtml(item.id)}', event)" title="Xóa mục này">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+            </button>
+          </div>`;
+        listEl.appendChild(row);
+      });
+    }
+
+    function useHistoryItem(id) {
+      const item = state.history.find(it => it.id === id);
+      if (!item) return;
+      const el = document.getElementById('sourceInput');
+      if (!el) return;
+      el.value = item.text;
+      toggleHistoryDrawer(false);
+      handleSourceInput();
+      el.focus();
+      el.setSelectionRange(el.value.length, el.value.length);
+    }
+
+    function togglePinHistoryItem(id, event) {
+      if (event) event.stopPropagation();
+      const item = state.history.find(it => it.id === id);
+      if (!item) return;
+      item.pinned = !item.pinned;
+      saveHistory();
+      renderHistoryList();
+      showToast(item.pinned ? 'Đã ghim câu vào đầu danh sách' : 'Đã bỏ ghim');
+    }
+
+    function deleteHistoryItem(id, event) {
+      if (event) event.stopPropagation();
+      state.history = state.history.filter(it => it.id !== id);
+      saveHistory();
+      renderHistoryList();
+    }
+
+    function clearUnpinnedHistory() {
+      const before = state.history.length;
+      state.history = state.history.filter(it => it.pinned);
+      if (state.history.length !== before) {
+        saveHistory();
+        renderHistoryList();
+        showToast('Đã xóa các mục chưa ghim');
+      }
+    }
+
+    /* =========================================================================
+       5. CHỌN NGÔN NGỮ (63 NGUỒN / 84 ĐÍCH)
+       ========================================================================= */
+    function getLangName(list, code) {
+      const f = list.find(i => i.code === code);
+      return f ? f.name : code;
+    }
+
+    function syncLanguageLabels() {
+      const srcName = getLangName(SOURCE_LANGUAGES, state.sourceLang);
+      const tgtName = getLangName(TARGET_LANGUAGES, state.targetLang);
+      const srcEl = document.getElementById('srcLangLabel');
+      const tgtEl = document.getElementById('tgtLangLabel');
+      const pairEl = document.getElementById('outputPairLabel');
+      if (srcEl) srcEl.textContent = srcName;
+      if (tgtEl) tgtEl.textContent = tgtName;
+      if (pairEl) pairEl.textContent = `${srcName.split(' (')[0]} → ${tgtName.split(' (')[0]}`;
+    }
+
+    function openLangDropdown(side, triggerEl) {
+      const portal = document.getElementById('langDropdownPortal');
+      if (!portal) return;
+      if (activeLangSide === side && activeLangTrigger === triggerEl && !portal.classList.contains('hidden')) {
+        closeLangDropdown();
+        return;
+      }
+      activeLangSide = side;
+      activeLangTrigger = triggerEl;
+
+      const rect = triggerEl.getBoundingClientRect();
+      const width = Math.max(225, rect.width);
+      let left = rect.left;
+      if (left + width > window.innerWidth - 10) left = window.innerWidth - width - 10;
+      let top = rect.bottom + 5;
+      if (top + 265 > window.innerHeight - 10) top = Math.max(10, rect.top - 265);
+
+      portal.style.width = `${width}px`;
+      portal.style.left = `${left}px`;
+      portal.style.top = `${top}px`;
+      portal.classList.remove('hidden');
+
+      const input = document.getElementById('langSearchInput');
+      if (input) {
+        input.value = '';
+        renderLangDropdownItems();
+        setTimeout(() => input.focus(), 15);
+      }
+    }
+
+    function closeLangDropdown() {
+      activeLangSide = null;
+      activeLangTrigger = null;
+      const portal = document.getElementById('langDropdownPortal');
+      if (portal) portal.classList.add('hidden');
+    }
+
+    function renderLangDropdownItems() {
+      const listEl = document.getElementById('langDropdownList');
+      const metaEl = document.getElementById('langDropdownMeta');
+      const searchEl = document.getElementById('langSearchInput');
+      if (!listEl || !metaEl) return;
+
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const isSrc = activeLangSide === 'source';
+      const data = isSrc ? SOURCE_LANGUAGES : TARGET_LANGUAGES;
+      const selected = isSrc ? state.sourceLang : state.targetLang;
+
+      const filtered = data.filter(i => i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q));
+      metaEl.textContent = `${filtered.length} / ${data.length} ngôn ngữ`;
+
+      listEl.innerHTML = '';
+      if (!filtered.length) {
+        listEl.innerHTML = '<div style="text-align:center; padding:12px; font-size:11.5px; color:var(--text-muted);">Không tìm thấy</div>';
+        return;
+      }
+      filtered.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `lang-option${item.code === selected ? ' active' : ''}`;
+        btn.innerHTML = `<span class="truncate">${escapeHtml(item.name)}</span>${item.code === selected ? '<span>✓</span>' : ''}`;
+        btn.onclick = () => {
+          if (isSrc) state.sourceLang = item.code;
+          else state.targetLang = item.code;
+          syncLanguageLabels();
+          closeLangDropdown();
+          postToNative('translateLanguageChanged', { sourceLang: state.sourceLang, targetLang: state.targetLang });
+          triggerTranslation();
+        };
+        listEl.appendChild(btn);
+      });
+    }
+
+    function swapLanguages() {
+      if (state.sourceLang === 'auto') state.sourceLang = 'vi';
+      if (!SOURCE_LANGUAGES.some(l => l.code === state.targetLang)) {
+        showToast('Ngôn ngữ này chỉ hỗ trợ làm ngôn ngữ đầu ra');
+        return;
+      }
+      const tmp = state.sourceLang;
+      state.sourceLang = state.targetLang;
+      state.targetLang = tmp;
+
+      const srcEl = document.getElementById('sourceInput');
+      if (srcEl && state.rawTranslatedText) {
+        srcEl.value = state.rawTranslatedText;
+      }
+      syncLanguageLabels();
+      postToNative('translateLanguageChanged', { sourceLang: state.sourceLang, targetLang: state.targetLang });
+      handleSourceInput();
+    }
+
+    /* =========================================================================
+       6. LOGIC DỊCH TỨC THÌ & DỊCH THEO NGỮ CẢNH (NGHIÊM TÚC / ĐỜI THƯỜNG)
+       ========================================================================= */
+    function loadTranslateTone() {
+      try {
+        const saved = localStorage.getItem(TONE_STORAGE_KEY);
+        if (saved === 'formal' || saved === 'casual') state.tone = saved;
+      } catch (e) {}
+      syncToneUI();
+    }
+
+    function syncToneUI() {
+      const formalBtn = document.getElementById('toneBtnFormal');
+      const casualBtn = document.getElementById('toneBtnCasual');
+      if (formalBtn) formalBtn.classList.toggle('active', state.tone === 'formal');
+      if (casualBtn) casualBtn.classList.toggle('active', state.tone === 'casual');
+    }
+
+    function setTranslateTone(tone, skipSync) {
+      state.tone = tone === 'casual' ? 'casual' : 'formal';
+      syncToneUI();
+      try { localStorage.setItem(TONE_STORAGE_KEY, state.tone); } catch (e) {}
+      if (!skipSync) {
+        postToNative('translateToneChanged', { tone: state.tone });
+        triggerTranslation();
+      }
+    }
+
+    /* Bộ định hình phong cách Nghiêm túc / Đời thường khi chạy Preview */
+    function applyPreviewToneStyle(translated, targetLang, tone, originalSource) {
+      const src = String(originalSource || '').trim();
+      const raw = String(translated || '').trim();
+      if (!raw) return '';
+
+      if (targetLang === 'en') {
+        if (/bản cập nhật cmkey pc này dùng mượt quá/i.test(src)) {
+          return tone === 'casual'
+            ? "Hey guys, this CMkey PC update runs so damn smooth!"
+            : "Hello everyone, this CMkey PC update operates very smoothly.";
+        }
+        if (/gửi báo cáo hoàn chỉnh.*sáng ngày mai/i.test(src)) {
+          return tone === 'casual'
+            ? "I'm gonna send you the full report tomorrow morning, alright?"
+            : "I will send you the complete report tomorrow morning.";
+        }
+        if (/trận này đánh đỉnh vãi/i.test(src)) {
+          return tone === 'casual'
+            ? "That match was fuckin' insane, wanna run another one?"
+            : "That was an outstanding match. Would you like to play another round?";
+        }
+        if (/không muốn tham gia cuộc họp đó.*rất bận/i.test(src)) {
+          return tone === 'casual'
+            ? "I don't wanna join that meeting, I'm hella busy today."
+            : "I do not wish to attend that meeting as I am very busy today.";
+        }
+
+        if (tone === 'formal') {
+          const out = raw
+            .replace(/\bgonna\b/gi, 'going to')
+            .replace(/\bwanna\b/gi, 'want to')
+            .replace(/\bgotta\b/gi, 'have to')
+            .replace(/\bkinda\b/gi, 'somewhat')
+            .replace(/\bsorta\b/gi, 'somewhat')
+            .replace(/\bdon't\b/gi, 'do not')
+            .replace(/\bdoesn't\b/gi, 'does not')
+            .replace(/\bdidn't\b/gi, 'did not')
+            .replace(/\bcan't\b/gi, 'cannot')
+            .replace(/\bwon't\b/gi, 'will not')
+            .replace(/\bI'm\b/g, 'I am')
+            .replace(/\bit's\b/gi, 'it is')
+            .replace(/\bthat's\b/gi, 'that is')
+            .replace(/\byou're\b/gi, 'you are')
+            .replace(/\bwe're\b/gi, 'we are')
+            .replace(/\bthey're\b/gi, 'they are')
+            .replace(/\bHey guys\b/gi, 'Hello everyone')
+            .replace(/\bguys\b/gi, 'everyone')
+            .replace(/\bawesome\b/gi, 'impressive')
+            .replace(/\bhella\b/gi, 'very')
+            .replace(/\bfuckin'?\b/gi, 'extremely');
+          return out.charAt(0).toUpperCase() + out.slice(1);
+        } else {
+          let out = raw
+            .replace(/\bHello everyone\b/gi, 'Hey guys')
+            .replace(/\bHi everyone\b/gi, 'Hey guys')
+            .replace(/\bgoing to\b/gi, 'gonna')
+            .replace(/\bwant to\b/gi, 'wanna')
+            .replace(/\bhave to\b/gi, 'gotta')
+            .replace(/\bkind of\b/gi, 'kinda')
+            .replace(/\bdo not\b/gi, "don't")
+            .replace(/\bdoes not\b/gi, "doesn't")
+            .replace(/\bdid not\b/gi, "didn't")
+            .replace(/\bcannot\b/gi, "can't")
+            .replace(/\bwill not\b/gi, "won't")
+            .replace(/\bI am\b/g, "I'm")
+            .replace(/\bIt is\b/g, "It's")
+            .replace(/\bit is\b/gi, "it's")
+            .replace(/\bthat is\b/gi, "that's")
+            .replace(/\byou are\b/gi, "you're")
+            .replace(/\bwe are\b/gi, "we're")
+            .replace(/\bthey are\b/gi, "they're")
+            .replace(/\bvery good\b/gi, 'super good')
+            .replace(/\bvery smooth\b/gi, 'so damn smooth');
+          if (/(vãi|vcl|vl|đm|chết mẹ|cay vãi|khóa mỏ)/i.test(src) && !/\b(fuckin|damn|hella)\b/i.test(out)) {
+            out = out.replace(/\b(very|really|extremely|so)\b/i, "fuckin'");
+          }
+          return out;
+        }
+      }
+
+      if (targetLang === 'vi' && tone === 'formal') {
+        return raw
+          .replace(/\bko\b/gi, 'không')
+          .replace(/\bđc\b/gi, 'được')
+          .replace(/\bvãi\b/gi, 'rất');
+      }
+
+      return raw;
+    }
+
+    function transformFunnyText(text, preserveSpecial) {
+      const tokenRegex = /(https?:\/\/[^\s]+|www\.[^\s]+|@[A-Za-z0-9_.-]+|#[A-Za-z0-9_\u00C0-\u1EF9]+)/g;
+      const parts = preserveSpecial ? text.split(tokenRegex) : [text];
+      return parts.map(seg => {
+        if (preserveSpecial && tokenRegex.test(seg)) { tokenRegex.lastIndex = 0; return seg; }
+        tokenRegex.lastIndex = 0;
+        let out = '';
+        for (const ch of seg) {
+          if (HOMOGLYPH_MAP[ch]) { out += HOMOGLYPH_MAP[ch]; continue; }
+          const nfd = ch.normalize('NFD');
+          if (nfd.length > 1 && !/[\u0302\u0306\u031B]/.test(nfd.slice(1)) && HOMOGLYPH_MAP[nfd[0]]) {
+            out += HOMOGLYPH_MAP[nfd[0]] + nfd.slice(1);
+            continue;
+          }
+          out += ch;
+        }
+        return out;
+      }).join('');
+    }
+
+    function detectLanguageQuick(text) {
+      if (/[\u3040-\u30ff]/.test(text)) return { code: 'ja', name: '日本語' };
+      if (/[\uac00-\ud7af]/.test(text)) return { code: 'ko', name: '한국어' };
+      if (/[\u0400-\u04ff]/.test(text)) return { code: 'ru', name: 'Русский' };
+      if (/[\u4e00-\u9fff]/.test(text)) return { code: 'zh', name: '中文' };
+      if (/[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]/i.test(text)) {
+        return { code: 'vi', name: 'Tiếng Việt' };
+      }
+      return { code: 'en', name: 'English' };
+    }
+
+    function setTranslateBadge(text, mode) {
+      const el = document.getElementById('translateStatusBadge');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'status-badge' + (mode === 'live' ? ' is-live' : mode === 'loading' ? ' is-loading' : '');
+    }
+
+    /* Kiểm tra đoạn văn bản nguồn có đang viết IN HOA toàn bộ (Caps Lock) hay không */
+    function isAllCapsSegment(str) {
+      const withoutUrls = String(str || '').replace(/(https?:\/\/[^\s]+|www\.[^\s]+)/gi, ' ');
+      let casedCount = 0;
+      for (const ch of withoutUrls) {
+        const lower = ch.toLowerCase();
+        const upper = ch.toUpperCase();
+        if (lower !== upper) {
+          casedCount += 1;
+          if (ch !== upper) return false;
+        }
+      }
+      return casedCount >= 2;
+    }
+
+    /* Chuyển sang IN HOA theo locale ngôn ngữ đích nhưng giữ nguyên URL để không hỏng liên kết */
+    function toUpperPreservingUrls(text, targetLang) {
+      const urlRegex = /(https?:\/\/[^\s]+|www\.[^\s]+)/gi;
+      const locale = targetLang === 'vi' ? 'vi-VN' : (targetLang || 'en-US');
+      return String(text || '').split(urlRegex).map(part => {
+        if (!part) return part;
+        if (/^(https?:\/\/|www\.)/i.test(part)) return part;
+        try {
+          return part.toLocaleUpperCase(locale);
+        } catch (e) {
+          return part.toUpperCase();
+        }
+      }).join('');
+    }
+
+    /* Giữ form IN HOA cho bản dịch nếu người dùng bật Caps Lock (hỗ trợ cả văn bản nhiều dòng) */
+    function applySourceCasing(translatedText, sourceText, targetLang) {
+      const raw = String(translatedText || '');
+      const src = String(sourceText || '');
+      if (!raw || !src.trim()) return raw;
+
+      const srcLines = src.split(/\r?\n/);
+      const outLines = raw.split(/\r?\n/);
+      if (srcLines.length > 1 && srcLines.length === outLines.length) {
+        return outLines.map((line, idx) =>
+          isAllCapsSegment(srcLines[idx]) ? toUpperPreservingUrls(line, targetLang) : line
+        ).join('\n');
+      }
+
+      return isAllCapsSegment(src) ? toUpperPreservingUrls(raw, targetLang) : raw;
+    }
+
+    function renderOutputText() {
+      const outEl = document.getElementById('outputDisplay');
+      if (!outEl) return;
+      if (!state.rawTranslatedText) {
+        state.finalOutputText = '';
+        outEl.textContent = 'Bản dịch sẽ hiển thị tức thì tại đây...';
+        outEl.classList.add('is-empty');
+        return;
+      }
+      const srcEl = document.getElementById('sourceInput');
+      const srcVal = srcEl ? (srcEl.value || '') : '';
+      const detected = detectLanguageQuick(srcVal);
+      const effectiveSrc = state.sourceLang === 'auto' ? detected.code : state.sourceLang;
+      const effectiveTgt = (state.targetLang === effectiveSrc)
+        ? (effectiveSrc === 'vi' ? 'en' : 'vi')
+        : state.targetLang;
+
+      // Giữ form IN HOA trước rồi mới đưa qua FunnyMode để đồng bộ ký tự đồng dạng IN HOA
+      const casedText = applySourceCasing(state.rawTranslatedText, srcVal, effectiveTgt);
+      state.finalOutputText = state.isFunnyMode
+        ? transformFunnyText(casedText, state.keepUrlMention)
+        : casedText;
+      outEl.textContent = state.finalOutputText;
+      outEl.classList.remove('is-empty');
+    }
+
+    function handleSourceInput() {
+      const srcEl = document.getElementById('sourceInput');
+      const val = srcEl ? (srcEl.value || '') : '';
+      const countEl = document.getElementById('charCountLabel');
+      const clearBtn = document.getElementById('btnClearInput');
+      const pinBtn = document.getElementById('btnPinCurrent');
+      const detBadge = document.getElementById('detectedLangBadge');
+
+      if (countEl) countEl.textContent = `${val.length} / 2000`;
+      if (clearBtn) clearBtn.classList.toggle('hidden', val.length === 0);
+      if (pinBtn) pinBtn.classList.toggle('hidden', val.trim().length < 2);
+
+      if (detBadge) {
+        if (val.trim().length > 0 && state.sourceLang === 'auto') {
+          detBadge.textContent = detectLanguageQuick(val).name;
+          detBadge.classList.remove('hidden');
+        } else {
+          detBadge.classList.add('hidden');
+        }
+      }
+
+      scheduleHistorySave(val);
+      triggerTranslation();
+    }
+
+    function triggerTranslation() {
+      const srcEl = document.getElementById('sourceInput');
+      const val = srcEl ? (srcEl.value || '').trim() : '';
+      clearTimeout(debounceTimer);
+      if (abortCtrl) { abortCtrl.abort(); abortCtrl = null; }
+
+      if (!val) {
+        state.rawTranslatedText = '';
+        renderOutputText();
+        setTranslateBadge('Sẵn sàng', 'idle');
+        return;
+      }
+
+      const detected = detectLanguageQuick(val);
+      const effectiveSrc = state.sourceLang === 'auto' ? detected.code : state.sourceLang;
+      const effectiveTgt = (state.targetLang === effectiveSrc)
+        ? (effectiveSrc === 'vi' ? 'en' : 'vi')
+        : state.targetLang;
+
+      setTranslateBadge('Đang dịch...', 'loading');
+      requestSeq += 1;
+      const mySeq = requestSeq;
+
+      debounceTimer = setTimeout(async () => {
+        // Khi chạy trong WebView2: đẩy sang TranslationService native của C# (kèm tone & preserveUppercase)
+        if (isWebView2) {
+          postToNative('requestTranslate', {
+            requestId: mySeq,
+            text: val,
+            sourceLang: effectiveSrc,
+            targetLang: effectiveTgt,
+            engine: state.engine,
+            tone: state.tone,
+            preserveUppercase: isAllCapsSegment(val)
+          });
+          return;
+        }
+
+        // Khi chạy trên trình duyệt Preview: gọi API MyMemory thật + áp dụng bộ ngữ cảnh minh họa
+        const toneLabel = state.tone === 'casual' ? 'Đời thường' : 'Nghiêm túc';
+        try {
+          abortCtrl = new AbortController();
+          const apiTgt = effectiveTgt === 'zh' ? 'zh-CN' : effectiveTgt;
+          const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(val)}&langpair=${encodeURIComponent(effectiveSrc + '|' + apiTgt)}`;
+          const resp = await fetch(url, { signal: abortCtrl.signal });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          const translated = data && data.responseData && data.responseData.translatedText;
+          if (mySeq !== requestSeq) return;
+          if (translated && !translated.toUpperCase().includes('INVALID LANGUAGE PAIR')) {
+            const dec = document.createElement('textarea');
+            dec.innerHTML = translated;
+            state.rawTranslatedText = applyPreviewToneStyle(dec.value.trim(), effectiveTgt, state.tone, val);
+            renderOutputText();
+            setTranslateBadge(`Live • ${toneLabel}`, 'live');
+          } else {
+            state.rawTranslatedText = applyPreviewToneStyle(`[${effectiveTgt.toUpperCase()}] ${val}`, effectiveTgt, state.tone, val);
+            renderOutputText();
+            setTranslateBadge(toneLabel, 'idle');
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          if (mySeq !== requestSeq) return;
+          state.rawTranslatedText = applyPreviewToneStyle(`[${effectiveTgt.toUpperCase()}] ${val}`, effectiveTgt, state.tone, val);
+          renderOutputText();
+          setTranslateBadge(`Preview • ${toneLabel}`, 'idle');
+        }
+      }, 380);
+    }
+
+    /* =========================================================================
+       7. KHỞI TẠO & SỰ KIỆN KÉO THẢ CỬA SỔ BORDERLESS
+       ========================================================================= */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const portal = document.getElementById('langDropdownPortal');
+        if (portal && !portal.classList.contains('hidden')) {
+          closeLangDropdown();
+        } else if (state.isClipboardOpen) {
+          toggleClipboardDrawer(false);
+        } else if (state.isHistoryOpen) {
+          toggleHistoryDrawer(false);
+        } else {
+          closeTranslateWindow();
+        }
+      }
+    });
+
+    document.addEventListener('mousedown', (e) => {
+      const portal = document.getElementById('langDropdownPortal');
+      if (portal && !portal.contains(e.target) && !e.target.closest('.lang-trigger')) {
+        closeLangDropdown();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyBrandColor(state.brandHex);
+      applyThemeUI();
+      syncEngineUI();
+      syncFunnyUI();
+      syncLanguageLabels();
+      loadTranslateTone();
+      loadHistory();
+      loadClipboardHistory();
+      loadSavedPreviewPosition();
+
+      const titleBar = document.getElementById('windowTitleBar');
+      if (titleBar) {
+        if (isWebView2) {
+          titleBar.addEventListener('mousedown', (e) => {
+            if (e.button === 0 && !e.target.closest('button')) {
+              postToNative('translateWindowDrag', {});
+            }
+          });
+        } else {
+          initPreviewWindowDrag(titleBar);
+        }
+        titleBar.addEventListener('dblclick', (e) => {
+          if (!e.target.closest('button')) toggleMaximizeTranslateWindow();
+        });
+      }
+
+      // Báo cho engine native tạm bỏ qua FunnyMode khi đang gõ vào ô Văn bản gốc
+      const srcEl = document.getElementById('sourceInput');
+      if (srcEl) {
+        srcEl.addEventListener('focus', () => postToNative('sourceInputBypassFunny', { bypass: true }));
+        srcEl.addEventListener('blur', () => {
+          postToNative('sourceInputBypassFunny', { bypass: false });
+          const cur = (srcEl.value || '').trim();
+          if (cur.length >= 2) {
+            clearTimeout(historySaveTimer);
+            recordHistoryEntry(cur, false);
+          }
+        });
+        // Khi người dùng dán trực tiếp bằng Ctrl+V cũng tự lưu vào danh sách Clipboard
+        srcEl.addEventListener('paste', (e) => {
+          const pasted = e.clipboardData && e.clipboardData.getData('text');
+          if (pasted && pasted.trim()) recordClipboardEntry(pasted, false);
+        });
+
+        // Câu mẫu khởi đầu khi chạy Preview để dễ nhìn layout (trong WebView2 sẽ để trống sẵn chờ gõ)
+        if (!isWebView2) {
+          srcEl.value = 'Chào mọi người, bản cập nhật CMkey PC này dùng mượt quá!';
+          handleSourceInput();
+        } else {
+          srcEl.focus();
+        }
+      }
+
+      window.addEventListener('blur', () => postToNative('sourceInputBypassFunny', { bypass: false }));
+      postToNative('translateUiReady', {});
+    });
+  </script>
+</body>
+</html>

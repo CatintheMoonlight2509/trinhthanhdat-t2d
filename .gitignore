@@ -1,0 +1,81 @@
+*.iml
+.idea
+.gradle
+local.properties
+.DS_Store
+Gemfile
+build
+app/build
+app/release
+app/.cxx
+fastlane/Appfile
+
+# Signing secrets - NEVER commit
+*.jks
+*.keystore
+keystore.properties
+local.properties
+*.env
+service-account*.json
+
+# Build / package output - NEVER commit
+release-output/
+share-output/
+Builds/
+Release/
+build/
+app/build/
+app/release/
+app/.cxx/
+.gradle/
+.kotlin/
+bin/
+obj/
+.vs/
+.idea/
+*.WebView2/
+*.apk
+*.aab
+*.zip
+*.exe
+*.log
+*.tmp
+gradle_err.txt
+gradle_err.txt
+
+# Tooling artifacts
+tools/**/*.vsix
+tools/*/bin/
+CMkey-windows.rar
+
+# Backup junk
+.backup/
+scratch/
+**/jniLibs/.backup/
+app/src/main/NUL
+
+# AI/editor context and prompt files - NEVER commit
+.claude/
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.aider*
+.clinerules
+.roo/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+*_prompt.md
+prompt*.md
+.github/copilot-instructions.md
+
+# ndk-build output (prebuilt .so lives in jniLibs/ instead)
+app/src/main/libs/
+app/src/main/obj/
+
+# Signing secrets - NEVER commit
+*.jks
+*.keystore
+keystore.properties

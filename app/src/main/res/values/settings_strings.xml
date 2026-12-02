@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language_header">Language</string>
+    <string name="prefs_show_voice_input_key">Show voice input key</string>
+    <string name="prefs_show_suggestion_strip">Show suggestion strip</string>
+    <string name="prefs_show_suggestion_strip_summary">Automatically completed suggestions above the keyboard</string>
+    <string name="settings_theme_family_holo">Holo (Legacy)</string>
+    <string name="settings_theme_variant_light">Light</string>
+    <string name="settings_theme_variant_dark">Dark</string>
+    <string name="settings_theme_variant_auto">Auto</string>
+    <string name="settings_theme_variant_white">White</string>
+    <string name="settings_theme_variant_blue">Blue</string>
+    <string name="settings_disclaimer">This app is created for entertainment purposes. T2D Team is not responsible for any misuse of the product for illegal activities.</string>
+</resources>

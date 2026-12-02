@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "CMKey Combat Mode",
+  "version": "1.0.0",
+  "description": "Biến đổi ký tự gõ theo bảng Combat Mode của CMKey — hoạt động trên Chrome & Firefox.",
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cmkey-combat@cmkey.app",
+      "strict_min_version": "109.0"
+    }
+  },
+
+  "permissions": [
+    "storage"
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CMKey Combat Mode",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard
+    xmlns:latin="http://schemas.android.com/apk/res-auto"
+>
+    <include
+        latin:keyboardLayout="@xml/key_styles_common" />
+    <Row latin:keyWidth="10%p">
+        <Key latin:keySpec="ä" />
+        <Key latin:keySpec="ë" />
+        <Key latin:keySpec="ï" />
+        <Key latin:keySpec="ö" />
+        <Key latin:keySpec="ü" />
+        <Key latin:keySpec="ÿ" />
+        <Key latin:keySpec="œ" />
+        <Key latin:keySpec="æ" />
+        <Key latin:keySpec="ã" />
+        <Key latin:keySpec="õ" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <Key latin:keySpec="ç" />
+        <Key latin:keySpec="ñ" />
+        <Key latin:keySpec="ß" />
+        <Key latin:keySpec="¡" />
+        <Key latin:keySpec="¿" />
+        <Key latin:keySpec="å" />
+        <Key latin:keySpec="ø" />
+        <Key latin:keySpec="á" />
+        <Key latin:keySpec="é" />
+        <Key latin:keySpec="í" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <Key latin:keySpec="ą" />
+        <Key latin:keySpec="ę" />
+        <Key latin:keySpec="ě" />
+        <Key latin:keySpec="ů" />
+        <Key latin:keySpec="ý" />
+        <Key latin:keySpec="ć" />
+        <Key latin:keySpec="č" />
+        <Key latin:keySpec="ď" />
+        <Key latin:keySpec="ð" />
+        <Key latin:keySpec="ł" />
+    </Row>
+    <Row latin:keyWidth="10%p">
+        <Key
+            latin:keySpec="ABC|!code/key_switch_alpha_symbol"
+            latin:keyActionFlags="noKeyPreview"
+            latin:keyLabelFlags="preserveCase|followFunctionalTextColor"
+            latin:backgroundType="functional" />
+        <Key latin:keySpec="ń" />
+        <Key latin:keySpec="ň" />
+        <Key latin:keySpec="ř" />
+        <Key latin:keySpec="ś" />
+        <Key latin:keySpec="š" />
+        <Key latin:keySpec="ș" />
+        <Key latin:keySpec="ť" />
+        <Key latin:keySpec="ț" />
+        <Key latin:keySpec="þ" />
+    </Row>
+</Keyboard>

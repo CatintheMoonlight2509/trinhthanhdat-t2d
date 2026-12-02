@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp" android:height="40dp" android:viewportWidth="40" android:viewportHeight="40">
+    <path android:fillColor="@color/cmkey_settings_back_button" android:pathData="M20,0A20,20 0,1 0,20 40A20,20 0,1 0,20 0" />
+    <path android:fillColor="@color/cmkey_settings_text_primary" android:pathData="M22.8,12.6L15.4,20l7.4,7.4 -1.9,1.9L11.6,20l9.3,-9.3z" />
+</vector>

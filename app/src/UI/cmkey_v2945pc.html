@@ -1,0 +1,3281 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMkey v2.9.45</title>
+  <style>
+    /* =========================================================================
+       1. BIẾN MÀU CHỦ ĐẠO & THEME SÁNG / TỐI (100% CSS THUẦN - CHẠY OFFLINE)
+       ========================================================================= */
+    :root {
+      --accent: #7C3AED;
+      --accent-hover: #6D28D9;
+      --accent-soft: rgba(124, 58, 237, 0.11);
+      --accent-border: rgba(124, 58, 237, 0.36);
+      --accent-glow: rgba(124, 58, 237, 0.32);
+
+      --accent-dark: #A78BFA;
+      --accent-dark-hover: #C4B5FD;
+      --accent-dark-soft: rgba(167, 139, 250, 0.18);
+      --accent-dark-border: rgba(167, 139, 250, 0.45);
+
+      --accent-ui: var(--accent);
+      --accent-ui-hover: var(--accent-hover);
+      --accent-ui-soft: var(--accent-soft);
+      --accent-ui-border: var(--accent-border);
+      --accent-ui-contrast: #FFFFFF;
+
+      --bg-canvas: #eef1f7;
+      --bg-window: #f6f7fb;
+      --bg-titlebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-muted: #f2f4f9;
+      --bg-input: #ffffff;
+      --bg-hover: rgba(15, 23, 42, 0.055);
+      --bg-flyout: #ffffff;
+      --bg-footer: #f1f3f8;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-input: rgba(15, 23, 42, 0.16);
+
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-title: #991b1b;
+      --danger-text: #7f1d1d;
+
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-title: #78350f;
+      --warn-text: #92400e;
+
+      --shadow-window: 0 18px 46px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      --shadow-flyout: 0 14px 34px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.09);
+      --radius-window: 12px;
+    }
+
+    html.dark {
+      --accent-ui: var(--accent-dark);
+      --accent-ui-hover: var(--accent-dark-hover);
+      --accent-ui-soft: var(--accent-dark-soft);
+      --accent-ui-border: var(--accent-dark-border);
+      --accent-ui-contrast: #0f172a;
+
+      --bg-canvas: #11131b;
+      --bg-window: #1c1f2b;
+      --bg-titlebar: #232736;
+      --bg-card: #242838;
+      --bg-card-muted: #181b26;
+      --bg-input: #171a24;
+      --bg-hover: rgba(255, 255, 255, 0.075);
+      --bg-flyout: #262a3b;
+      --bg-footer: #181b25;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --border-subtle: rgba(255, 255, 255, 0.085);
+      --border-input: rgba(255, 255, 255, 0.16);
+
+      --danger-bg: rgba(239, 68, 68, 0.13);
+      --danger-border: rgba(248, 113, 113, 0.34);
+      --danger-title: #fca5a5;
+      --danger-text: #fecaca;
+
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.36);
+      --warn-title: #fde68a;
+      --warn-text: #fef3c7;
+
+      --shadow-window: 0 22px 54px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      --shadow-flyout: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    /* =========================================================================
+       2. RESET & LAYOUT KHUNG CỬA SỔ WEBVIEW2
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    button:focus {
+      outline: none;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--accent-ui);
+      outline-offset: 1px;
+    }
+
+    .hidden { display: none !important; }
+    .select-text { user-select: text; }
+    .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .font-mono {
+      font-family: "Cascadia Code", "Consolas", ui-monospace, monospace;
+    }
+
+    /* Wrapper căn giữa khi mở trên trình duyệt preview, khít 100% khi chạy trong WebView2 */
+    .viewport-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .app-window {
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      max-height: 620px;
+      background-color: var(--bg-window);
+      border-radius: var(--radius-window);
+      box-shadow: var(--shadow-window);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: max-width 0.2s ease, max-height 0.2s ease;
+    }
+
+    .app-window.is-compact {
+      max-width: 380px;
+      height: auto;
+      max-height: 268px;
+    }
+
+    /* Khi nhúng trong cửa sổ WebView2 đúng kích thước <= 544px thì tràn khít mép */
+    @media (max-width: 544px) {
+      .viewport-shell {
+        padding: 0;
+        align-items: flex-start;
+      }
+      .app-window {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .app-window.is-compact {
+        max-width: 100%;
+        height: auto;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Thanh cuộn mảnh kiểu Windows 11 */
+    .win-scroll {
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .win-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .win-scroll::-webkit-scrollbar-track { background: transparent; }
+    .win-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.3);
+      border-radius: 999px;
+    }
+    .win-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.52);
+    }
+
+    /* =========================================================================
+       3. THANH TIÊU ĐỀ & THANH CHỌN MÀU + NGÔN NGỮ CỬA SỔ
+       ========================================================================= */
+    .titlebar {
+      height: 44px;
+      padding: 0 8px 0 14px;
+      background-color: var(--bg-titlebar);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      cursor: default;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-logo-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .title-actions {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .icon-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+    .icon-btn.close-btn:hover {
+      background-color: #c42b1c;
+      color: #ffffff;
+    }
+
+    .compact-btn {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .compact-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .title-divider {
+      width: 1px;
+      height: 14px;
+      background-color: var(--border-subtle);
+      margin: 0 2px;
+    }
+
+    /* Thanh màu chủ đạo & Ngôn ngữ cửa sổ */
+    .accent-bar {
+      min-height: 36px;
+      padding: 5px 14px;
+      background-color: var(--bg-card-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .accent-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .accent-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .swatch-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch-btn {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      flex-shrink: 0;
+    }
+    .swatch-btn:hover { transform: scale(1.14); }
+    .swatch-btn.active {
+      box-shadow: 0 0 0 2px var(--bg-card-muted), 0 0 0 3.8px var(--accent-ui);
+    }
+
+    .swatch-custom {
+      position: relative;
+      background: conic-gradient(#ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ec4899, #ef4444);
+      border: 1px solid var(--border-input);
+      overflow: hidden;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .swatch-custom input[type="color"] {
+      position: absolute;
+      inset: -4px;
+      width: 24px;
+      height: 24px;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Dropdown chọn Ngôn ngữ cửa sổ */
+    .ui-lang-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .ui-lang-btn {
+      height: 25px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+    .ui-lang-btn:hover,
+    .ui-lang-btn.open {
+      border-color: var(--accent-ui-border);
+      color: var(--text-primary);
+    }
+
+    .ui-lang-menu {
+      position: absolute;
+      top: calc(100% + 5px);
+      right: 0;
+      z-index: 120;
+      width: 160px;
+      padding: 5px;
+      border-radius: 9px;
+      background-color: var(--bg-flyout);
+      box-shadow: var(--shadow-flyout);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-height: 240px;
+    }
+
+    .ui-lang-item {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+    .ui-lang-item:hover { background-color: var(--bg-hover); }
+    .ui-lang-item.active {
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       4. BANNER XUNG ĐỘT BỘ GÕ (ẨN MẶC ĐỊNH - CHỈ HIỆN KHI NATIVE GỌI)
+       ========================================================================= */
+    .conflict-banner {
+      margin: 10px 14px 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .conflict-title { font-size: 12px; font-weight: 700; color: var(--warn-title); }
+    .conflict-desc { font-size: 11px; color: var(--warn-text); margin-top: 2px; }
+    .conflict-actions { display: flex; gap: 6px; margin-top: 8px; }
+
+    /* =========================================================================
+       5. THANH 6 TAB CĂN ĐỀU HAI MÉP & NỘI DUNG
+       ========================================================================= */
+    .tabs-nav {
+      padding: 4px 14px 0;
+      background-color: var(--bg-titlebar);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 9px 2px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: color 0.14s ease;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      color: var(--accent-ui);
+      font-weight: 700;
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      border-radius: 999px;
+      background-color: var(--accent-ui);
+    }
+
+    .funny-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #e879f9;
+      box-shadow: 0 0 7px rgba(232, 121, 249, 0.9);
+      display: inline-block;
+    }
+
+    .content-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 13px 14px;
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* =========================================================================
+       6. THẺ CARD, NÚT BẤM, SWITCH, INPUT
+       ========================================================================= */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.accent-card {
+      background-color: var(--accent-ui-soft);
+      border-color: var(--accent-ui-border);
+    }
+    .card-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .row-gap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .item-sub, .hint-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border-subtle);
+      width: 100%;
+    }
+
+    .lang-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease;
+    }
+    .lang-badge.is-en {
+      background-color: #64748b;
+    }
+
+    .hero-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background-color: var(--bg-card-muted);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .hero-icon-box.active {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Buttons */
+    .btn {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.14s ease, background-color 0.14s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-sm {
+      height: 25px;
+      padding: 0 9px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+    .btn-primary {
+      background-color: var(--accent-ui);
+      color: var(--accent-ui-contrast);
+    }
+    .btn-primary:hover { background-color: var(--accent-ui-hover); }
+    .btn-soft {
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+    }
+    .btn-soft:hover { opacity: 0.85; }
+    .btn-ghost {
+      background-color: var(--bg-hover);
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover { color: var(--text-primary); }
+    .btn-danger-soft {
+      background-color: rgba(239, 68, 68, 0.12);
+      color: #dc2626;
+    }
+    html.dark .btn-danger-soft { color: #f87171; }
+    .btn-warn {
+      background-color: #d97706;
+      color: #ffffff;
+    }
+    .btn-warn:hover { background-color: #b45309; }
+
+    /* Segmented Telex / VNI */
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 9px;
+      background-color: var(--bg-card-muted);
+    }
+    .method-btn {
+      padding: 8px 11px;
+      border-radius: 7px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.14s ease;
+    }
+    .method-btn:hover { color: var(--text-primary); }
+    .method-btn.active {
+      background-color: var(--bg-card);
+      color: var(--accent-ui);
+      border-color: var(--accent-ui-border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .method-name { font-size: 13px; font-weight: 700; }
+    .method-sub { font-size: 10.5px; opacity: 0.78; margin-top: 1px; }
+    .method-check { font-size: 12px; font-weight: 800; opacity: 0; }
+    .method-btn.active .method-check { opacity: 1; }
+
+    /* Hotkey Recorder */
+    .hotkey-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .hotkey-btn {
+      height: 31px;
+      min-width: 134px;
+      padding: 0 10px;
+      border-radius: 6px;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-input);
+      color: var(--accent-ui);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .hotkey-btn:hover { border-color: var(--accent-ui); }
+    .hotkey-btn.recording {
+      border-color: var(--accent-ui);
+      background-color: var(--accent-ui-soft);
+      box-shadow: 0 0 0 3px var(--accent-ui-soft);
+    }
+    .reset-hk-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 6px;
+      background-color: var(--bg-hover);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reset-hk-btn:hover { color: var(--text-primary); }
+
+    /* Fluent Switch */
+    .fluent-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .fluent-switch input { opacity: 0; width: 0; height: 0; }
+    .fluent-slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-card-muted);
+      transition: all 0.18s ease;
+    }
+    .fluent-slider::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      left: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background-color: var(--text-muted);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+    .fluent-switch input:checked + .fluent-slider {
+      background-color: var(--accent-ui);
+      border-color: var(--accent-ui);
+    }
+    .fluent-switch input:checked + .fluent-slider::before {
+      transform: translate(18px, -50%);
+      background-color: var(--accent-ui-contrast);
+    }
+
+    /* Radio option card */
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .option-card.active {
+      background-color: var(--accent-ui-soft);
+      border-color: var(--accent-ui-border);
+    }
+    .option-card input[type="radio"] {
+      margin-top: 2px;
+      accent-color: var(--accent-ui);
+      flex-shrink: 0;
+    }
+
+    .badge-green {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      background-color: rgba(16, 185, 129, 0.16);
+      color: #059669;
+    }
+    html.dark .badge-green { color: #34d399; }
+
+    .pill {
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      background-color: var(--bg-hover);
+      color: var(--text-secondary);
+    }
+
+    /* Inputs */
+    .text-input, .text-area {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .text-input { height: 32px; }
+    .text-area { resize: none; line-height: 1.5; }
+    .text-input:focus, .text-area:focus {
+      border-color: var(--accent-ui);
+      box-shadow: 0 0 0 2.5px var(--accent-ui-soft);
+    }
+
+    /* Funny preview box */
+    .funny-result-box {
+      padding: 9px 10px;
+      border-radius: 8px;
+      background-color: var(--accent-ui-soft);
+      border: 1px solid var(--accent-ui-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .funny-output-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-word;
+      min-height: 28px;
+    }
+
+    /* Language Selector Row */
+    .lang-selector-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .lang-col {
+      flex: 1;
+      min-width: 0;
+    }
+    .lang-col-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .lang-trigger {
+      width: 100%;
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-input);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .lang-trigger:hover { border-color: var(--accent-ui); }
+
+    .swap-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background-color: var(--bg-hover);
+      color: var(--accent-ui);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .swap-btn:hover { background-color: var(--accent-ui-soft); }
+
+    /* Offline download card */
+    .offline-box {
+      padding: 10px;
+      border-radius: 8px;
+      background-color: var(--bg-card-muted);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--border-subtle);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-ui);
+      border-radius: 999px;
+      transition: width 0.14s ease;
+    }
+
+    .highlight-radios {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mini-radio-card {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background-color: var(--bg-card-muted);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .mini-radio-card input { accent-color: var(--accent-ui); }
+
+    /* Tables (Macro & Exclude) */
+    .add-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .table-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .table-head {
+      padding: 7px 12px;
+      background-color: var(--bg-card-muted);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .macro-grid {
+      display: grid;
+      grid-template-columns: 88px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+    }
+    .table-body { max-height: 230px; }
+    .table-row {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+    .table-row:last-child { border-bottom: none; }
+    .table-row:hover { background-color: var(--bg-hover); }
+
+    .row-del-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .row-del-btn:hover {
+      background-color: rgba(239, 68, 68, 0.12);
+      color: #dc2626;
+    }
+
+    .exe-tag {
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+      flex-shrink: 0;
+    }
+
+    .fluent-checkbox {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-ui);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Tab Giới thiệu */
+    .about-logo-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 13px;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .about-logo-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .link-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-ui);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .link-btn:hover { opacity: 0.8; }
+
+    .disclaimer-box {
+      padding: 12px;
+      border-radius: 10px;
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .disclaimer-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--danger-title);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .disclaimer-text {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--danger-text);
+      line-height: 1.5;
+    }
+
+    .donate-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .donate-chip {
+      padding: 5px 9px;
+      border-radius: 7px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .donate-chip:hover { border-color: var(--accent-ui); }
+
+    /* =========================================================================
+       7. CHẾ ĐỘ THU GỌN (COMPACT MODE) & FOOTER
+       ========================================================================= */
+    .compact-body {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .compact-body .card {
+      padding: 10px 12px;
+    }
+
+    .compact-seg {
+      display: flex;
+      padding: 3px;
+      border-radius: 7px;
+      background-color: var(--bg-card-muted);
+      gap: 3px;
+    }
+    .compact-seg button {
+      padding: 5px 11px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .compact-seg button.active {
+      background-color: var(--bg-card);
+      color: var(--accent-ui);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .app-footer {
+      height: 38px;
+      padding: 0 14px;
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: #10b981;
+      flex-shrink: 0;
+    }
+    .status-dot.is-funny {
+      background-color: #e879f9;
+      box-shadow: 0 0 7px rgba(232, 121, 249, 0.9);
+    }
+
+    .footer-link {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .footer-link:hover {
+      color: var(--accent-ui);
+      text-decoration: underline;
+    }
+
+    .footer-apply-btn {
+      height: 25px;
+      padding: 0 13px;
+      border-radius: 6px;
+      background-color: var(--accent-ui);
+      color: var(--accent-ui-contrast);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s ease, transform 0.1s ease;
+      flex-shrink: 0;
+    }
+    .footer-apply-btn:hover {
+      background-color: var(--accent-ui-hover);
+    }
+    .footer-apply-btn:active {
+      transform: scale(0.97);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: #10b981;
+      flex-shrink: 0;
+    }
+    .status-dot.is-funny {
+      background-color: #e879f9;
+      box-shadow: 0 0 7px rgba(232, 121, 249, 0.9);
+    }
+
+    .footer-link {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .footer-link:hover {
+      color: var(--accent-ui);
+      text-decoration: underline;
+    }
+
+    /* =========================================================================
+       8. DROPDOWN TÌM KIẾM NGÔN NGỮ DỊCH & TOAST
+       ========================================================================= */
+    .lang-portal {
+      position: fixed;
+      z-index: 200;
+      width: 240px;
+      padding: 8px;
+      border-radius: 10px;
+      background-color: var(--bg-flyout);
+      box-shadow: var(--shadow-flyout);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lang-portal-list {
+      max-height: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .lang-option {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: left;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lang-option:hover { background-color: var(--bg-hover); }
+    .lang-option.active {
+      background-color: var(--accent-ui-soft);
+      color: var(--accent-ui);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 42px;
+      transform: translate(-50%, 10px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 300;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      max-width: calc(100% - 28px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html.dark .toast {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-shell">
+    <main id="appWindow" class="app-window" role="application" aria-label="CMkey v2.9.45">
+
+      <!-- ===================================================================== -->
+      <!-- 1. THANH TIÊU ĐỀ CỬA SỔ                                               -->
+      <!-- ===================================================================== -->
+      <header id="windowTitleBar" class="titlebar">
+        <div class="brand-group">
+          <div class="brand-logo-box" id="headerLogoSlot">
+            <img src="cmkey_logo.png" alt="CMkey" onerror="renderFallbackLogo(this.parentElement)" />
+          </div>
+          <span class="brand-title truncate">CMkey v2.9.45</span>
+        </div>
+
+        <div class="title-actions">
+          <button type="button" class="icon-btn" onclick="toggleTheme()" title="Sáng / Tối (Light / Dark)">
+            <svg id="iconSun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+
+          <button type="button" id="btnCompactToggle" class="compact-btn" onclick="toggleCompactMode()">
+            <svg id="compactChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s ease;">
+              <path d="m18 15-6-6-6 6"/>
+            </svg>
+            <span id="compactBtnText">Thu gọn</span>
+          </button>
+
+          <div class="title-divider"></div>
+
+          <button type="button" class="icon-btn" onclick="minimizeWindowNormal()" title="Thu nhỏ xuống thanh Taskbar">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/></svg>
+          </button>
+
+          <button type="button" class="icon-btn close-btn" onclick="closeAppNormal()" title="Đóng ứng dụng">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ===================================================================== -->
+      <!-- 2. THANH CHỌN MÀU CHỦ ĐẠO & NGÔN NGỮ GIAO DIỆN CỬA SỔ                 -->
+      <!-- ===================================================================== -->
+      <div class="accent-bar">
+        <div class="accent-left">
+          <span class="accent-label" data-i18n="accentColor">Màu chủ đạo:</span>
+          <div class="swatch-list">
+            <button type="button" class="swatch-btn" data-swatch="#7C3AED" style="background:#7C3AED;" onclick="applyBrandColor('#7C3AED')" title="Tím CMkey"></button>
+            <button type="button" class="swatch-btn" data-swatch="#2563EB" style="background:#2563EB;" onclick="applyBrandColor('#2563EB')" title="Xanh dương"></button>
+            <button type="button" class="swatch-btn" data-swatch="#059669" style="background:#059669;" onclick="applyBrandColor('#059669')" title="Xanh ngọc"></button>
+            <button type="button" class="swatch-btn" data-swatch="#D97706" style="background:#D97706;" onclick="applyBrandColor('#D97706')" title="Cam hổ phách"></button>
+            <button type="button" class="swatch-btn" data-swatch="#E11D48" style="background:#E11D48;" onclick="applyBrandColor('#E11D48')" title="Đỏ hồng"></button>
+            <label class="swatch-btn swatch-custom" title="Tự chọn màu khác">
+              <input type="color" id="customColorPicker" value="#7C3AED" oninput="applyBrandColor(this.value)" />
+            </label>
+          </div>
+        </div>
+
+        <div class="ui-lang-wrap" id="uiLangWrap">
+          <button
+            type="button"
+            id="uiLangBtn"
+            class="ui-lang-btn"
+            onclick="toggleUiLangMenu()"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            title="Ngôn ngữ hiển thị cửa sổ / Window Language"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-ui); flex-shrink:0;">
+              <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+            </svg>
+            <span id="uiLangLabel">Tiếng Việt</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="opacity:0.65; flex-shrink:0;"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="uiLangMenu" class="ui-lang-menu win-scroll hidden" role="listbox"></div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- 3. BANNER XUNG ĐỘT BỘ GÕ (ẨN MẶC ĐỊNH - CHỈ HIỆN KHI NATIVE PHÁT HIỆN)-->
+      <!-- ===================================================================== -->
+      <div id="conflictBanner" class="conflict-banner hidden">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:#d97706; flex-shrink:0; margin-top:2px;">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+        </svg>
+        <div style="flex:1; min-width:0;">
+          <div class="conflict-title" id="conflictTitleText">Phát hiện bộ gõ khác (UniKey) đang chạy</div>
+          <div class="conflict-desc">Chạy song song hai bộ gõ dễ gây lặp chữ hoặc lỗi dấu.</div>
+          <div class="conflict-actions">
+            <button type="button" class="btn btn-sm btn-warn" onclick="resolveConflictKillOther()">Tắt bộ gõ kia</button>
+            <button type="button" class="btn btn-sm btn-ghost" onclick="dismissConflictBanner()">Bỏ qua</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- 4. CHẾ ĐỘ MỞ RỘNG (6 TAB CĂN ĐỀU HAI MÉP)                             -->
+      <!-- ===================================================================== -->
+      <div id="expandedPanel" style="display:flex; flex-direction:column; flex:1 1 auto; min-height:0;">
+        <nav class="tabs-nav" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="basic" onclick="switchTab('basic')" data-i18n="tabBasic">Cơ bản</button>
+          <button type="button" class="tab-btn" data-tab="funny" onclick="switchTab('funny')">
+            <span>FunnyMode</span>
+            <span id="tabFunnyDot" class="funny-dot hidden"></span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="translate" onclick="switchTab('translate')" data-i18n="tabTranslate">Dịch nhanh</button>
+          <button type="button" class="tab-btn" data-tab="macro" onclick="switchTab('macro')" data-i18n="tabMacro">Gõ tắt</button>
+          <button type="button" class="tab-btn" data-tab="exclude" onclick="switchTab('exclude')" data-i18n="tabExclude">Loại trừ</button>
+          <button type="button" class="tab-btn" data-tab="about" onclick="switchTab('about')" data-i18n="tabAbout">Giới thiệu</button>
+        </nav>
+
+        <div class="content-area win-scroll">
+
+          <!-- ======================== TAB 1: CƠ BẢN ========================= -->
+          <section id="panel-basic" class="tab-panel">
+            <div class="card card-row">
+              <div class="row-gap">
+                <div id="basicLangBadge" class="lang-badge">V</div>
+                <div style="min-width:0;">
+                  <div class="hint-text" data-i18n="typingModeLabel">Chế độ gõ hiện tại</div>
+                  <div id="basicLangName" style="font-size:14px; font-weight:700;">Tiếng Việt</div>
+                  <div class="hint-text" data-i18n="autoRestoreSub">Tự nhận diện &amp; khôi phục từ ngoại ngữ</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-soft" onclick="toggleLanguage()" data-i18n="switchVE">Chuyển V / E</button>
+            </div>
+
+            <div class="card">
+              <div class="section-header">
+                <span class="section-title" data-i18n="inputMethodTitle">Kiểu gõ tiếng Việt</span>
+              </div>
+              <div class="method-grid">
+                <button type="button" class="method-btn active" data-method="Telex" onclick="setInputMethod('Telex')">
+                  <div>
+                    <div class="method-name">Telex</div>
+                    <div class="method-sub">aw, aa, dd, s, f, r, x, j</div>
+                  </div>
+                  <span class="method-check">✓</span>
+                </button>
+                <button type="button" class="method-btn" data-method="VNI" onclick="setInputMethod('VNI')">
+                  <div>
+                    <div class="method-name">VNI</div>
+                    <div class="method-sub">Phím số 1–9</div>
+                  </div>
+                  <span class="method-check">✓</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-header">
+                <span class="section-title" data-i18n="hotkeysTitle">Phím tắt tùy biến</span>
+                <span class="hint-text" data-i18n="hotkeysHint">Bấm ô để ghi phím thật</span>
+              </div>
+
+              <div class="row-between">
+                <div style="min-width:0;">
+                  <div class="item-title" data-i18n="hkFunnyTitle">Bật/Tắt FunnyMode</div>
+                  <div class="item-sub" data-i18n="hkFunnySub">Biến đổi ký tự đồng dạng nhanh</div>
+                </div>
+                <div class="hotkey-group">
+                  <button type="button" id="hotkeyBtn-funny" class="hotkey-btn font-mono" onclick="startHotkeyRecording('funny')">Alt + Shift + C</button>
+                  <button type="button" class="reset-hk-btn" onclick="resetHotkey('funny')" title="Mặc định (Alt + Shift + C)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="row-between">
+                <div style="min-width:0;">
+                  <div class="item-title" data-i18n="hkTranslateTitle">Mở khung dịch nổi</div>
+                  <div class="item-sub" data-i18n="hkTranslateSub">Gọi popup dịch ngay trên ô nhập liệu</div>
+                </div>
+                <div class="hotkey-group">
+                  <button type="button" id="hotkeyBtn-translate" class="hotkey-btn font-mono" onclick="startHotkeyRecording('translate')">Alt + Shift + T</button>
+                  <button type="button" class="reset-hk-btn" onclick="resetHotkey('translate')" title="Mặc định (Alt + Shift + T)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <label class="row-between" style="cursor:pointer;">
+                <span style="font-size:12px;" data-i18n="optStartWin">Khởi động cùng Windows</span>
+                <span class="fluent-switch"><input type="checkbox" id="chkStartWin" checked onchange="setSystemOption('startWithWin', this.checked)" /><span class="fluent-slider"></span></span>
+              </label>
+              <label class="row-between" style="cursor:pointer;">
+                <span style="font-size:12px;" data-i18n="optModernTone">Đặt dấu kiểu mới (oà, uý)</span>
+                <span class="fluent-switch"><input type="checkbox" id="chkModernTone" checked onchange="setSystemOption('modernTone', this.checked)" /><span class="fluent-slider"></span></span>
+              </label>
+            </div>
+          </section>
+
+          <!-- ====================== TAB 2: FUNNYMODE ======================== -->
+          <section id="panel-funny" class="tab-panel hidden">
+            <div id="funnyHeroCard" class="card card-row">
+              <div class="row-gap">
+                <div id="funnyHeroIcon" class="hero-icon-box">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9.5 12 1.8 1.8 3.7-3.8"/>
+                  </svg>
+                </div>
+                <div style="min-width:0;">
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span style="font-size:13.5px; font-weight:700;">FunnyMode</span>
+                    <span id="funnyHotkeyPill" class="pill font-mono">Alt + Shift + C</span>
+                  </div>
+                  <div class="item-sub" data-i18n="funnySub">Biến đổi sang ký tự đồng dạng Unicode</div>
+                </div>
+              </div>
+              <label class="fluent-switch">
+                <input type="checkbox" id="funnyMasterToggle" onchange="setFunnyMode(this.checked)" />
+                <span class="fluent-slider"></span>
+              </label>
+            </div>
+
+            <div class="card">
+              <label class="row-between" style="cursor:pointer;">
+                <div>
+                  <div class="item-title" data-i18n="keepUrlTitle">Giữ nguyên URL, @mention, #hashtag</div>
+                  <div class="item-sub" data-i18n="keepUrlSub">Không làm gãy liên kết https://, thẻ @tên hoặc #chủđề</div>
+                </div>
+                <span class="fluent-switch"><input type="checkbox" id="chkKeepUrl" checked onchange="setKeepUrl(this.checked)" /><span class="fluent-slider"></span></span>
+              </label>
+
+              <div class="divider"></div>
+
+              <label class="row-between" style="cursor:pointer;">
+                <div>
+                  <div class="item-title" data-i18n="syncTrayTitle">Hiện chấm báo trên khay hệ thống</div>
+                  <div class="item-sub" data-i18n="syncTraySub">Dễ nhận biết FunnyMode đang bật ngay dưới Taskbar</div>
+                </div>
+                <span class="fluent-switch"><input type="checkbox" id="chkSyncTrayFunny" checked onchange="setSyncTrayFunny(this.checked)" /><span class="fluent-slider"></span></span>
+              </label>
+            </div>
+
+            <div class="card" style="border-color: var(--accent-ui-border);">
+              <div class="section-header">
+                <span style="font-size:12px; font-weight:700; color:var(--accent-ui);" data-i18n="liveTestTitle">Kiểm thử biến đổi trực tiếp</span>
+                <div style="display:flex; gap:4px;">
+                  <button type="button" class="btn btn-sm btn-ghost" onclick="fillFunnySample('social')" data-i18n="sampleComment">Bình luận</button>
+                  <button type="button" class="btn btn-sm btn-ghost" onclick="fillFunnySample('link')">URL / @ / #</button>
+                </div>
+              </div>
+
+              <textarea
+                id="funnyTestInput"
+                rows="2"
+                class="text-area select-text"
+                oninput="updateFunnyPreview()"
+                placeholder="Gõ thử để xem kết quả biến đổi..."
+              >Lo lắng bị Mắc xoăn khóa mỏ khi lỡ đưa mồm đi chơi xa? Dùng CMkey nhé.</textarea>
+
+              <div class="funny-result-box">
+                <div class="row-between">
+                  <span id="funnyMutatedCounter" style="font-size:11px; font-weight:600; color:var(--accent-ui);">Đã biến đổi 0 ký tự</span>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="copyFunnyOutput()" data-i18n="copyBtn">Sao chép</button>
+                </div>
+                <div id="funnyTestOutput" class="funny-output-text select-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===================== TAB 3: DỊCH NHANH ======================== -->
+          <section id="panel-translate" class="tab-panel hidden">
+            <div class="card">
+              <div class="section-header">
+                <span class="section-title" data-i18n="translateModeTitle">Cách hoạt động khung dịch</span>
+                <button type="button" class="btn btn-sm btn-primary" onclick="triggerTranslatePopup()" data-i18n="showTranslateBtn">Hiển thị khung dịch</button>
+              </div>
+
+              <label id="modeCardPopup" class="option-card active">
+                <input type="radio" name="translateUiMode" value="popup" checked onchange="setTranslateUiMode('popup')" />
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span class="item-title" data-i18n="modePopupTitle">Popup dịch nổi theo yêu cầu</span>
+                    <span class="badge-green" data-i18n="recommended">Khuyên dùng</span>
+                  </div>
+                  <div class="item-sub">
+                    <span data-i18n="modePopupSub">Nhấn</span>
+                    <span id="translateModeHotkeyBadge" class="font-mono" style="font-weight:700;">Alt + Shift + T</span>
+                    <span data-i18n="modePopupSub2">→ gõ trong popup → Enter để chèn vào mọi app/game.</span>
+                  </div>
+                </div>
+              </label>
+
+              <label id="modeCardAttach" class="option-card">
+                <input type="radio" name="translateUiMode" value="attach" onchange="setTranslateUiMode('attach')" />
+                <div style="flex:1; min-width:0;">
+                  <div class="item-title" data-i18n="modeAttachTitle">Tự bám phía trên ô nhập liệu (Auto-attach UIA)</div>
+                  <div class="item-sub" data-i18n="modeAttachSub">Hiện tự động khi gõ trong các ứng dụng hỗ trợ UI Automation.</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="card">
+              <div class="section-header">
+                <span class="section-title" data-i18n="translateLangTitle">Ngôn ngữ dịch nhanh</span>
+                <span class="hint-text">63 • 84</span>
+              </div>
+
+              <div class="lang-selector-row">
+                <div class="lang-col">
+                  <div class="lang-col-label" data-i18n="sourceLangLabel">Đầu vào (Source)</div>
+                  <button type="button" id="srcLangTrigger" class="lang-trigger" onclick="openLangDropdown('source', this)">
+                    <span id="srcLangLabel" class="truncate">Tự động / Tiếng Việt</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; opacity:0.6;"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+
+                <button type="button" class="swap-btn" onclick="swapLanguages()" title="Hoán đổi ngôn ngữ">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                </button>
+
+                <div class="lang-col">
+                  <div class="lang-col-label" data-i18n="targetLangLabel">Đầu ra (Target)</div>
+                  <button type="button" id="tgtLangTrigger" class="lang-trigger" onclick="openLangDropdown('target', this)">
+                    <span id="tgtLangLabel" class="truncate">Tiếng Anh (English)</span>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; opacity:0.6;"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-title" data-i18n="engineTitle">Động cơ dịch thuật</div>
+
+              <label id="engineCardOnline" class="option-card active">
+                <input type="radio" name="translateEngine" value="online" checked onchange="setTranslateEngine('online')" />
+                <div style="flex:1; min-width:0;">
+                  <div class="item-title" data-i18n="engineOnlineTitle">Online miễn phí (Nhẹ, cần mạng)</div>
+                  <div class="item-sub" data-i18n="engineOnlineSub">Không tốn dung lượng ổ cứng, tự xoay vòng nhiều nguồn miễn phí</div>
+                </div>
+              </label>
+
+              <label id="engineCardOffline" class="option-card">
+                <input type="radio" name="translateEngine" value="offline" onchange="setTranslateEngine('offline')" />
+                <div style="flex:1; min-width:0;">
+                  <div class="item-title">Offline (NLLB-200 INT8 ~620 MB)</div>
+                  <div class="item-sub" data-i18n="engineOfflineSub">Dịch cục bộ trên máy không cần mạng, chạy qua CTranslate2 / ONNX</div>
+                </div>
+              </label>
+
+              <div id="offlineDownloadCard" class="offline-box hidden">
+                <div class="row-between">
+                  <div style="min-width:0;">
+                    <div class="item-title">NLLB-200 Distilled INT8 <span class="pill font-mono">~620 MB</span></div>
+                    <div id="offlineStatusSub" class="item-sub">Chưa tải về máy • Hỗ trợ 80+ ngôn ngữ</div>
+                  </div>
+                  <div id="offlineActionArea" style="display:flex; gap:6px; flex-shrink:0;"></div>
+                </div>
+                <div id="offlineProgressWrap" class="hidden">
+                  <div class="progress-track"><div id="offlineProgressBar" class="progress-fill"></div></div>
+                  <div class="row-between font-mono" style="font-size:10px; color:var(--text-muted); margin-top:4px;">
+                    <span id="offlineProgressText">0%</span>
+                    <span id="offlineSpeedText"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <label class="row-between" style="cursor:pointer;">
+                <div>
+                  <div class="item-title" data-i18n="hlTitle">Dịch văn bản khi bôi đen (Highlight-to-Translate)</div>
+                  <div class="item-sub" data-i18n="hlSub">Quét chuột chọn câu ngoại ngữ để dịch nhanh</div>
+                </div>
+                <span class="fluent-switch"><input type="checkbox" id="chkHighlightTranslate" checked onchange="setHighlightTranslate(this.checked)" /><span class="fluent-slider"></span></span>
+              </label>
+
+              <div id="highlightSubOptions" class="highlight-radios">
+                <label class="mini-radio-card">
+                  <input type="radio" name="highlightMode" value="icon" checked onchange="setHighlightMode('icon')" />
+                  <span data-i18n="hlIcon">Hiện nút tròn nhỏ</span>
+                </label>
+                <label class="mini-radio-card">
+                  <input type="radio" name="highlightMode" value="instant" onchange="setHighlightMode('instant')" />
+                  <span data-i18n="hlInstant">Hiện khung dịch ngay</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================== TAB 4: GÕ TẮT ========================= -->
+          <section id="panel-macro" class="tab-panel hidden">
+            <div class="card card-row">
+              <div>
+                <div class="item-title" data-i18n="macroTitle">Bật bảng gõ tắt (Macro)</div>
+                <div class="item-sub" data-i18n="macroSub">Tự thay thế khi gõ từ tắt + phím Cách</div>
+              </div>
+              <label class="fluent-switch">
+                <input type="checkbox" id="chkMacroEnabled" checked onchange="setMacroEnabled(this.checked)" />
+                <span class="fluent-slider"></span>
+              </label>
+            </div>
+
+            <div class="card">
+              <div class="add-row">
+                <input id="macroKeyInput" type="text" class="text-input select-text" style="width:112px; flex-shrink:0;" placeholder="Từ tắt (vd: hcm)" onkeydown="if(event.key==='Enter') addMacroRow()" />
+                <input id="macroValInput" type="text" class="text-input select-text" style="flex:1;" placeholder="Nội dung thay thế (vd: TP. Hồ Chí Minh)" onkeydown="if(event.key==='Enter') addMacroRow()" />
+                <button type="button" class="btn btn-primary" onclick="addMacroRow()" data-i18n="addBtn">Thêm</button>
+              </div>
+            </div>
+
+            <div id="macroTableWrap" class="table-card">
+              <div class="table-head macro-grid">
+                <span data-i18n="macroColKey">Từ tắt</span>
+                <span data-i18n="macroColVal">Nội dung thay thế</span>
+                <span style="text-align:right;" data-i18n="deleteCol">Xóa</span>
+              </div>
+              <div id="macroListContainer" class="table-body win-scroll"></div>
+            </div>
+          </section>
+
+          <!-- ======================= TAB 5: LOẠI TRỪ ======================== -->
+          <section id="panel-exclude" class="tab-panel hidden">
+            <div class="card card-row">
+              <div>
+                <div class="item-title" data-i18n="excludeTitle">Tự tạm dừng gõ tiếng Việt &amp; FunnyMode</div>
+                <div class="item-sub" data-i18n="excludeSub">Áp dụng tự động khi đang chơi game hoặc viết code</div>
+              </div>
+              <label class="fluent-switch">
+                <input type="checkbox" id="chkExcludeEnabled" checked onchange="setExcludeEnabled(this.checked)" />
+                <span class="fluent-slider"></span>
+              </label>
+            </div>
+
+            <div class="add-row">
+              <input id="excludeExeInput" type="text" class="text-input select-text" style="flex:1;" placeholder="Nhập tiến trình (vd: LeagueOfLegends.exe)..." onkeydown="if(event.key==='Enter') addExcludedApp()" />
+              <button type="button" class="btn btn-primary" onclick="addExcludedApp()" data-i18n="addBtn">Thêm</button>
+            </div>
+
+            <div id="excludeTableWrap" class="table-card">
+              <div class="table-head">
+                <span data-i18n="excludeColHead">Tiến trình loại trừ (.exe)</span>
+                <span id="excludeCountLabel" style="font-weight:500; text-transform:none;">3 tiến trình</span>
+              </div>
+              <div id="excludedAppsContainer" class="table-body win-scroll"></div>
+            </div>
+          </section>
+
+          <!-- ====================== TAB 6: GIỚI THIỆU ======================= -->
+          <section id="panel-about" class="tab-panel hidden">
+            <div class="card card-row" style="align-items:flex-start;">
+              <div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:8px;">
+                <p style="font-size:12px; color:var(--text-secondary); line-height:1.55;">
+                  <strong style="color:var(--text-primary);">CMkey for Windows</strong> — công cụ biến đổi ký tự theo thời gian thực, nhận và thay thế ký tự theo thiết lập mà bạn muốn, có sẵn trong <strong>Cá nhân hóa</strong>.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:14px;">
+                  <button type="button" class="link-btn" onclick="openExternalLink('terms')">Điều khoản dịch vụ</button>
+                  <button type="button" class="link-btn" onclick="openExternalLink('privacy')">Chính sách bảo mật</button>
+                </div>
+                <button type="button" class="link-btn" style="text-align:left; text-decoration:none; display:inline-flex; align-items:center; gap:5px;" onclick="openExternalLink('android')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+                  <span>CMkey cũng có 1 bản có sẵn cho Android đó nhé bạn hiền!</span>
+                </button>
+              </div>
+
+              <div class="about-logo-lg" id="aboutLogoSlot">
+                <img src="cmkey_logo.png" alt="CMkey" onerror="renderFallbackLogo(this.parentElement)" />
+              </div>
+            </div>
+
+            <div class="disclaimer-box">
+              <div class="disclaimer-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <span>Tuyên bố trách nhiệm</span>
+              </div>
+              <p class="disclaimer-text">
+                Ứng dụng được tạo ra vì mục đích giải trí. T2D Team không chịu trách nhiệm cho bất kỳ hành vi nào lợi dụng sản phẩm với mục đích lừa đảo hoặc vi phạm pháp luật.
+              </p>
+            </div>
+
+            <div class="card accent-card" style="gap:7px;">
+              <div class="section-title" style="color:var(--accent-ui);">Ủng hộ phát triển CMkey</div>
+              <p style="font-size:11.5px; color:var(--text-secondary);">
+                Bạn thấy CMkey thế nào? Mời T2D Team một ly cà phê để tụi mình tiếp tục chăm chút CMkey nhé! ☕
+              </p>
+              <div class="donate-chips">
+                <button type="button" class="donate-chip" onclick="copyText('0368161768', 'Đã sao chép số MoMo: 0368161768')">
+                  <strong style="color:#db2777;">MoMo:</strong>
+                  <span class="font-mono select-text">0368161768</span>
+                </button>
+                <button type="button" class="donate-chip" onclick="copyText('lazy.cat2509@gmail.com', 'Đã sao chép PayPal: lazy.cat2509@gmail.com')">
+                  <strong style="color:#0284c7;">PayPal:</strong>
+                  <span class="font-mono select-text">lazy.cat2509@gmail.com</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="row-between" style="padding:2px 2px 0; font-size:11px; color:var(--text-muted); flex-wrap:wrap; gap:6px;">
+              <span>© 2026 T2D Team. Bảo lưu mọi quyền.</span>
+              <button type="button" class="footer-link" onclick="copyText('cmkey.t2d@gmail.com', 'Đã sao chép email: cmkey.t2d@gmail.com')">
+                Liên hệ: <strong style="color:var(--accent-ui);">cmkey.t2d@gmail.com</strong>
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- 5. CHẾ ĐỘ THU GỌN (COMPACT MODE ~380PX)                               -->
+      <!-- ===================================================================== -->
+      <div id="compactPanel" class="compact-body hidden">
+        <div class="card card-row">
+          <button type="button" class="row-gap" onclick="toggleLanguage()" style="text-align:left;">
+            <div id="compactLangBadge" class="lang-badge" style="width:34px; height:34px; font-size:15px;">V</div>
+            <div>
+              <div class="hint-text" data-i18n="typingModeLabel">Chế độ gõ</div>
+              <div id="compactLangText" class="item-title">Tiếng Việt</div>
+            </div>
+          </button>
+
+          <div class="compact-seg">
+            <button type="button" data-compact-method="Telex" class="active" onclick="setInputMethod('Telex')">Telex</button>
+            <button type="button" data-compact-method="VNI" onclick="setInputMethod('VNI')">VNI</button>
+          </div>
+        </div>
+
+        <label id="compactFunnyCard" class="card card-row" style="cursor:pointer;">
+          <div class="row-gap">
+            <div id="compactFunnyIcon" class="hero-icon-box" style="width:34px; height:34px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9.5 12 1.8 1.8 3.7-3.8"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="item-title">FunnyMode</span>
+                <span id="compactFunnyHotkey" class="hint-text font-mono">Alt+Shift+C</span>
+              </div>
+              <div id="compactFunnyState" class="hint-text">Đang tắt</div>
+            </div>
+          </div>
+          <span class="fluent-switch"><input type="checkbox" id="compactFunnyChk" onchange="setFunnyMode(this.checked)" /><span class="fluent-slider"></span></span>
+        </label>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- 6. THANH CHÂN CỬA SỔ SẠCH                                             -->
+      <!-- ===================================================================== -->
+      <footer class="app-footer">
+        <div class="row-gap" style="gap:7px;">
+          <span id="footerDot" class="status-dot"></span>
+          <span id="footerStatusText" class="truncate">CMkey v2.9.45 • Đang hoạt động</span>
+        </div>
+        <button type="button" class="footer-apply-btn" onclick="applyAndHideToTray()" data-i18n="applyBtn" title="Lưu và ẩn xuống khay hệ thống (góc phải Taskbar)">
+          Áp dụng
+        </button>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PORTAL DROPDOWN TÌM KIẾM NGÔN NGỮ DỊCH (63 NGUỒN / 84 ĐÍCH)               -->
+  <!-- ========================================================================= -->
+  <div id="langDropdownPortal" class="lang-portal hidden">
+    <input id="langSearchInput" type="text" class="text-input select-text" placeholder="Tìm ngôn ngữ..." oninput="renderLangDropdownItems()" />
+    <div id="langDropdownMeta" class="hint-text" style="padding:0 2px;"></div>
+    <div id="langDropdownList" class="lang-portal-list win-scroll"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       1. DỮ LIỆU NGÔN NGỮ DỊCH, NGÔN NGỮ GIAO DIỆN & BẢNG HOMOGLYPH
+       ========================================================================= */
+    const FALLBACK_LOGO_SVG = `
+      <svg viewBox="0 0 32 32" width="70%" height="70%" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="6" width="26" height="20" rx="5" stroke="#ffffff" stroke-width="2.4"/>
+        <path d="M13.5 12.2A4.4 4.4 0 1 0 13.5 19.8" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M17.2 19.8V12.2L20.5 16.4L23.8 12.2V19.8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+
+    const SOURCE_LANGUAGES = [
+      { code: 'auto', name: 'Tự động / Tiếng Việt' },
+      { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'en', name: 'Tiếng Anh (English)' },
+      { code: 'fr', name: 'Français (Tiếng Pháp)' },
+      { code: 'de', name: 'Deutsch (Tiếng Đức)' },
+      { code: 'es', name: 'Español (Tây Ban Nha)' },
+      { code: 'ru', name: 'Русский (Tiếng Nga)' },
+      { code: 'th', name: 'ไทย (Tiếng Thái)' },
+      { code: 'id', name: 'Bahasa Indonesia' },
+      { code: 'pt', name: 'Português (Bồ Đào Nha)' },
+      { code: 'it', name: 'Italiano (Tiếng Ý)' },
+      { code: 'nl', name: 'Nederlands (Hà Lan)' },
+      { code: 'pl', name: 'Polski (Ba Lan)' },
+      { code: 'tr', name: 'Türkçe (Thổ Nhĩ Kỳ)' },
+      { code: 'uk', name: 'Українська (Ukraina)' },
+      { code: 'ms', name: 'Bahasa Melayu' },
+      { code: 'tl', name: 'Filipino / Tagalog' },
+      { code: 'sv', name: 'Svenska (Thụy Điển)' },
+      { code: 'no', name: 'Norsk (Na Uy)' },
+      { code: 'da', name: 'Dansk (Đan Mạch)' },
+      { code: 'fi', name: 'Suomi (Phần Lan)' },
+      { code: 'cs', name: 'Čeština (Séc)' },
+      { code: 'sk', name: 'Slovenčina (Slovakia)' },
+      { code: 'hu', name: 'Magyar (Hungary)' },
+      { code: 'ro', name: 'Română (Romania)' },
+      { code: 'bg', name: 'Български (Bulgaria)' },
+      { code: 'el', name: 'Ελληνικά (Hy Lạp)' },
+      { code: 'hr', name: 'Hrvatski (Croatia)' },
+      { code: 'sr', name: 'Srpski (Serbia)' },
+      { code: 'sl', name: 'Slovenščina (Slovenia)' },
+      { code: 'lt', name: 'Lietuvių (Litva)' },
+      { code: 'lv', name: 'Latviešu (Latvia)' },
+      { code: 'et', name: 'Eesti (Estonia)' },
+      { code: 'ca', name: 'Català (Catalan)' },
+      { code: 'gl', name: 'Galego (Galicia)' },
+      { code: 'eu', name: 'Euskara (Basque)' },
+      { code: 'is', name: 'Íslenska (Iceland)' },
+      { code: 'ga', name: 'Gaeilge (Ireland)' },
+      { code: 'cy', name: 'Cymraeg (Wales)' },
+      { code: 'mt', name: 'Malti (Malta)' },
+      { code: 'sq', name: 'Shqip (Albania)' },
+      { code: 'bs', name: 'Bosanski (Bosnia)' },
+      { code: 'mk', name: 'Македонски (Macedonia)' },
+      { code: 'be', name: 'Беларуская (Belarus)' },
+      { code: 'kk', name: 'Қазақ тілі (Kazakh)' },
+      { code: 'uz', name: 'Oʻzbekcha (Uzbek)' },
+      { code: 'az', name: 'Azərbaycanca (Azerbaijan)' },
+      { code: 'hy', name: 'Հայերեն (Armenia)' },
+      { code: 'ka', name: 'ქართული (Gruzia)' },
+      { code: 'sw', name: 'Kiswahili (Swahili)' },
+      { code: 'af', name: 'Afrikaans' },
+      { code: 'zu', name: 'isiZulu' },
+      { code: 'yo', name: 'Yorùbá' },
+      { code: 'ha', name: 'Hausa' },
+      { code: 'so', name: 'Soomaali' },
+      { code: 'mg', name: 'Malagasy' },
+      { code: 'mi', name: 'Te Reo Māori' },
+      { code: 'ht', name: 'Kreyòl Ayisyen' },
+      { code: 'la', name: 'Latina (Latin)' },
+      { code: 'eo', name: 'Esperanto' },
+      { code: 'mn', name: 'Монгол (Mông Cổ)' },
+      { code: 'lo', name: 'ລາວ (Tiếng Lào)' },
+      { code: 'km', name: 'ខ្មែរ (Khmer)' }
+    ];
+
+    const TARGET_LANGUAGES = [
+      { code: 'en', name: 'Tiếng Anh (English)' },
+      { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'ja', name: '日本語 (Nhật Bản)' },
+      { code: 'ko', name: '한국어 (Hàn Quốc)' },
+      { code: 'zh', name: '中文 (Trung Quốc - Giản thể)' },
+      { code: 'zh-TW', name: '繁體中文 (Trung Quốc - Phồn thể)' },
+      { code: 'ru', name: 'Русский (Nga)' },
+      { code: 'fr', name: 'Français (Pháp)' },
+      { code: 'de', name: 'Deutsch (Đức)' },
+      { code: 'es', name: 'Español (Tây Ban Nha)' },
+      { code: 'th', name: 'ไทย (Thái Lan)' },
+      { code: 'ar', name: 'العربية (Ả Rập)' },
+      { code: 'hi', name: 'हिन्दी (Hindi)' },
+      { code: 'id', name: 'Bahasa Indonesia' },
+      { code: 'pt', name: 'Português (Bồ Đào Nha)' },
+      { code: 'it', name: 'Italiano (Ý)' },
+      { code: 'nl', name: 'Nederlands (Hà Lan)' },
+      { code: 'pl', name: 'Polski (Ba Lan)' },
+      { code: 'tr', name: 'Türkçe (Thổ Nhĩ Kỳ)' },
+      { code: 'uk', name: 'Українська (Ukraina)' },
+      { code: 'bn', name: 'বাংলা (Bengal)' },
+      { code: 'ur', name: 'اردو (Urdu)' },
+      { code: 'fa', name: 'فارسی (Ba Tư)' },
+      { code: 'he', name: 'עברית (Do Thái)' },
+      { code: 'ta', name: 'தமிழ் (Tamil)' },
+      { code: 'te', name: 'తెలుగు (Telugu)' },
+      { code: 'mr', name: 'मराठी (Marathi)' },
+      { code: 'gu', name: 'ગુજરાતી (Gujarati)' },
+      { code: 'kn', name: 'ಕನ್ನಡ (Kannada)' },
+      { code: 'ml', name: 'മലയാളം (Malayalam)' },
+      { code: 'pa', name: 'ਪੰਜਾਬੀ (Punjabi)' },
+      { code: 'si', name: 'සිංහල (Sinhala)' },
+      { code: 'ne', name: 'नेपाली (Nepal)' },
+      { code: 'my', name: 'မြန်မာ (Myanmar)' },
+      { code: 'km', name: 'ខ្មែរ (Khmer)' },
+      { code: 'lo', name: 'ລາວ (Lào)' },
+      { code: 'ms', name: 'Bahasa Melayu' },
+      { code: 'tl', name: 'Filipino / Tagalog' },
+      { code: 'sv', name: 'Svenska (Thụy Điển)' },
+      { code: 'no', name: 'Norsk (Na Uy)' },
+      { code: 'da', name: 'Dansk (Đan Mạch)' },
+      { code: 'fi', name: 'Suomi (Phần Lan)' },
+      { code: 'cs', name: 'Čeština (Séc)' },
+      { code: 'sk', name: 'Slovenčina (Slovakia)' },
+      { code: 'hu', name: 'Magyar (Hungary)' },
+      { code: 'ro', name: 'Română (Romania)' },
+      { code: 'bg', name: 'Български (Bulgaria)' },
+      { code: 'el', name: 'Ελληνικά (Hy Lạp)' },
+      { code: 'hr', name: 'Hrvatski (Croatia)' },
+      { code: 'sr', name: 'Srpski (Serbia)' },
+      { code: 'sl', name: 'Slovenščina (Slovenia)' },
+      { code: 'lt', name: 'Lietuvių (Litva)' },
+      { code: 'lv', name: 'Latviešu (Latvia)' },
+      { code: 'et', name: 'Eesti (Estonia)' },
+      { code: 'ca', name: 'Català (Catalan)' },
+      { code: 'gl', name: 'Galego (Galicia)' },
+      { code: 'eu', name: 'Euskara (Basque)' },
+      { code: 'is', name: 'Íslenska (Iceland)' },
+      { code: 'ga', name: 'Gaeilge (Ireland)' },
+      { code: 'cy', name: 'Cymraeg (Wales)' },
+      { code: 'mt', name: 'Malti (Malta)' },
+      { code: 'sq', name: 'Shqip (Albania)' },
+      { code: 'bs', name: 'Bosanski (Bosnia)' },
+      { code: 'mk', name: 'Македонски (Macedonia)' },
+      { code: 'be', name: 'Беларуская (Belarus)' },
+      { code: 'kk', name: 'Қазақ тілі (Kazakh)' },
+      { code: 'uz', name: 'Oʻzbekcha (Uzbek)' },
+      { code: 'ky', name: 'Кыргызча (Kyrgyz)' },
+      { code: 'tg', name: 'Тоҷикӣ (Tajik)' },
+      { code: 'az', name: 'Azərbaycanca (Azerbaijan)' },
+      { code: 'hy', name: 'Հայերեն (Armenia)' },
+      { code: 'ka', name: 'ქართული (Gruzia)' },
+      { code: 'mn', name: 'Монгол (Mông Cổ)' },
+      { code: 'am', name: 'አማርኛ (Amharic)' },
+      { code: 'sw', name: 'Kiswahili (Swahili)' },
+      { code: 'af', name: 'Afrikaans' },
+      { code: 'zu', name: 'isiZulu' },
+      { code: 'yo', name: 'Yorùbá' },
+      { code: 'ig', name: 'Igbo' },
+      { code: 'ha', name: 'Hausa' },
+      { code: 'so', name: 'Soomaali' },
+      { code: 'mg', name: 'Malagasy' },
+      { code: 'mi', name: 'Te Reo Māori' },
+      { code: 'eo', name: 'Esperanto' }
+    ];
+
+    const HOMOGLYPH_MAP = {
+      'a': 'а', 'A': 'А', 'c': 'с', 'C': 'С', 'e': 'е', 'E': 'Е',
+      'i': 'і', 'I': 'І', 'o': 'о', 'O': 'О', 'p': 'р', 'P': 'Р',
+      's': 'ѕ', 'S': 'Ѕ', 'x': 'х', 'X': 'Х', 'y': 'у', 'Y': 'Ү',
+      'h': 'һ', 'H': 'Н', 'k': 'κ', 'K': 'К', 'm': 'м', 'M': 'М',
+      't': 'τ', 'T': 'Т', 'B': 'В'
+    };
+
+    const UI_LANGUAGES = [
+      { code: 'vi', name: 'Tiếng Việt' },
+      { code: 'en', name: 'English' },
+      { code: 'fr', name: 'Français' },
+      { code: 'de', name: 'Deutsch' },
+      { code: 'es', name: 'Español' },
+      { code: 'ja', name: '日本語' },
+      { code: 'ko', name: '한국어' },
+      { code: 'zh', name: '中文 (简体)' },
+      { code: 'ru', name: 'Русский' }
+    ];
+
+    const UI_I18N = {
+      vi: {
+        accentColor: 'Màu chủ đạo:', compact: 'Thu gọn', expand: 'Mở rộng',
+        tabBasic: 'Cơ bản', tabTranslate: 'Dịch nhanh', tabMacro: 'Gõ tắt', tabExclude: 'Loại trừ', tabAbout: 'Giới thiệu',
+        typingModeLabel: 'Chế độ gõ hiện tại', modeVi: 'Tiếng Việt', modeEn: 'Tiếng Anh',
+        autoRestoreSub: 'Tự nhận diện & khôi phục từ ngoại ngữ', switchVE: 'Chuyển V / E',
+        inputMethodTitle: 'Kiểu gõ tiếng Việt', hotkeysTitle: 'Phím tắt tùy biến', hotkeysHint: 'Bấm ô để ghi phím thật',
+        hkFunnyTitle: 'Bật/Tắt FunnyMode', hkFunnySub: 'Biến đổi ký tự đồng dạng nhanh',
+        hkTranslateTitle: 'Mở khung dịch nổi', hkTranslateSub: 'Gọi popup dịch ngay trên ô nhập liệu',
+        optStartWin: 'Khởi động cùng Windows', optModernTone: 'Đặt dấu kiểu mới (oà, uý)',
+        funnySub: 'Biến đổi sang ký tự đồng dạng Unicode',
+        keepUrlTitle: 'Giữ nguyên URL, @mention, #hashtag', keepUrlSub: 'Không làm gãy liên kết https://, thẻ @tên hoặc #chủđề',
+        syncTrayTitle: 'Hiện chấm báo trên khay hệ thống', syncTraySub: 'Dễ nhận biết FunnyMode đang bật ngay dưới Taskbar',
+        liveTestTitle: 'Kiểm thử biến đổi trực tiếp', sampleComment: 'Bình luận', copyBtn: 'Sao chép',
+        translateModeTitle: 'Cách hoạt động khung dịch', showTranslateBtn: 'Hiển thị khung dịch',
+        modePopupTitle: 'Popup dịch nổi theo yêu cầu', recommended: 'Khuyên dùng',
+        modePopupSub: 'Nhấn', modePopupSub2: '→ gõ trong popup → Enter để chèn vào mọi app/game.',
+        modeAttachTitle: 'Tự bám phía trên ô nhập liệu (Auto-attach UIA)', modeAttachSub: 'Hiện tự động khi gõ trong các ứng dụng hỗ trợ UI Automation.',
+        translateLangTitle: 'Ngôn ngữ dịch nhanh', sourceLangLabel: 'Đầu vào (Source)', targetLangLabel: 'Đầu ra (Target)',
+        engineTitle: 'Động cơ dịch thuật',
+        engineOnlineTitle: 'Online miễn phí (Nhẹ, cần mạng)', engineOnlineSub: 'Không tốn dung lượng ổ cứng, tự xoay vòng nhiều nguồn miễn phí',
+        engineOfflineSub: 'Dịch cục bộ trên máy không cần mạng, chạy qua CTranslate2 / ONNX',
+        hlTitle: 'Dịch văn bản khi bôi đen (Highlight-to-Translate)', hlSub: 'Quét chuột chọn câu ngoại ngữ để dịch nhanh',
+        hlIcon: 'Hiện nút tròn nhỏ', hlInstant: 'Hiện khung dịch ngay',
+        macroTitle: 'Bật bảng gõ tắt (Macro)', macroSub: 'Tự thay thế khi gõ từ tắt + phím Cách',
+        addBtn: 'Thêm', macroColKey: 'Từ tắt', macroColVal: 'Nội dung thay thế', deleteCol: 'Xóa',
+        excludeTitle: 'Tự tạm dừng gõ tiếng Việt & FunnyMode', excludeSub: 'Áp dụng tự động khi đang chơi game hoặc viết code',
+        excludeColHead: 'Tiến trình loại trừ (.exe)',
+        applyBtn: 'Áp dụng', statusActive: 'Đang hoạt động',
+        stateOn: 'Đang bật', stateOff: 'Đang tắt'
+      },
+      en: {
+        accentColor: 'Accent color:', compact: 'Compact', expand: 'Expand',
+        tabBasic: 'Basic', tabTranslate: 'Translate', tabMacro: 'Macros', tabExclude: 'Exclude', tabAbout: 'About',
+        typingModeLabel: 'Current typing mode', modeVi: 'Vietnamese', modeEn: 'English',
+        autoRestoreSub: 'Auto-detect & restore foreign words', switchVE: 'Switch V / E',
+        inputMethodTitle: 'Vietnamese input method', hotkeysTitle: 'Custom hotkeys', hotkeysHint: 'Click box to record',
+        hkFunnyTitle: 'Toggle FunnyMode', hkFunnySub: 'Quick Unicode homoglyph transform',
+        hkTranslateTitle: 'Open floating translator', hkTranslateSub: 'Show translate popup above input box',
+        optStartWin: 'Start with Windows', optModernTone: 'Modern tone placement (oà, uý)',
+        funnySub: 'Real-time Unicode homoglyph transformation',
+        keepUrlTitle: 'Preserve URL, @mention, #hashtag', keepUrlSub: 'Keep https:// links, @mentions and #hashtags intact',
+        syncTrayTitle: 'Show status dot in system tray', syncTraySub: 'Clearly indicate FunnyMode status on Taskbar',
+        liveTestTitle: 'Live transformation preview', sampleComment: 'Comment', copyBtn: 'Copy',
+        translateModeTitle: 'Translator window behavior', showTranslateBtn: 'Show translator',
+        modePopupTitle: 'On-demand floating popup', recommended: 'Recommended',
+        modePopupSub: 'Press', modePopupSub2: '→ type in popup → Enter to insert into any app/game.',
+        modeAttachTitle: 'Auto-attach above input box (UIA)', modeAttachSub: 'Automatically appears in apps supporting UI Automation.',
+        translateLangTitle: 'Quick translation languages', sourceLangLabel: 'Source language', targetLangLabel: 'Target language',
+        engineTitle: 'Translation engine',
+        engineOnlineTitle: 'Free Online (Lightweight, internet required)', engineOnlineSub: 'Zero disk usage, auto-rotates free endpoints',
+        engineOfflineSub: 'Local offline translation via CTranslate2 / ONNX',
+        hlTitle: 'Highlight-to-Translate', hlSub: 'Select foreign text with mouse to translate quickly',
+        hlIcon: 'Show mini button', hlInstant: 'Show popup instantly',
+        macroTitle: 'Enable text expansion (Macro)', macroSub: 'Auto-expand shortcut + Spacebar',
+        addBtn: 'Add', macroColKey: 'Shortcut', macroColVal: 'Replacement text', deleteCol: 'Del',
+        excludeTitle: 'Auto-pause Vietnamese & FunnyMode', excludeSub: 'Automatically pause in games or code editors',
+        excludeColHead: 'Excluded processes (.exe)',
+        applyBtn: 'Apply', statusActive: 'Active',
+        stateOn: 'On', stateOff: 'Off'
+      },
+      fr: {
+        accentColor: 'Couleur :', compact: 'Réduire', expand: 'Agrandir',
+        tabBasic: 'Général', tabTranslate: 'Traduire', tabMacro: 'Raccourcis', tabExclude: 'Exclure', tabAbout: 'À propos',
+        typingModeLabel: 'Mode de saisie actuel', modeVi: 'Vietnamien', modeEn: 'Anglais',
+        autoRestoreSub: 'Détection et restauration auto des mots étrangers', switchVE: 'Basculer V / E',
+        inputMethodTitle: 'Méthode de saisie vietnamienne', hotkeysTitle: 'Raccourcis personnalisés', hotkeysHint: 'Cliquer pour enregistrer',
+        hkFunnyTitle: 'Activer/Désactiver FunnyMode', hkFunnySub: 'Transformation rapide en homoglyphes Unicode',
+        hkTranslateTitle: 'Ouvrir la fenêtre de traduction', hkTranslateSub: 'Afficher le popup au-dessus du champ de texte',
+        optStartWin: 'Démarrer avec Windows', optModernTone: 'Placement moderne des accents (oà, uý)',
+        funnySub: 'Transformation en temps réel en caractères Unicode',
+        keepUrlTitle: 'Préserver URL, @mention, #hashtag', keepUrlSub: 'Ne pas casser les liens https://, @mentions ou #hashtags',
+        syncTrayTitle: 'Afficher le point d’état dans la barre', syncTraySub: 'Indique si FunnyMode est actif',
+        liveTestTitle: 'Aperçu en direct', sampleComment: 'Exemple', copyBtn: 'Copier',
+        translateModeTitle: 'Comportement du traducteur', showTranslateBtn: 'Afficher traducteur',
+        modePopupTitle: 'Popup flottant à la demande', recommended: 'Recommandé',
+        modePopupSub: 'Appuyez sur', modePopupSub2: '→ saisissez → Entrée pour insérer partout.',
+        modeAttachTitle: 'Ancrage auto au-dessus du champ (UIA)', modeAttachSub: 'Apparaît automatiquement dans les applis UI Automation.',
+        translateLangTitle: 'Langues de traduction', sourceLangLabel: 'Langue source', targetLangLabel: 'Langue cible',
+        engineTitle: 'Moteur de traduction',
+        engineOnlineTitle: 'En ligne gratuit (Léger, internet requis)', engineOnlineSub: 'Aucun espace disque, bascule auto entre sources',
+        engineOfflineSub: 'Traduction locale hors ligne via CTranslate2 / ONNX',
+        hlTitle: 'Traduire à la sélection', hlSub: 'Sélectionnez du texte étranger pour le traduire',
+        hlIcon: 'Bouton discret', hlInstant: 'Afficher immédiatement',
+        macroTitle: 'Activer les abréviations (Macro)', macroSub: 'Remplace automatiquement avec Espace',
+        addBtn: 'Ajouter', macroColKey: 'Abrév.', macroColVal: 'Texte de remplacement', deleteCol: 'Suppr.',
+        excludeTitle: 'Pause auto dans certaines applis', excludeSub: 'S’applique aux jeux ou éditeurs de code',
+        excludeColHead: 'Processus exclus (.exe)',
+        applyBtn: 'Appliquer', statusActive: 'Actif',
+        stateOn: 'Activé', stateOff: 'Désactivé'
+      },
+      de: {
+        accentColor: 'Akzentfarbe:', compact: 'Kompakt', expand: 'Erweitern',
+        tabBasic: 'Basis', tabTranslate: 'Übersetzen', tabMacro: 'Makros', tabExclude: 'Ausschließen', tabAbout: 'Info',
+        typingModeLabel: 'Aktueller Eingabemodus', modeVi: 'Vietnamesisch', modeEn: 'Englisch',
+        autoRestoreSub: 'Fremdwörter automatisch erkennen & wiederherstellen', switchVE: 'Wechseln V / E',
+        inputMethodTitle: 'Vietnamesische Eingabemethode', hotkeysTitle: 'Eigene Tastenkürzel', hotkeysHint: 'Klicken zum Aufnehmen',
+        hkFunnyTitle: 'FunnyMode umschalten', hkFunnySub: 'Schnelle Unicode-Homoglyph-Umwandlung',
+        hkTranslateTitle: 'Übersetzungs-Popup öffnen', hkTranslateSub: 'Popup über dem Eingabefeld anzeigen',
+        optStartWin: 'Mit Windows starten', optModernTone: 'Moderne Akzentplatzierung (oà, uý)',
+        funnySub: 'Echtzeit-Umwandlung in Unicode-Homoglyphen',
+        keepUrlTitle: 'URL, @mention, #hashtag behalten', keepUrlSub: 'Links, @Erwähnungen und #Hashtags schützen',
+        syncTrayTitle: 'Statuspunkt in der Taskleiste', syncTraySub: 'Zeigt aktiven FunnyMode im Infobereich',
+        liveTestTitle: 'Live-Vorschau', sampleComment: 'Beispiel', copyBtn: 'Kopieren',
+        translateModeTitle: 'Übersetzer-Verhalten', showTranslateBtn: 'Übersetzer öffnen',
+        modePopupTitle: 'Schwebendes Popup auf Abruf', recommended: 'Empfohlen',
+        modePopupSub: 'Drücke', modePopupSub2: '→ tippen → Enter zum Einfügen in jede App.',
+        modeAttachTitle: 'Automatisch am Eingabefeld (UIA)', modeAttachSub: 'Erscheint automatisch bei UI Automation-Apps.',
+        translateLangTitle: 'Übersetzungssprachen', sourceLangLabel: 'Ausgangssprache', targetLangLabel: 'Zielsprache',
+        engineTitle: 'Übersetzungs-Engine',
+        engineOnlineTitle: 'Kostenlos Online (Leicht, Internet nötig)', engineOnlineSub: 'Kein Speicherplatz nötig, automatischer Fallback',
+        engineOfflineSub: 'Lokale Offline-Übersetzung über CTranslate2 / ONNX',
+        hlTitle: 'Markieren zum Übersetzen', hlSub: 'Fremdsprachigen Text markieren für schnelle Übersetzung',
+        hlIcon: 'Kleines Symbol', hlInstant: 'Sofort anzeigen',
+        macroTitle: 'Textbausteine (Makro) aktivieren', macroSub: 'Ersetzt Kürzel automatisch bei Leertaste',
+        addBtn: 'Hinzufügen', macroColKey: 'Kürzel', macroColVal: 'Ersetzungstext', deleteCol: 'Entf.',
+        excludeTitle: 'Automatisch pausieren in Apps', excludeSub: 'Für Spiele oder Code-Editoren',
+        excludeColHead: 'Ausgeschlossene Prozesse (.exe)',
+        applyBtn: 'Anwenden', statusActive: 'Aktiv',
+        stateOn: 'An', stateOff: 'Aus'
+      },
+      es: {
+        accentColor: 'Color:', compact: 'Compacto', expand: 'Expandir',
+        tabBasic: 'Básico', tabTranslate: 'Traducir', tabMacro: 'Macros', tabExclude: 'Excluir', tabAbout: 'Acerca de',
+        typingModeLabel: 'Modo de escritura actual', modeVi: 'Vietnamita', modeEn: 'Inglés',
+        autoRestoreSub: 'Detecta y restaura palabras extranjeras', switchVE: 'Cambiar V / E',
+        inputMethodTitle: 'Método de entrada vietnamita', hotkeysTitle: 'Atajos personalizados', hotkeysHint: 'Clic para grabar',
+        hkFunnyTitle: 'Activar/Desactivar FunnyMode', hkFunnySub: 'Transformación rápida de homóglifos Unicode',
+        hkTranslateTitle: 'Abrir traductor flotante', hkTranslateSub: 'Mostrar ventana sobre el campo de texto',
+        optStartWin: 'Iniciar con Windows', optModernTone: 'Acentuación moderna (oà, uý)',
+        funnySub: 'Transformación en tiempo real a Unicode',
+        keepUrlTitle: 'Conservar URL, @mention, #hashtag', keepUrlSub: 'No altera enlaces https://, @menciones ni #hashtags',
+        syncTrayTitle: 'Mostrar indicador en la bandeja', syncTraySub: 'Muestra si FunnyMode está activo',
+        liveTestTitle: 'Prueba en vivo', sampleComment: 'Ejemplo', copyBtn: 'Copiar',
+        translateModeTitle: 'Modo del traductor', showTranslateBtn: 'Mostrar traductor',
+        modePopupTitle: 'Ventana flotante bajo demanda', recommended: 'Recomendado',
+        modePopupSub: 'Pulsa', modePopupSub2: '→ escribe → Enter para insertar en cualquier app.',
+        modeAttachTitle: 'Acoplar sobre el campo de texto (UIA)', modeAttachSub: 'Aparece automáticamente en apps compatibles con UIA.',
+        translateLangTitle: 'Idiomas de traducción', sourceLangLabel: 'Idioma origen', targetLangLabel: 'Idioma destino',
+        engineTitle: 'Motor de traducción',
+        engineOnlineTitle: 'Online gratuito (Ligero, requiere red)', engineOnlineSub: 'Sin espacio en disco, rotación automática de fuentes',
+        engineOfflineSub: 'Traducción local sin internet mediante CTranslate2 / ONNX',
+        hlTitle: 'Traducir al seleccionar texto', hlSub: 'Resalta texto extranjero para traducirlo rápido',
+        hlIcon: 'Botón pequeño', hlInstant: 'Mostrar al instante',
+        macroTitle: 'Activar atajos de texto (Macro)', macroSub: 'Reemplaza automáticamente al pulsar Espacio',
+        addBtn: 'Añadir', macroColKey: 'Atajo', macroColVal: 'Texto de reemplazo', deleteCol: 'Borrar',
+        excludeTitle: 'Pausar automáticamente en apps', excludeSub: 'Se aplica en juegos o editores de código',
+        excludeColHead: 'Procesos excluidos (.exe)',
+        applyBtn: 'Aplicar', statusActive: 'Activo',
+        stateOn: 'Activado', stateOff: 'Desactivado'
+      },
+      ja: {
+        accentColor: 'テーマ色:', compact: '縮小', expand: '展開',
+        tabBasic: '基本', tabTranslate: '翻訳', tabMacro: '辞書登録', tabExclude: '除外', tabAbout: '情報',
+        typingModeLabel: '現在の入力モード', modeVi: 'ベトナム語', modeEn: '英語',
+        autoRestoreSub: '外国語を自動認識・復元', switchVE: 'V / E 切替',
+        inputMethodTitle: 'ベトナム語入力方式', hotkeysTitle: 'ショートカット設定', hotkeysHint: 'クリックしてキー入力',
+        hkFunnyTitle: 'FunnyMode 切替', hkFunnySub: 'Unicode同形文字へ高速変換',
+        hkTranslateTitle: '翻訳ポップアップを開く', hkTranslateSub: '入力欄の上に翻訳枠を表示',
+        optStartWin: 'Windows 起動時に自動開始', optModernTone: '新しい声調記号配置 (oà, uý)',
+        funnySub: 'リアルタイム Unicode 同形文字変換',
+        keepUrlTitle: 'URL・@mention・#hashtag を保護', keepUrlSub: 'リンクやタグを変換せずそのまま保持',
+        syncTrayTitle: 'タスクトレイに状態ドット表示', syncTraySub: 'FunnyMode 有効時にドットを表示',
+        liveTestTitle: 'リアルタイム変換テスト', sampleComment: '例文', copyBtn: 'コピー',
+        translateModeTitle: '翻訳ウィンドウの動作', showTranslateBtn: '翻訳枠を表示',
+        modePopupTitle: 'オンデマンド翻訳ポップアップ', recommended: '推奨',
+        modePopupSub: 'キー', modePopupSub2: '→ 入力 → Enter でどのアプリにも挿入。',
+        modeAttachTitle: '入力欄の上に自動追従 (UIA)', modeAttachSub: 'UI Automation 対応アプリで自動表示します。',
+        translateLangTitle: '翻訳言語', sourceLangLabel: '入力言語 (Source)', targetLangLabel: '出力言語 (Target)',
+        engineTitle: '翻訳エンジン',
+        engineOnlineTitle: '無料オンライン (軽量・要ネット)', engineOnlineSub: 'ストレージ不要、複数ソースを自動切替',
+        engineOfflineSub: 'CTranslate2 / ONNX によるローカルオフライン翻訳',
+        hlTitle: '選択テキスト翻訳', hlSub: '外国語をドラッグ選択して素早く翻訳',
+        hlIcon: 'ミニボタンを表示', hlInstant: 'すぐに翻訳枠を表示',
+        macroTitle: '短縮入力 (Macro) を有効化', macroSub: '短縮語 + Space で自動展開',
+        addBtn: '追加', macroColKey: '短縮語', macroColVal: '置換テキスト', deleteCol: '削除',
+        excludeTitle: '特定アプリで自動一時停止', excludeSub: 'ゲームやエディタで自動的に無効化',
+        excludeColHead: '除外プロセス (.exe)',
+        applyBtn: '適用', statusActive: '稼働中',
+        stateOn: 'オン', stateOff: 'オフ'
+      },
+      ko: {
+        accentColor: '강조 색상:', compact: '축소', expand: '확장',
+        tabBasic: '기본', tabTranslate: '빠른 번역', tabMacro: '상용구', tabExclude: '제외 앱', tabAbout: '정보',
+        typingModeLabel: '현재 입력 모드', modeVi: '베트남어', modeEn: '영어',
+        autoRestoreSub: '외국어 단어 자동 인식 및 복원', switchVE: 'V / E 전환',
+        inputMethodTitle: '베트남어 입력 방식', hotkeysTitle: '사용자 단축키', hotkeysHint: '클릭하여 키 녹화',
+        hkFunnyTitle: 'FunnyMode 전환', hkFunnySub: '빠른 유니코드 유사 문자 변환',
+        hkTranslateTitle: '번역 팝업 열기', hkTranslateSub: '입력창 위에 번역 팝업 표시',
+        optStartWin: 'Windows 시작 시 자동 실행', optModernTone: '현대식 성조 배치 (oà, uý)',
+        funnySub: '실시간 유니코드 유사 문자 변환',
+        keepUrlTitle: 'URL, @mention, #hashtag 유지', keepUrlSub: '링크와 태그가 깨지지 않도록 보호',
+        syncTrayTitle: '시스템 트레이에 상태 점 표시', syncTraySub: '작업 표시줄에서 FunnyMode 상태 확인',
+        liveTestTitle: '실시간 변환 테스트', sampleComment: '예시', copyBtn: '복사',
+        translateModeTitle: '번역 창 작동 방식', showTranslateBtn: '번역 창 표시',
+        modePopupTitle: '요청 시 플로팅 팝업', recommended: '추천',
+        modePopupSub: '단축키', modePopupSub2: '→ 팝업 입력 → Enter로 모든 앱/게임에 삽입.',
+        modeAttachTitle: '입력창 상단 자동 부착 (UIA)', modeAttachSub: 'UI Automation 지원 앱에서 자동으로 표시됩니다.',
+        translateLangTitle: '빠른 번역 언어', sourceLangLabel: '입력 언어 (Source)', targetLangLabel: '출력 언어 (Target)',
+        engineTitle: '번역 엔진',
+        engineOnlineTitle: '무료 온라인 (가벼움, 인터넷 필요)', engineOnlineSub: '저장 공간 불필요, 무료 소스 자동 전환',
+        engineOfflineSub: 'CTranslate2 / ONNX 기반 로컬 오프라인 번역',
+        hlTitle: '드래그 번역 (Highlight-to-Translate)', hlSub: '외국어 문장을 드래그하여 빠르게 번역',
+        hlIcon: '작은 버튼 표시', hlInstant: '즉시 팝업 표시',
+        macroTitle: '상용구 (Macro) 사용', macroSub: '단축어 + 스페이스바로 자동 변환',
+        addBtn: '추가', macroColKey: '단축어', macroColVal: '변환 텍스트', deleteCol: '삭제',
+        excludeTitle: '특정 앱에서 자동 일시 중지', excludeSub: '게임이나 코드 편집기에서 자동 중지',
+        excludeColHead: '제외 프로세스 (.exe)',
+        applyBtn: '적용', statusActive: '작동 중',
+        stateOn: '켜짐', stateOff: '꺼짐'
+      },
+      zh: {
+        accentColor: '主题色：', compact: '精简', expand: '展开',
+        tabBasic: '基础', tabTranslate: '快捷翻译', tabMacro: '短语', tabExclude: '排除', tabAbout: '关于',
+        typingModeLabel: '当前输入模式', modeVi: '越南语', modeEn: '英语',
+        autoRestoreSub: '自动识别并恢复外语单词', switchVE: '切换 V / E',
+        inputMethodTitle: '越南语输入方式', hotkeysTitle: '自定义快捷键', hotkeysHint: '点击录制按键',
+        hkFunnyTitle: '开关 FunnyMode', hkFunnySub: '快速切换 Unicode 形近字变换',
+        hkTranslateTitle: '打开悬浮翻译框', hkTranslateSub: '在输入框上方呼出翻译窗口',
+        optStartWin: '随 Windows 开机启动', optModernTone: '新式声调位置 (oà, uý)',
+        funnySub: '实时 Unicode 形近字变换',
+        keepUrlTitle: '保留 URL、@提及、#话题', keepUrlSub: '不破坏 https:// 链接和标签',
+        syncTrayTitle: '在系统托盘显示状态点', syncTraySub: '方便查看 FunnyMode 运行状态',
+        liveTestTitle: '实时变换预览', sampleComment: '示例', copyBtn: '复制',
+        translateModeTitle: '翻译窗口模式', showTranslateBtn: '显示翻译框',
+        modePopupTitle: '按需呼出悬浮翻译框', recommended: '推荐',
+        modePopupSub: '按', modePopupSub2: '→ 输入 → 回车直接插入任意应用/游戏。',
+        modeAttachTitle: '自动吸附在输入框上方 (UIA)', modeAttachSub: '在支持 UI Automation 的应用中自动显示。',
+        translateLangTitle: '快捷翻译语言', sourceLangLabel: '源语言 (Source)', targetLangLabel: '目标语言 (Target)',
+        engineTitle: '翻译引擎',
+        engineOnlineTitle: '免费在线 (轻量，需联网)', engineOnlineSub: '不占硬盘空间，自动切换多个免费源',
+        engineOfflineSub: '基于 CTranslate2 / ONNX 的本地离线翻译',
+        hlTitle: '划词翻译 (Highlight-to-Translate)', hlSub: '鼠标选中外语文本即可快速翻译',
+        hlIcon: '显示小图标', hlInstant: '直接弹出结果',
+        macroTitle: '启用短语替换 (Macro)', macroSub: '输入简码 + 空格自动替换',
+        addBtn: '添加', macroColKey: '简码', macroColVal: '替换内容', deleteCol: '删除',
+        excludeTitle: '在指定应用中自动暂停', excludeSub: '玩游戏或写代码时自动暂停',
+        excludeColHead: '排除进程 (.exe)',
+        applyBtn: '应用', statusActive: '运行中',
+        stateOn: '已开启', stateOff: '已关闭'
+      },
+      ru: {
+        accentColor: 'Цвет:', compact: 'Свернуть', expand: 'Развернуть',
+        tabBasic: 'Основное', tabTranslate: 'Перевод', tabMacro: 'Макросы', tabExclude: 'Исключения', tabAbout: 'О программе',
+        typingModeLabel: 'Текущий режим ввода', modeVi: 'Вьетнамский', modeEn: 'Английский',
+        autoRestoreSub: 'Автоопределение и возврат иностранных слов', switchVE: 'Сменить V / E',
+        inputMethodTitle: 'Раскладка вьетнамского', hotkeysTitle: 'Горячие клавиши', hotkeysHint: 'Нажмите для записи',
+        hkFunnyTitle: 'Вкл/Выкл FunnyMode', hkFunnySub: 'Быстрая замена на Unicode-омоглифы',
+        hkTranslateTitle: 'Открыть окно перевода', hkTranslateSub: 'Показать переводчик над полем ввода',
+        optStartWin: 'Запускать вместе с Windows', optModernTone: 'Новые правила тонов (oà, uý)',
+        funnySub: 'Замена символов на омоглифы Unicode в реальном времени',
+        keepUrlTitle: 'Сохранять URL, @mention, #hashtag', keepUrlSub: 'Не изменять ссылки и теги',
+        syncTrayTitle: 'Индикатор в системном трее', syncTraySub: 'Показывать точку при активном FunnyMode',
+        liveTestTitle: 'Проверка преобразования', sampleComment: 'Пример', copyBtn: 'Копировать',
+        translateModeTitle: 'Режим окна перевода', showTranslateBtn: 'Показать перевод',
+        modePopupTitle: 'Всплывающее окно по запросу', recommended: 'Рекомендуется',
+        modePopupSub: 'Нажмите', modePopupSub2: '→ введите текст → Enter для вставки везде.',
+        modeAttachTitle: 'Автопривязка над полем ввода (UIA)', modeAttachSub: 'Появляется в приложениях с поддержкой UI Automation.',
+        translateLangTitle: 'Языки перевода', sourceLangLabel: 'Исходный язык', targetLangLabel: 'Целевой язык',
+        engineTitle: 'Движок перевода',
+        engineOnlineTitle: 'Бесплатный онлайн (Лёгкий, нужен интернет)', engineOnlineSub: 'Не занимает диск, автопереключение источников',
+        engineOfflineSub: 'Локальный офлайн-перевод через CTranslate2 / ONNX',
+        hlTitle: 'Перевод при выделении', hlSub: 'Выделите иностранный текст мышью для перевода',
+        hlIcon: 'Маленькая кнопка', hlInstant: 'Показать сразу',
+        macroTitle: 'Включить автозамену (Macro)', macroSub: 'Замена по сокращению + Пробел',
+        addBtn: 'Добавить', macroColKey: 'Сокр.', macroColVal: 'Замена', deleteCol: 'Удал.',
+        excludeTitle: 'Автопауза в выбранных приложениях', excludeSub: 'Для игр и редакторов кода',
+        excludeColHead: 'Исключённые процессы (.exe)',
+        applyBtn: 'Применить', statusActive: 'Активно',
+        stateOn: 'Вкл', stateOff: 'Выкл'
+      }
+    };
+
+    /* =========================================================================
+       2. TRẠNG THÁI ỨNG DỤNG & CẦU NỐI WEBVIEW2 (NATIVE BRIDGE)
+       ========================================================================= */
+    const STORAGE_KEY = 'cmkey_webview2_settings_v2945';
+
+    function getDefaultState() {
+      return {
+        uiLang: 'vi',
+        brandHex: '#7C3AED',
+        isDark: false,
+        isCompact: false,
+        activeTab: 'basic',
+        isVietnamese: true,
+        inputMethod: 'Telex',
+        isFunnyMode: false,
+        keepUrlMention: true,
+        syncTrayFunny: true,
+        hotkeys: {
+          funny: { label: 'Alt + Shift + C', ctrl: false, alt: true, shift: true, key: 'KeyC' },
+          translate: { label: 'Alt + Shift + T', ctrl: false, alt: true, shift: true, key: 'KeyT' }
+        },
+        options: { startWithWin: true, modernTone: true },
+        translateUiMode: 'popup',
+        translateEngine: 'online',
+        offlineStatus: 'idle',
+        offlineProgress: 0,
+        sourceLang: 'auto',
+        targetLang: 'en',
+        highlightTranslateEnabled: true,
+        highlightMode: 'icon',
+        macroEnabled: true,
+        macros: [
+          { key: 'ko', value: 'không' },
+          { key: 'dc', value: 'được' },
+          { key: 'mn', value: 'mọi người' },
+          { key: 'tks', value: 'cảm ơn' }
+        ],
+        excludeEnabled: true,
+        excludedApps: [
+          { exe: 'valorant.exe', enabled: true },
+          { exe: 'cs2.exe', enabled: true },
+          { exe: 'code.exe', enabled: true }
+        ]
+      };
+    }
+
+    let state = getDefaultState();
+    let recordingTarget = null;
+    let recordingPendingMods = null;
+    let activeLangSide = null;
+    let activeLangTrigger = null;
+    let toastTimer = null;
+    let offlineDownloadTimer = null;
+
+    function postToNative(type, payload) {
+      try {
+        if (window.chrome && window.chrome.webview && typeof window.chrome.webview.postMessage === 'function') {
+          window.chrome.webview.postMessage({ type, payload: payload || {} });
+        }
+      } catch (e) {
+        // An toàn khi mở độc lập ngoài WebView2
+      }
+    }
+
+    function persistAndSync(changeType) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      postToNative(changeType || 'settingsUpdated', state);
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = {
+            ...getDefaultState(),
+            ...parsed,
+            hotkeys: { ...getDefaultState().hotkeys, ...(parsed.hotkeys || {}) },
+            options: { ...getDefaultState().options, ...(parsed.options || {}) }
+          };
+        }
+      } catch (e) {}
+    }
+
+    /* API để ứng dụng C#/C++ (WebView2 ExecuteScriptAsync) gọi trực tiếp vào UI */
+    window.CMkeyBridge = {
+      setLogoUrl(url) {
+        if (!url) return;
+        ['headerLogoSlot', 'aboutLogoSlot'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = `<img src="${url}" alt="CMkey" onerror="renderFallbackLogo(this.parentElement)" />`;
+        });
+      },
+      setUniKeyConflict(isDetected, appName) {
+        const banner = document.getElementById('conflictBanner');
+        const title = document.getElementById('conflictTitleText');
+        if (appName && title) title.textContent = `Phát hiện bộ gõ khác (${appName}) đang chạy`;
+        if (banner) banner.classList.toggle('hidden', !isDetected);
+      },
+      setOfflineDownloadProgress(percent, status, speedText) {
+        state.offlineStatus = status || 'downloading';
+        state.offlineProgress = Math.max(0, Math.min(100, Number(percent) || 0));
+        renderOfflineCard();
+        const bar = document.getElementById('offlineProgressBar');
+        const txt = document.getElementById('offlineProgressText');
+        const spd = document.getElementById('offlineSpeedText');
+        if (bar) bar.style.width = `${state.offlineProgress}%`;
+        if (txt) txt.textContent = `${state.offlineProgress}% (${Math.round(state.offlineProgress * 6.2)} / 620 MB)`;
+        if (spd && speedText) spd.textContent = speedText;
+      },
+      applyNativeState(patch) {
+        if (!patch || typeof patch !== 'object') return;
+        state = {
+          ...state,
+          ...patch,
+          hotkeys: { ...state.hotkeys, ...(patch.hotkeys || {}) },
+          options: { ...state.options, ...(patch.options || {}) }
+        };
+        applyAllStateToUI();
+      }
+    };
+
+    /* =========================================================================
+       3. TIỆN ÍCH CHUNG, LOGO, MÀU CHỦ ĐẠO & NGÔN NGỮ GIAO DIỆN
+       ========================================================================= */
+    function renderFallbackLogo(container) {
+      if (container) container.innerHTML = FALLBACK_LOGO_SVG;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Đã sao chép');
+      } catch (e) {
+        showToast('Không thể sao chép');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function openExternalLink(linkKey) {
+      postToNative('openExternalLink', { key: linkKey });
+      const labels = { terms: 'Điều khoản dịch vụ', privacy: 'Chính sách bảo mật', android: 'CMkey cho Android' };
+      showToast(`Đang mở ${labels[linkKey] || linkKey}...`);
+    }
+
+    function hexToRgb(hex) {
+      const c = hex.replace('#', '');
+      const n = parseInt(c.length === 3 ? c.split('').map(x => x + x).join('') : c, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function mixHex(hex, targetHex, w) {
+      const a = hexToRgb(hex), b = hexToRgb(targetHex);
+      const r = Math.round(a.r * (1 - w) + b.r * w);
+      const g = Math.round(a.g * (1 - w) + b.g * w);
+      const bl = Math.round(a.b * (1 - w) + b.b * w);
+      return `#${((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1).toUpperCase()}`;
+    }
+
+    function applyBrandColor(hex, skipSync) {
+      if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
+      const upper = hex.toUpperCase();
+      state.brandHex = upper;
+
+      const rgb = hexToRgb(upper);
+      const hover = mixHex(upper, '#000000', 0.14);
+      const dark = mixHex(upper, '#FFFFFF', 0.34);
+      const darkHover = mixHex(upper, '#FFFFFF', 0.48);
+      const darkRgb = hexToRgb(dark);
+
+      const root = document.documentElement;
+      root.style.setProperty('--accent', upper);
+      root.style.setProperty('--accent-hover', hover);
+      root.style.setProperty('--accent-soft', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.11)`);
+      root.style.setProperty('--accent-border', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.38)`);
+      root.style.setProperty('--accent-glow', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.32)`);
+      root.style.setProperty('--accent-dark', dark);
+      root.style.setProperty('--accent-dark-hover', darkHover);
+      root.style.setProperty('--accent-dark-soft', `rgba(${darkRgb.r}, ${darkRgb.g}, ${darkRgb.b}, 0.18)`);
+      root.style.setProperty('--accent-dark-border', `rgba(${darkRgb.r}, ${darkRgb.g}, ${darkRgb.b}, 0.46)`);
+
+      document.getElementById('customColorPicker').value = upper;
+
+      document.querySelectorAll('.swatch-btn[data-swatch]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-swatch').toUpperCase() === upper);
+      });
+
+      if (!skipSync) persistAndSync('brandColorChanged');
+    }
+
+    function t(key) {
+      const pack = UI_I18N[state.uiLang] || UI_I18N.vi;
+      return pack[key] || UI_I18N.vi[key] || key;
+    }
+
+    function renderUiLangMenu() {
+      const menu = document.getElementById('uiLangMenu');
+      menu.innerHTML = '';
+      UI_LANGUAGES.forEach(item => {
+        const isActive = item.code === state.uiLang;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `ui-lang-item${isActive ? ' active' : ''}`;
+        btn.innerHTML = `<span class="truncate">${escapeHtml(item.name)}</span>${isActive ? '<span>✓</span>' : ''}`;
+        btn.onclick = () => setUiLanguage(item.code);
+        menu.appendChild(btn);
+      });
+    }
+
+    function toggleUiLangMenu() {
+      const menu = document.getElementById('uiLangMenu');
+      const btn = document.getElementById('uiLangBtn');
+      const willOpen = menu.classList.contains('hidden');
+      closeLangDropdown();
+      if (willOpen) {
+        renderUiLangMenu();
+        menu.classList.remove('hidden');
+        btn.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeUiLangMenu();
+      }
+    }
+
+    function closeUiLangMenu() {
+      const menu = document.getElementById('uiLangMenu');
+      const btn = document.getElementById('uiLangBtn');
+      if (menu) menu.classList.add('hidden');
+      if (btn) {
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setUiLanguage(langCode, skipSync) {
+      if (!UI_I18N[langCode]) langCode = 'vi';
+      state.uiLang = langCode;
+      document.documentElement.lang = langCode;
+      const found = UI_LANGUAGES.find(l => l.code === langCode) || UI_LANGUAGES[0];
+      document.getElementById('uiLangLabel').textContent = found.name;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key) el.textContent = t(key);
+      });
+
+      document.getElementById('compactBtnText').textContent = state.isCompact ? t('expand') : t('compact');
+      syncIndicators();
+      closeUiLangMenu();
+
+      if (!skipSync) {
+        persistAndSync('uiLanguageChanged');
+        showToast(found.name);
+      }
+    }
+
+    function toggleTheme() {
+      state.isDark = !state.isDark;
+      applyThemeUI();
+      persistAndSync('themeChanged');
+    }
+
+    function applyThemeUI() {
+      document.documentElement.classList.toggle('dark', state.isDark);
+      document.getElementById('iconSun').classList.toggle('hidden', !state.isDark);
+      document.getElementById('iconMoon').classList.toggle('hidden', state.isDark);
+    }
+
+    function toggleCompactMode(skipSync) {
+      if (skipSync !== true) state.isCompact = !state.isCompact;
+      closeLangDropdown();
+      closeUiLangMenu();
+
+      const toggleBtn = document.getElementById('btnCompactToggle');
+      if (toggleBtn) toggleBtn.blur();
+
+      const win = document.getElementById('appWindow');
+      const expanded = document.getElementById('expandedPanel');
+      const compact = document.getElementById('compactPanel');
+      const chevron = document.getElementById('compactChevron');
+      const label = document.getElementById('compactBtnText');
+
+      win.classList.toggle('is-compact', state.isCompact);
+      expanded.classList.toggle('hidden', state.isCompact);
+      compact.classList.toggle('hidden', !state.isCompact);
+      chevron.style.transform = state.isCompact ? 'rotate(180deg)' : 'rotate(0deg)';
+      label.textContent = state.isCompact ? t('expand') : t('compact');
+
+      if (skipSync !== true) {
+        persistAndSync('compactModeChanged');
+        // Đo chính xác chiều cao thực tế của khung Thu gọn để Form WinForms co vừa khít, không thừa khoảng trắng
+        requestAnimationFrame(() => {
+          const measuredHeight = state.isCompact ? Math.ceil(win.scrollHeight) : 620;
+          postToNative('windowResizeRequest', {
+            width: state.isCompact ? 380 : 520,
+            height: measuredHeight,
+            isCompact: state.isCompact,
+            devicePixelRatio: window.devicePixelRatio || 1
+          });
+        });
+      }
+    }
+
+    function minimizeWindowNormal() {
+      // Thu nhỏ xuống thanh Taskbar bình thường (KHÔNG ẩn vào khay hệ thống góc phải)
+      postToNative('windowMinimizeToTaskbar', {});
+    }
+
+    function closeAppNormal() {
+      // Đóng / thoát ứng dụng như cửa sổ Windows bình thường
+      postToNative('windowCloseApp', {});
+    }
+
+    function applyAndHideToTray() {
+      // Lưu toàn bộ thiết lập và thu cửa sổ về khay hệ thống (góc phải Taskbar)
+      persistAndSync('applyAndHideToTray');
+      showToast(`${t('applyBtn')} ✓`);
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      closeLangDropdown();
+      closeUiLangMenu();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`panel-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+    }
+
+    /* =========================================================================
+       4. TAB CƠ BẢN & FUNNYMODE
+       ========================================================================= */
+    function toggleLanguage() {
+      state.isVietnamese = !state.isVietnamese;
+      syncIndicators();
+      persistAndSync('typingLanguageChanged');
+    }
+
+    function setInputMethod(method, skipSync) {
+      state.inputMethod = method === 'VNI' ? 'VNI' : 'Telex';
+      document.querySelectorAll('[data-method]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-method') === state.inputMethod);
+      });
+      document.querySelectorAll('[data-compact-method]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-compact-method') === state.inputMethod);
+      });
+      if (!skipSync) persistAndSync('inputMethodChanged');
+    }
+
+    function setSystemOption(key, val) {
+      state.options[key] = Boolean(val);
+      persistAndSync('systemOptionChanged');
+    }
+
+    function setFunnyMode(enabled, skipSync) {
+      state.isFunnyMode = Boolean(enabled);
+      syncIndicators();
+      if (!skipSync) persistAndSync('funnyModeChanged');
+    }
+
+    function setKeepUrl(enabled) {
+      state.keepUrlMention = Boolean(enabled);
+      updateFunnyPreview();
+      persistAndSync('keepUrlChanged');
+    }
+
+    function setSyncTrayFunny(enabled) {
+      state.syncTrayFunny = Boolean(enabled);
+      persistAndSync('syncTrayFunnyChanged');
+    }
+
+    function syncIndicators() {
+      const basicBadge = document.getElementById('basicLangBadge');
+      const basicName = document.getElementById('basicLangName');
+      const compactBadge = document.getElementById('compactLangBadge');
+      const compactText = document.getElementById('compactLangText');
+
+      basicBadge.textContent = state.isVietnamese ? 'V' : 'E';
+      basicBadge.classList.toggle('is-en', !state.isVietnamese);
+      basicName.textContent = state.isVietnamese ? t('modeVi') : t('modeEn');
+
+      compactBadge.textContent = state.isVietnamese ? 'V' : 'E';
+      compactBadge.classList.toggle('is-en', !state.isVietnamese);
+      compactText.textContent = state.isVietnamese ? t('modeVi') : t('modeEn');
+
+      document.getElementById('funnyMasterToggle').checked = state.isFunnyMode;
+      document.getElementById('compactFunnyChk').checked = state.isFunnyMode;
+
+      document.getElementById('funnyHeroCard').classList.toggle('accent-card', state.isFunnyMode);
+      document.getElementById('funnyHeroIcon').classList.toggle('active', state.isFunnyMode);
+      document.getElementById('compactFunnyCard').classList.toggle('accent-card', state.isFunnyMode);
+      document.getElementById('compactFunnyIcon').classList.toggle('active', state.isFunnyMode);
+      document.getElementById('tabFunnyDot').classList.toggle('hidden', !state.isFunnyMode);
+
+      const compactState = document.getElementById('compactFunnyState');
+      compactState.textContent = state.isFunnyMode ? t('stateOn') : t('stateOff');
+      compactState.style.color = state.isFunnyMode ? 'var(--accent-ui)' : '';
+
+      const footerDot = document.getElementById('footerDot');
+      const footerText = document.getElementById('footerStatusText');
+      footerDot.classList.toggle('is-funny', state.isFunnyMode);
+      // Luôn giữ dòng trạng thái sạch, không hiện cụm "FunnyMode đang bật"
+      footerText.textContent = `CMkey v2.9.45 • ${t('statusActive')}`;
+
+      document.getElementById('hotkeyBtn-funny').textContent = state.hotkeys.funny.label;
+      document.getElementById('hotkeyBtn-translate').textContent = state.hotkeys.translate.label;
+      document.getElementById('funnyHotkeyPill').textContent = state.hotkeys.funny.label;
+      document.getElementById('translateModeHotkeyBadge').textContent = state.hotkeys.translate.label;
+      document.getElementById('compactFunnyHotkey').textContent = state.hotkeys.funny.label.replace(/\s+/g, '');
+    }
+
+    function transformFunnyText(text, preserveSpecial) {
+      let mutatedCount = 0;
+      const tokenRegex = /(https?:\/\/[^\s]+|www\.[^\s]+|@[A-Za-z0-9_.-]+|#[A-Za-z0-9_\u00C0-\u1EF9]+)/g;
+      const parts = preserveSpecial ? text.split(tokenRegex) : [text];
+
+      const output = parts.map(seg => {
+        if (preserveSpecial && tokenRegex.test(seg)) {
+          tokenRegex.lastIndex = 0;
+          return seg;
+        }
+        tokenRegex.lastIndex = 0;
+        let out = '';
+        for (const ch of seg) {
+          if (HOMOGLYPH_MAP[ch]) {
+            out += HOMOGLYPH_MAP[ch];
+            mutatedCount++;
+            continue;
+          }
+          const nfd = ch.normalize('NFD');
+          if (nfd.length > 1) {
+            const base = nfd[0], marks = nfd.slice(1);
+            if (!/[\u0302\u0306\u031B]/.test(marks) && HOMOGLYPH_MAP[base]) {
+              out += HOMOGLYPH_MAP[base] + marks;
+              mutatedCount++;
+              continue;
+            }
+          }
+          out += ch;
+        }
+        return out;
+      }).join('');
+
+      return { output, mutatedCount };
+    }
+
+    function updateFunnyPreview() {
+      const val = document.getElementById('funnyTestInput').value || '';
+      const { output, mutatedCount } = transformFunnyText(val, state.keepUrlMention);
+      document.getElementById('funnyTestOutput').textContent = output || '(Kết quả biến đổi sẽ hiển thị tại đây)';
+      document.getElementById('funnyMutatedCounter').textContent = `Đã biến đổi ${mutatedCount} ký tự`;
+    }
+
+    function fillFunnySample(kind) {
+      const el = document.getElementById('funnyTestInput');
+      el.value = kind === 'link'
+        ? 'Chào @admin, dùng thử #CMkeyPC bản v2.9.45 tại https://cmkey.app nhé!'
+        : 'Lo lắng bị Mắc xoăn khóa mỏ khi lỡ đưa mồm đi chơi xa? Dùng CMkey nhé!';
+      updateFunnyPreview();
+    }
+
+    function copyFunnyOutput() {
+      const txt = document.getElementById('funnyTestOutput').textContent;
+      if (txt && !txt.startsWith('(Kết quả')) copyText(txt, 'Đã sao chép chuỗi FunnyMode!');
+    }
+
+    /* =========================================================================
+       5. TRÌNH GHI PHÍM TẮT TÙY BIẾN
+       ========================================================================= */
+    function formatKeyLabel(code, fallbackKey) {
+      if (!code) return '';
+      if (code.startsWith('Key')) return code.slice(3).toUpperCase();
+      if (code.startsWith('Digit')) return code.slice(5);
+      if (/^F\d{1,2}$/.test(code)) return code;
+      const map = { Space: 'Space', Backquote: '\u0060', Minus: '-', Equal: '=', Comma: ',', Period: '.', Slash: '/' };
+      return map[code] || (fallbackKey ? fallbackKey.toUpperCase() : code);
+    }
+
+    function startHotkeyRecording(target) {
+      stopHotkeyRecording();
+      recordingTarget = target;
+      recordingPendingMods = null;
+      const btn = document.getElementById(`hotkeyBtn-${target}`);
+      if (btn) {
+        btn.textContent = 'Nhấn tổ hợp phím...';
+        btn.classList.add('recording');
+      }
+    }
+
+    function stopHotkeyRecording() {
+      if (!recordingTarget) return;
+      const btn = document.getElementById(`hotkeyBtn-${recordingTarget}`);
+      if (btn) btn.classList.remove('recording');
+      recordingTarget = null;
+      recordingPendingMods = null;
+      syncIndicators();
+    }
+
+    function resetHotkey(target) {
+      stopHotkeyRecording();
+      if (target === 'funny') {
+        state.hotkeys.funny = { label: 'Alt + Shift + C', ctrl: false, alt: true, shift: true, key: 'KeyC' };
+      } else {
+        state.hotkeys.translate = { label: 'Alt + Shift + T', ctrl: false, alt: true, shift: true, key: 'KeyT' };
+      }
+      syncIndicators();
+      persistAndSync('hotkeyChanged');
+      showToast('Đã khôi phục phím tắt mặc định');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (recordingTarget) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.key === 'Escape') {
+          stopHotkeyRecording();
+          return;
+        }
+        const isModOnly = ['Control', 'Alt', 'Shift', 'Meta'].includes(e.key);
+        const modCount = (e.ctrlKey ? 1 : 0) + (e.altKey ? 1 : 0) + (e.shiftKey ? 1 : 0);
+
+        if (isModOnly) {
+          if (modCount >= 2) {
+            const parts = [];
+            if (e.ctrlKey) parts.push('Ctrl');
+            if (e.altKey) parts.push('Alt');
+            if (e.shiftKey) parts.push('Shift');
+            recordingPendingMods = { label: parts.join(' + '), ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey, key: null };
+            document.getElementById(`hotkeyBtn-${recordingTarget}`).textContent = `${recordingPendingMods.label} ...`;
+          }
+          return;
+        }
+
+        const isFuncKey = /^F\d{1,2}$/.test(e.code);
+        if (modCount === 0 && !isFuncKey) {
+          showToast('Hãy kết hợp Ctrl, Alt hoặc Shift (hoặc phím F1–F12)');
+          return;
+        }
+
+        const parts = [];
+        if (e.ctrlKey) parts.push('Ctrl');
+        if (e.altKey) parts.push('Alt');
+        if (e.shiftKey) parts.push('Shift');
+        parts.push(formatKeyLabel(e.code, e.key));
+
+        const tKey = recordingTarget;
+        state.hotkeys[tKey] = { label: parts.join(' + '), ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey, key: e.code };
+        stopHotkeyRecording();
+        persistAndSync('hotkeyChanged');
+        showToast(`Đã lưu phím tắt: ${state.hotkeys[tKey].label}`);
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        closeLangDropdown();
+        closeUiLangMenu();
+      }
+    });
+
+    document.addEventListener('keyup', () => {
+      if (recordingTarget && recordingPendingMods) {
+        const tKey = recordingTarget;
+        state.hotkeys[tKey] = { ...recordingPendingMods };
+        stopHotkeyRecording();
+        persistAndSync('hotkeyChanged');
+        showToast(`Đã lưu phím tắt: ${state.hotkeys[tKey].label}`);
+      }
+    });
+
+    /* =========================================================================
+       6. TAB DỊCH NHANH (POPUP, 63 NGUỒN / 84 ĐÍCH, ENGINE OFFLINE)
+       ========================================================================= */
+    function triggerTranslatePopup() {
+      postToNative('toggleTranslatePopup', {
+        sourceLang: state.sourceLang,
+        targetLang: state.targetLang,
+        engine: state.translateEngine
+      });
+      showToast('Đã gửi lệnh mở khung dịch nổi');
+    }
+
+    function setTranslateUiMode(mode, skipSync) {
+      state.translateUiMode = mode === 'attach' ? 'attach' : 'popup';
+      document.getElementById('modeCardPopup').classList.toggle('active', state.translateUiMode === 'popup');
+      document.getElementById('modeCardAttach').classList.toggle('active', state.translateUiMode === 'attach');
+      if (!skipSync) persistAndSync('translateUiModeChanged');
+    }
+
+    function setTranslateEngine(engine, skipSync) {
+      state.translateEngine = engine === 'offline' ? 'offline' : 'online';
+      document.getElementById('engineCardOnline').classList.toggle('active', state.translateEngine === 'online');
+      document.getElementById('engineCardOffline').classList.toggle('active', state.translateEngine === 'offline');
+      document.getElementById('offlineDownloadCard').classList.toggle('hidden', state.translateEngine !== 'offline');
+      renderOfflineCard();
+      if (!skipSync) persistAndSync('translateEngineChanged');
+    }
+
+    function renderOfflineCard() {
+      const sub = document.getElementById('offlineStatusSub');
+      const act = document.getElementById('offlineActionArea');
+      const prog = document.getElementById('offlineProgressWrap');
+
+      if (state.offlineStatus === 'idle') {
+        prog.classList.add('hidden');
+        sub.textContent = 'Chưa tải về máy • Hỗ trợ 80+ ngôn ngữ ngoại tuyến';
+        act.innerHTML = `<button type="button" class="btn btn-sm btn-primary" onclick="startOfflineDownload()">Tải gói</button>`;
+      } else if (state.offlineStatus === 'downloading') {
+        prog.classList.remove('hidden');
+        sub.textContent = 'Đang tải NLLB-200 INT8...';
+        act.innerHTML = `<button type="button" class="btn btn-sm btn-ghost" onclick="cancelOfflineDownload()">Hủy</button>`;
+      } else {
+        prog.classList.add('hidden');
+        sub.textContent = 'Đã cài đặt • Sẵn sàng dịch Offline (620 MB)';
+        act.innerHTML = `
+          <span class="badge-green" style="align-self:center;">Sẵn sàng</span>
+          <button type="button" class="btn btn-sm btn-danger-soft" onclick="deleteOfflineModel()">Xóa</button>`;
+      }
+    }
+
+    function startOfflineDownload() {
+      state.offlineStatus = 'downloading';
+      state.offlineProgress = 0;
+      renderOfflineCard();
+      postToNative('offlineModelDownloadStart');
+
+      if (!(window.chrome && window.chrome.webview)) {
+        clearInterval(offlineDownloadTimer);
+        offlineDownloadTimer = setInterval(() => {
+          state.offlineProgress = Math.min(100, state.offlineProgress + 12);
+          window.CMkeyBridge.setOfflineDownloadProgress(state.offlineProgress, state.offlineProgress >= 100 ? 'ready' : 'downloading', '22.4 MB/s');
+          if (state.offlineProgress >= 100) clearInterval(offlineDownloadTimer);
+        }, 180);
+      }
+    }
+
+    function cancelOfflineDownload() {
+      clearInterval(offlineDownloadTimer);
+      state.offlineStatus = 'idle';
+      state.offlineProgress = 0;
+      renderOfflineCard();
+      postToNative('offlineModelDownloadCancel');
+    }
+
+    function deleteOfflineModel() {
+      state.offlineStatus = 'idle';
+      state.offlineProgress = 0;
+      renderOfflineCard();
+      postToNative('offlineModelDelete');
+      showToast('Đã xóa gói Offline NLLB-200');
+    }
+
+    function getLangName(list, code) {
+      const f = list.find(i => i.code === code);
+      return f ? f.name : code;
+    }
+
+    function syncLanguageLabels() {
+      document.getElementById('srcLangLabel').textContent = getLangName(SOURCE_LANGUAGES, state.sourceLang);
+      document.getElementById('tgtLangLabel').textContent = getLangName(TARGET_LANGUAGES, state.targetLang);
+    }
+
+    function openLangDropdown(side, triggerEl) {
+      const portal = document.getElementById('langDropdownPortal');
+      closeUiLangMenu();
+      if (activeLangSide === side && activeLangTrigger === triggerEl && !portal.classList.contains('hidden')) {
+        closeLangDropdown();
+        return;
+      }
+      activeLangSide = side;
+      activeLangTrigger = triggerEl;
+
+      const rect = triggerEl.getBoundingClientRect();
+      const width = Math.max(230, rect.width);
+      let left = rect.left;
+      if (left + width > window.innerWidth - 10) left = window.innerWidth - width - 10;
+      let top = rect.bottom + 5;
+      if (top + 275 > window.innerHeight - 10) top = Math.max(10, rect.top - 275);
+
+      portal.style.width = `${width}px`;
+      portal.style.left = `${left}px`;
+      portal.style.top = `${top}px`;
+      portal.classList.remove('hidden');
+
+      const input = document.getElementById('langSearchInput');
+      input.value = '';
+      renderLangDropdownItems();
+      setTimeout(() => input.focus(), 15);
+    }
+
+    function closeLangDropdown() {
+      activeLangSide = null;
+      activeLangTrigger = null;
+      const portal = document.getElementById('langDropdownPortal');
+      if (portal) portal.classList.add('hidden');
+    }
+
+    function renderLangDropdownItems() {
+      const listEl = document.getElementById('langDropdownList');
+      const metaEl = document.getElementById('langDropdownMeta');
+      const q = (document.getElementById('langSearchInput').value || '').trim().toLowerCase();
+      const isSrc = activeLangSide === 'source';
+      const data = isSrc ? SOURCE_LANGUAGES : TARGET_LANGUAGES;
+      const selected = isSrc ? state.sourceLang : state.targetLang;
+
+      const filtered = data.filter(i => i.name.toLowerCase().includes(q) || i.code.toLowerCase().includes(q));
+      metaEl.textContent = `${filtered.length} / ${data.length}`;
+
+      listEl.innerHTML = '';
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="hint-text" style="text-align:center; padding:12px;">Không tìm thấy</div>';
+        return;
+      }
+      filtered.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `lang-option${item.code === selected ? ' active' : ''}`;
+        btn.innerHTML = `<span class="truncate">${escapeHtml(item.name)}</span>${item.code === selected ? '<span>✓</span>' : ''}`;
+        btn.onclick = () => {
+          if (isSrc) state.sourceLang = item.code;
+          else state.targetLang = item.code;
+          syncLanguageLabels();
+          closeLangDropdown();
+          persistAndSync('translateLanguageChanged');
+        };
+        listEl.appendChild(btn);
+      });
+    }
+
+    function swapLanguages() {
+      if (state.sourceLang === 'auto') state.sourceLang = 'vi';
+      if (!SOURCE_LANGUAGES.some(l => l.code === state.targetLang)) {
+        showToast('Ngôn ngữ đích hiện tại chỉ hỗ trợ làm đầu ra');
+        return;
+      }
+      const tmp = state.sourceLang;
+      state.sourceLang = state.targetLang;
+      state.targetLang = tmp;
+      syncLanguageLabels();
+      persistAndSync('translateLanguageChanged');
+    }
+
+    function setHighlightTranslate(enabled, skipSync) {
+      state.highlightTranslateEnabled = Boolean(enabled);
+      const sub = document.getElementById('highlightSubOptions');
+      sub.style.opacity = state.highlightTranslateEnabled ? '1' : '0.45';
+      sub.style.pointerEvents = state.highlightTranslateEnabled ? 'auto' : 'none';
+      if (!skipSync) persistAndSync('highlightTranslateChanged');
+    }
+
+    function setHighlightMode(mode) {
+      state.highlightMode = mode === 'instant' ? 'instant' : 'icon';
+      persistAndSync('highlightModeChanged');
+    }
+
+    /* =========================================================================
+       7. TAB GÕ TẮT (MACRO) & LOẠI TRỪ APP (.EXE)
+       ========================================================================= */
+    function setMacroEnabled(enabled, skipSync) {
+      state.macroEnabled = Boolean(enabled);
+      const wrap = document.getElementById('macroTableWrap');
+      wrap.style.opacity = state.macroEnabled ? '1' : '0.48';
+      wrap.style.pointerEvents = state.macroEnabled ? 'auto' : 'none';
+      if (!skipSync) persistAndSync('macroEnabledChanged');
+    }
+
+    function renderMacros() {
+      const container = document.getElementById('macroListContainer');
+      container.innerHTML = '';
+      if (!state.macros.length) {
+        container.innerHTML = '<div class="hint-text" style="text-align:center; padding:18px;">Chưa có từ gõ tắt nào.</div>';
+        return;
+      }
+      state.macros.forEach((m, idx) => {
+        const row = document.createElement('div');
+        row.className = 'table-row macro-grid';
+        row.innerHTML = `
+          <span class="font-mono truncate" style="font-weight:700; color:var(--accent-ui);">${escapeHtml(m.key)}</span>
+          <span class="truncate">${escapeHtml(m.value)}</span>
+          <div style="text-align:right;">
+            <button type="button" class="row-del-btn" onclick="deleteMacroRow(${idx})" title="Xóa">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>`;
+        container.appendChild(row);
+      });
+    }
+
+    function addMacroRow() {
+      const kEl = document.getElementById('macroKeyInput');
+      const vEl = document.getElementById('macroValInput');
+      const key = kEl.value.trim(), value = vEl.value.trim();
+      if (!key || !value) { showToast('Nhập đủ từ tắt và nội dung thay thế'); return; }
+      const idx = state.macros.findIndex(m => m.key.toLowerCase() === key.toLowerCase());
+      if (idx >= 0) state.macros[idx].value = value;
+      else state.macros.unshift({ key, value });
+      kEl.value = '';
+      vEl.value = '';
+      renderMacros();
+      persistAndSync('macrosChanged');
+    }
+
+    function deleteMacroRow(idx) {
+      state.macros.splice(idx, 1);
+      renderMacros();
+      persistAndSync('macrosChanged');
+    }
+
+    function setExcludeEnabled(enabled, skipSync) {
+      state.excludeEnabled = Boolean(enabled);
+      const wrap = document.getElementById('excludeTableWrap');
+      wrap.style.opacity = state.excludeEnabled ? '1' : '0.48';
+      wrap.style.pointerEvents = state.excludeEnabled ? 'auto' : 'none';
+      if (!skipSync) persistAndSync('excludeEnabledChanged');
+    }
+
+    function renderExcludedApps() {
+      const container = document.getElementById('excludedAppsContainer');
+      document.getElementById('excludeCountLabel').textContent = `${state.excludedApps.length} .exe`;
+      container.innerHTML = '';
+      if (!state.excludedApps.length) {
+        container.innerHTML = '<div class="hint-text" style="text-align:center; padding:18px;">Chưa có tiến trình loại trừ nào.</div>';
+        return;
+      }
+      state.excludedApps.forEach((app, idx) => {
+        const row = document.createElement('div');
+        row.className = 'table-row row-between';
+        row.innerHTML = `
+          <label class="row-gap" style="flex:1; cursor:pointer;">
+            <input type="checkbox" class="fluent-checkbox" ${app.enabled ? 'checked' : ''} onchange="toggleExcludedApp(${idx})" />
+            <span class="exe-tag font-mono">EXE</span>
+            <span class="truncate" style="${app.enabled ? '' : 'text-decoration:line-through; opacity:0.55;'}">${escapeHtml(app.exe)}</span>
+          </label>
+          <button type="button" class="row-del-btn" onclick="deleteExcludedApp(${idx})" title="Xóa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>`;
+        container.appendChild(row);
+      });
+    }
+
+    function addExcludedApp() {
+      const el = document.getElementById('excludeExeInput');
+      let exe = el.value.trim();
+      if (!exe) { showToast('Nhập tên tiến trình (vd: valorant.exe)'); return; }
+      if (!exe.toLowerCase().endsWith('.exe')) exe += '.exe';
+      if (state.excludedApps.some(a => a.exe.toLowerCase() === exe.toLowerCase())) {
+        showToast(`${exe} đã tồn tại`);
+        return;
+      }
+      state.excludedApps.unshift({ exe, enabled: true });
+      el.value = '';
+      renderExcludedApps();
+      persistAndSync('excludedAppsChanged');
+    }
+
+    function toggleExcludedApp(idx) {
+      state.excludedApps[idx].enabled = !state.excludedApps[idx].enabled;
+      renderExcludedApps();
+      persistAndSync('excludedAppsChanged');
+    }
+
+    function deleteExcludedApp(idx) {
+      state.excludedApps.splice(idx, 1);
+      renderExcludedApps();
+      persistAndSync('excludedAppsChanged');
+    }
+
+    function resolveConflictKillOther() {
+      document.getElementById('conflictBanner').classList.add('hidden');
+      postToNative('killConflictingIme');
+      showToast('Đã yêu cầu tắt bộ gõ xung đột');
+    }
+
+    function dismissConflictBanner() {
+      document.getElementById('conflictBanner').classList.add('hidden');
+    }
+
+    function resetAllSettings() {
+      state = getDefaultState();
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      applyAllStateToUI();
+      postToNative('settingsReset', state);
+      showToast('Đã khôi phục cấu hình mặc định');
+    }
+
+    /* =========================================================================
+       8. KHỞI TẠO TOÀN BỘ GIAO DIỆN
+       ========================================================================= */
+    function applyAllStateToUI() {
+      applyThemeUI();
+      applyBrandColor(state.brandHex, true);
+      setUiLanguage(state.uiLang || 'vi', true);
+      toggleCompactMode(true);
+      switchTab(state.activeTab || 'basic');
+      setInputMethod(state.inputMethod, true);
+
+      document.getElementById('chkStartWin').checked = state.options.startWithWin;
+      document.getElementById('chkModernTone').checked = state.options.modernTone;
+      document.getElementById('chkKeepUrl').checked = state.keepUrlMention;
+      document.getElementById('chkSyncTrayFunny').checked = state.syncTrayFunny;
+      document.getElementById('chkHighlightTranslate').checked = state.highlightTranslateEnabled;
+      document.getElementById('chkMacroEnabled').checked = state.macroEnabled;
+      document.getElementById('chkExcludeEnabled').checked = state.excludeEnabled;
+
+      const uiModeEl = document.querySelector(`input[name="translateUiMode"][value="${state.translateUiMode}"]`);
+      if (uiModeEl) uiModeEl.checked = true;
+      const engEl = document.querySelector(`input[name="translateEngine"][value="${state.translateEngine}"]`);
+      if (engEl) engEl.checked = true;
+      const hlEl = document.querySelector(`input[name="highlightMode"][value="${state.highlightMode}"]`);
+      if (hlEl) hlEl.checked = true;
+
+      setTranslateUiMode(state.translateUiMode, true);
+      setTranslateEngine(state.translateEngine, true);
+      setHighlightTranslate(state.highlightTranslateEnabled, true);
+      setMacroEnabled(state.macroEnabled, true);
+      setExcludeEnabled(state.excludeEnabled, true);
+
+      syncLanguageLabels();
+      updateFunnyPreview();
+      renderMacros();
+      renderExcludedApps();
+      syncIndicators();
+    }
+
+    document.addEventListener('mousedown', (e) => {
+      const portal = document.getElementById('langDropdownPortal');
+      if (!portal.contains(e.target) && !e.target.closest('.lang-trigger')) {
+        closeLangDropdown();
+      }
+      const uiLangWrap = document.getElementById('uiLangWrap');
+      if (uiLangWrap && !uiLangWrap.contains(e.target)) {
+        closeUiLangMenu();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      applyAllStateToUI();
+
+      // Kéo thả cửa sổ borderless Windows 11 khi bấm giữ thanh tiêu đề
+      const titleBar = document.getElementById('windowTitleBar');
+      if (titleBar) {
+        titleBar.addEventListener('mousedown', (e) => {
+          if (e.button === 0 && !e.target.closest('button')) {
+            postToNative('windowDrag', {});
+          }
+        });
+      }
+
+      postToNative('uiReady', { version: '2.9.45' });
+    });
+  </script>
+</body>
+</html>

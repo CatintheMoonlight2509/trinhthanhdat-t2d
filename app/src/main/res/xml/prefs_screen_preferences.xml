@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2014 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<!-- TASK 2: Chỉ giữ lại Rung khi ấn phím + Âm thanh khi ấn phím.
+     Đã xóa: popup_on, number_row, language_switch_key, emoji_key,
+     voice_input_key, clipboard_key, clipboard_history. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:latin="http://schemas.android.com/apk/res-auto"
+      android:title="@string/settings_screen_preferences">
+
+    <PreferenceCategory android:title="@string/settings_category_input">
+
+        <CheckBoxPreference
+            android:key="popup_on"
+            android:title="@string/popup_on_keypress"
+            android:defaultValue="true"
+            android:persistent="true" />
+
+        <CheckBoxPreference
+            android:key="vibrate_on"
+            android:title="@string/vibrate_on_keypress"
+            android:defaultValue="@bool/config_default_vibration_enabled"
+            android:persistent="true" />
+
+        <CheckBoxPreference
+            android:key="prefs_long_press_keyboard_to_change_lang"
+            android:title="@string/prefs_long_press_keyboard_to_change_lang"
+            android:summary="@string/prefs_long_press_keyboard_to_change_lang_summary"
+            android:defaultValue="true"
+            android:persistent="true" />
+
+        <org.dslul.openboard.inputmethod.latin.settings.SeekBarDialogPreference
+            android:key="pref_vibration_duration_settings"
+            android:title="@string/prefs_keypress_vibration_duration_settings"
+            latin:maxValue="@integer/config_max_vibration_duration" />
+
+        <CheckBoxPreference
+            android:key="sound_on"
+            android:title="@string/sound_on_keypress"
+            android:defaultValue="@bool/config_default_sound_enabled"
+            android:persistent="true" />
+
+        <org.dslul.openboard.inputmethod.latin.settings.SeekBarDialogPreference
+            android:key="pref_keypress_sound_volume"
+            android:title="@string/prefs_keypress_sound_volume_settings"
+            latin:maxValue="100" /> <!-- percent -->
+
+    </PreferenceCategory>
+
+    <!-- CMkey: Tuỳ chọn bộ gõ Tiếng Việt (Telex) -->
+    <PreferenceCategory android:title="@string/pref_telex_category_title">
+
+        <ListPreference
+            android:key="pref_telex_tone_position"
+            android:title="@string/pref_telex_tone_position_title"
+            android:summary="%s"
+            android:entries="@array/pref_telex_tone_position_entries"
+            android:entryValues="@array/pref_telex_tone_position_values"
+            android:defaultValue="classic"
+            android:persistent="true" />
+
+    </PreferenceCategory>
+
+    <Preference
+        android:key="pref_disclaimer"
+        android:layout="@layout/layout_disclaimer"
+        android:selectable="false" />
+
+</PreferenceScreen>

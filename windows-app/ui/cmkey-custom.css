@@ -1,0 +1,243 @@
+/* =========================================================================
+       BIẾN MÀU CHỦ ĐẠO ĐỘNG (MẶC ĐỊNH TÍM CMKEY #7C3AED, ĐỔI ĐƯỢC MỌI MÀU)
+       ========================================================================= */
+    :root {
+      --accent: #7C3AED;
+      --accent-hover: #6D28D9;
+      --accent-soft-alpha: rgba(124, 58, 237, 0.11);
+      --accent-border-alpha: rgba(124, 58, 237, 0.36);
+      --accent-glow: rgba(124, 58, 237, 0.34);
+      --accent-bg-tint: rgba(124, 58, 237, 0.22);
+      --accent-dark: #A78BFA;
+      --accent-dark-hover: #C4B5FD;
+      --accent-dark-soft: rgba(167, 139, 250, 0.17);
+      --accent-dark-border: rgba(167, 139, 250, 0.44);
+      --accent-ui: var(--accent);
+      --accent-ui-hover: var(--accent-hover);
+      --accent-ui-soft: var(--accent-soft-alpha);
+      --accent-ui-border: var(--accent-border-alpha);
+      --accent-ui-contrast: #FFFFFF;
+    }
+
+    .dark {
+      --accent-ui: var(--accent-dark);
+      --accent-ui-hover: var(--accent-dark-hover);
+      --accent-ui-soft: var(--accent-dark-soft);
+      --accent-ui-border: var(--accent-dark-border);
+      --accent-ui-contrast: #0F172A;
+    }
+
+    .accent-bg { background-color: var(--accent-ui); color: var(--accent-ui-contrast); }
+    .accent-bg:hover { background-color: var(--accent-ui-hover); }
+    .accent-solid { background-color: var(--accent); color: #ffffff; }
+    .accent-text { color: var(--accent-ui); }
+    .accent-soft-bg { background-color: var(--accent-ui-soft); }
+    .accent-border { border-color: var(--accent-ui-border); }
+    .accent-border-strong { border-color: var(--accent-ui); }
+
+    /* =========================================================================
+       WINDOWS 11 BLOOM WALLPAPER TỰ ĐỒNG BỘ SẮC ĐỘ NHẸ THEO MÀU CHỦ ĐẠO
+       ========================================================================= */
+    .win11-desktop {
+      background-color: #eef2f9;
+      background-image:
+        radial-gradient(ellipse 68% 56% at 48% 44%, var(--accent-glow) 0%, transparent 66%),
+        radial-gradient(ellipse 54% 48% at 20% 24%, var(--accent-bg-tint) 0%, transparent 62%),
+        radial-gradient(ellipse 56% 52% at 80% 74%, var(--accent-soft-alpha) 0%, transparent 62%),
+        linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #e2e8f0 100%);
+      transition: background 0.35s ease;
+    }
+
+    .dark .win11-desktop {
+      background-color: #0b0e17;
+      background-image:
+        radial-gradient(ellipse 64% 54% at 50% 46%, var(--accent-bg-tint) 0%, transparent 66%),
+        radial-gradient(ellipse 50% 45% at 22% 28%, var(--accent-soft-alpha) 0%, transparent 62%),
+        radial-gradient(ellipse 54% 50% at 78% 74%, var(--accent-bg-tint) 0%, transparent 60%),
+        linear-gradient(145deg, #070912 0%, #111626 52%, #0a0d18 100%);
+    }
+
+    .win-mica {
+      background-color: rgba(248, 249, 253, 0.89);
+      backdrop-filter: blur(36px) saturate(150%);
+      -webkit-backdrop-filter: blur(36px) saturate(150%);
+    }
+    .dark .win-mica {
+      background-color: rgba(27, 29, 39, 0.91);
+    }
+
+    .win-acrylic {
+      background-color: rgba(252, 252, 255, 0.95);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+    }
+    .dark .win-acrylic {
+      background-color: rgba(34, 37, 50, 0.96);
+    }
+
+    .win-taskbar {
+      background-color: rgba(248, 250, 254, 0.82);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+    }
+    .dark .win-taskbar {
+      background-color: rgba(19, 21, 31, 0.85);
+    }
+
+    .win-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .win-scroll::-webkit-scrollbar-track { background: transparent; }
+    .win-scroll::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.28);
+      border-radius: 999px;
+    }
+    .win-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.5);
+    }
+
+    /* =========================================================================
+       FLUENT SWITCH, CHECKBOX, RADIO
+       ========================================================================= */
+    .fluent-switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .fluent-switch input { opacity: 0; width: 0; height: 0; }
+    .fluent-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.40);
+      background-color: rgba(255, 255, 255, 0.65);
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .dark .fluent-slider {
+      border-color: rgba(255, 255, 255, 0.42);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    .fluent-slider::before {
+      position: absolute;
+      content: "";
+      height: 12px;
+      width: 12px;
+      left: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background-color: #525866;
+      transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.18s ease, width 0.12s ease;
+    }
+    .dark .fluent-slider::before { background-color: #d1d5db; }
+    .fluent-switch:hover .fluent-slider::before { width: 13.5px; }
+    .fluent-switch input:checked + .fluent-slider {
+      background-color: var(--accent-ui);
+      border-color: var(--accent-ui);
+    }
+    .fluent-switch input:checked + .fluent-slider::before {
+      transform: translate(18px, -50%);
+      background-color: var(--accent-ui-contrast);
+    }
+
+    .fluent-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      border: 1px solid rgba(15, 23, 42, 0.42);
+      background-color: rgba(255, 255, 255, 0.82);
+      display: inline-grid;
+      place-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .dark .fluent-checkbox {
+      border-color: rgba(255, 255, 255, 0.42);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    .fluent-checkbox:hover { border-color: var(--accent-ui); }
+    .fluent-checkbox:checked {
+      background-color: var(--accent-ui);
+      border-color: var(--accent-ui);
+    }
+    .fluent-checkbox:checked::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 1.8px solid var(--accent-ui-contrast);
+      border-bottom: 1.8px solid var(--accent-ui-contrast);
+      transform: rotate(-45deg) translate(0.5px, -1px);
+    }
+
+    input[type="radio"].fluent-radio {
+      accent-color: var(--accent-ui);
+    }
+
+    .accent-input:focus {
+      outline: none;
+      border-color: var(--accent-ui);
+      box-shadow: 0 0 0 2.5px var(--accent-ui-soft);
+    }
+
+    /* =========================================================================
+       HIỆU ỨNG CỬA SỔ & ANIMATION
+       ========================================================================= */
+    .window-shell {
+      transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  max-width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.2s ease;
+    }
+    .window-shell.is-dragging {
+      transition: none !important;
+      user-select: none;
+    }
+    .window-hidden {
+      opacity: 0 !important;
+      transform: scale(0.94) translateY(24px) !important;
+      pointer-events: none !important;
+    }
+
+    @keyframes violetPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(192, 132, 252, 0.85), 0 0 8px rgba(168, 85, 247, 0.95);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 3.5px rgba(192, 132, 252, 0.18), 0 0 14px rgba(192, 132, 252, 1);
+        transform: scale(1.1);
+      }
+    }
+    .funny-dot-glow {
+      animation: violetPulse 1.9s infinite ease-in-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes recordingPulse {
+      0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+      50% { box-shadow: 0 0 0 4px var(--accent-ui-soft); }
+    }
+    .hotkey-recording {
+      animation: recordingPulse 1.15s infinite ease-in-out;
+    }
+
+    .tab-active-underline::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      border-radius: 999px;
+      background-color: var(--accent-ui);
+    }

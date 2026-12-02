@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paywall Premium: nền tím bo góc, chữ trắng. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/premium_gate_bg"
+    android:padding="22dp">
+
+    <TextView
+        android:id="@+id/premium_gate_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:lineSpacingMultiplier="1.25"
+        android:gravity="center" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="18dp">
+
+        <Button
+            android:id="@+id/premium_gate_ad"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/premium_gate_btn"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:padding="10dp" />
+
+        <Button
+            android:id="@+id/premium_gate_buy"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/premium_gate_btn"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:padding="10dp" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/premium_gate_cancel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="14dp"
+        android:background="@android:color/transparent"
+        android:textColor="#BFFFFFFF"
+        android:textSize="13sp" />
+</LinearLayout>

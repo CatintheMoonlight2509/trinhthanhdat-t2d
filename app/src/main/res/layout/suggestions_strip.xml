@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+**
+** Copyright 2011, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Row 2: Custom Toolbar layout (Settings, Translate, Clipboard, Combat Mode) -->
+    <LinearLayout
+        android:id="@+id/custom_toolbar_strip"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp">
+
+        <ImageButton
+            android:id="@+id/action_settings"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_settings" />
+
+        <!-- Icon Dịch: luôn bấm được kể cả khi hết 3 ngày trial. Badge 🔒 ở góc
+             dưới-phải chỉ báo "cần mở khoá" — KHÔNG ẩn icon, KHÔNG chặn click. -->
+        <FrameLayout
+            android:id="@+id/action_translate_container"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:visibility="visible">
+
+            <ImageButton
+                android:id="@+id/action_translate"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_translate" />
+
+            <TextView
+                android:id="@+id/action_translate_lock"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="2dp"
+                android:gravity="center"
+                android:text="&#x1F512;"
+                android:textSize="9sp"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <ImageButton
+            android:id="@+id/action_clipboard"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_clipboard" />
+
+        <!-- FIX 2: Emoji button — slot 4 — trước Mic để dễ truy cập hơn -->
+        <TextView
+            android:id="@+id/action_emoji"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:text="&#x1F60A;&#xFE0E;"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <ImageButton
+            android:id="@+id/action_voice_input"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_mic" />
+
+        <!-- Icon FunnyMode: cùng quy tắc với icon Dịch — luôn hiện, badge 🔒 khi
+             hết trial, bấm vào thì hiện yêu cầu mở khoá thay vì bỏ qua im lặng. -->
+        <FrameLayout
+            android:id="@+id/action_combat_mode_container"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:visibility="visible">
+
+            <TextView
+                android:id="@+id/action_combat_mode"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:text="&#x2694;&#xFE0E;"
+                android:textSize="18sp"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/action_combat_mode_lock"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="2dp"
+                android:gravity="center"
+                android:text="&#x1F512;"
+                android:textSize="9sp"
+                android:visibility="gone" />
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <!-- Popup thanh toán/mở khoá không còn nằm trong layout bàn phím: bấm icon
+         Premium khi hết hạn sẽ mở PremiumUnlockActivity dạng hộp thoại nổi giữa
+         màn hình (xem premium_paywall_dialog.xml). -->
+
+    <!-- Row 3: Multi-line translation input — VISIBLE only when translate mode
+         is active. Sits above the translate toolbar so the user can edit/read
+         long source text without horizontal scrolling. -->
+
+    <FrameLayout
+        android:id="@+id/translation_input_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="4dp"
+        android:visibility="gone">
+
+        <org.dslul.openboard.inputmethod.latin.suggestions.TranslationInputEditText
+            android:id="@+id/tv_translation_input"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/config_translation_input_height"
+            android:gravity="top|start"
+            android:hint="Dịch sang..."
+            android:textColor="#FFFFFF"
+            android:textColorHint="#B8AEF8"
+            android:textSize="15sp"
+            android:lineSpacingMultiplier="1.25"
+            android:paddingHorizontal="12dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:background="@drawable/translation_input_bg"
+            android:textCursorDrawable="@drawable/translation_cursor"
+            android:cursorVisible="true"
+            android:imeOptions="actionDone|flagNoExtractUi"
+            android:inputType="textCapSentences|textNoSuggestions|textMultiLine"
+            android:scrollbars="vertical"
+            android:scrollbarStyle="insideOverlay"
+            android:focusable="true"
+            android:focusableInTouchMode="true" />
+
+    </FrameLayout>
+
+    <!-- Row 4: Translation toolbar — rút gọn kiểu Gboard:
+         [Back] [Source] [⇄] [Target]  <spacer>  [Mic]
+         Source/Target tap → mở bảng chọn ngôn ngữ tương ứng (nhóm "thường dùng"
+         gồm tối đa 5 mục đánh dấu sao + danh sách đầy đủ bên dưới). -->
+    <LinearLayout
+        android:id="@+id/translation_toolbar_layout"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:visibility="gone">
+
+        <ImageButton
+            android:id="@+id/btn_close_translate"
+            android:layout_width="40dp"
+            android:layout_height="match_parent"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_close" />
+
+        <!-- Spacer trái — đẩy cụm Source⇄Target ra giữa. -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <!-- Nguồn: khung nhỏ nền tím bo góc, chữ trắng (tap → bảng chọn).
+             Kích thước cố định — tên ngôn ngữ căn giữa trong khung. -->
+        <TextView
+            android:id="@+id/btn_source_lang"
+            android:layout_width="112dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="7dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="Tiếng Việt"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/chip_lang_bg" />
+
+        <!-- Swap source ↔ target. Margin 8dp mỗi bên = 2× margin chip (4dp) —
+             khoảng chạm giữa 3 nút thoáng hơn mà không đổi kích thước chip. -->
+        <TextView
+            android:id="@+id/btn_swap_lang"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="8dp"
+            android:paddingHorizontal="4dp"
+            android:gravity="center"
+            android:text="⇄"
+            android:textColor="#8470FF"
+            android:textSize="17sp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackgroundBorderless" />
+
+        <!-- Đích: khung nhỏ nền tím bo góc, chữ trắng (tap → bảng chọn).
+             Kích thước cố định — tên ngôn ngữ căn giữa trong khung. -->
+        <TextView
+            android:id="@+id/btn_target_lang"
+            android:layout_width="112dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="7dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="Tiếng Anh"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/chip_lang_bg" />
+
+        <!-- Spacer phải — cân bằng → cụm giữa + Mic mép phải. -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <!-- Mic button for voice input directly into the translation field -->
+        <ImageButton
+            android:id="@+id/btn_translation_mic"
+            android:layout_width="36dp"
+            android:layout_height="match_parent"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_mic"
+            android:contentDescription="Voice input for translation" />
+
+    </LinearLayout>
+
+</LinearLayout>

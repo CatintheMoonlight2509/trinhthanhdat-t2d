@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="screen_premium"
+    android:title="@string/settings_premium">
+
+    <Preference
+        android:key="pref_premium_custom_chars"
+        android:title="@string/premium_custom_chars"
+        android:summary="@string/premium_custom_chars_summary" />
+    <SwitchPreference
+        android:key="pref_enable_translation"
+        android:title="@string/premium_translation"
+        android:defaultValue="true"
+        android:persistent="true" />
+    <SwitchPreference
+        android:key="pref_enable_funny_mode"
+        android:title="@string/premium_funny_mode"
+        android:defaultValue="true"
+        android:persistent="true" />
+</PreferenceScreen>

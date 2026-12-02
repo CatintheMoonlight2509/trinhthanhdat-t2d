@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="settings_theme_family_entries">
+        <item>Material</item>
+        <item>@string/settings_theme_family_holo</item>
+    </string-array>
+    <string-array name="settings_theme_family_values">
+        <item>Material</item>
+        <item>Holo (Legacy)</item>
+    </string-array>
+    <string-array name="settings_theme_variant_material_entries">
+        <item>@string/settings_theme_variant_light</item>
+        <item>@string/settings_theme_variant_dark</item>
+    </string-array>
+    <string-array name="settings_theme_variant_material_values">
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+    <string-array name="settings_theme_variant_holo_entries">
+        <item>@string/settings_theme_variant_white</item>
+        <item>@string/settings_theme_variant_blue</item>
+    </string-array>
+    <string-array name="settings_theme_variant_holo_values">
+        <item>White</item>
+        <item>Blue</item>
+    </string-array>
+</resources>

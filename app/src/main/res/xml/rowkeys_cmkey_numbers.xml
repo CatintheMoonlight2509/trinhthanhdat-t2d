@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    CMkey number row: 1 2 3 4 5 6 7 8 9 0
+    Uses direct latin:keySpec with explicit code to emit the digit.
+    Ghost filter is applied at LatinIME level when Combat Mode is active.
+-->
+<merge
+    xmlns:latin="http://schemas.android.com/apk/res-auto"
+>
+    <Key latin:keySpec="1" latin:moreKeys="¹" />
+    <Key latin:keySpec="2" latin:moreKeys="²" />
+    <Key latin:keySpec="3" latin:moreKeys="³" />
+    <Key latin:keySpec="4" latin:moreKeys="⁴" />
+    <Key latin:keySpec="5" latin:moreKeys="⁵" />
+    <Key latin:keySpec="6" latin:moreKeys="⁶" />
+    <Key latin:keySpec="7" latin:moreKeys="⁷" />
+    <Key latin:keySpec="8" latin:moreKeys="⁸" />
+    <Key latin:keySpec="9" latin:moreKeys="⁹" />
+    <Key latin:keySpec="0" latin:moreKeys="⁰" />
+</merge>

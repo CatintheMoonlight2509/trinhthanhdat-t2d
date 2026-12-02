@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Một dòng chữ cái trong danh sách cá nhân hóa -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="?android:attr/selectableItemBackground"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <!-- Chữ gốc -->
+    <TextView
+        android:id="@+id/char_base"
+        android:layout_width="34dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="20sp"
+        android:textColor="#808080" />
+
+    <!-- Mũi tên -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="→"
+        android:textSize="14sp"
+        android:textColor="#606060" />
+
+    <!-- Biến thể đang dùng -->
+    <TextView
+        android:id="@+id/char_main"
+        android:layout_width="44dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="@color/white" />
+
+    <!-- Xem trước các biến thể khác -->
+    <TextView
+        android:id="@+id/char_preview"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="6dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textSize="14sp"
+        android:textColor="#707070" />
+
+    <ImageButton
+        android:id="@+id/btn_edit"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:padding="9dp"
+        android:src="@drawable/ic_settings_about"
+        android:background="?android:attr/selectableItemBackground"
+        android:contentDescription="Chỉnh sửa" />
+
+</LinearLayout>

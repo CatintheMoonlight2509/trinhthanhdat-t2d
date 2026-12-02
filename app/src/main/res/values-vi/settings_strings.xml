@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_language_header">Ngôn ngữ / Language</string>
+    <string name="prefs_show_voice_input_key">Hiển thị phím Nhập liệu giọng nói</string>
+    <string name="prefs_show_suggestion_strip">Hiển thị thanh Gợi ý từ</string>
+    <string name="prefs_show_suggestion_strip_summary">Dòng gợi ý tự động hoàn thành phía trên bàn phím</string>
+    <string name="settings_theme_family_holo">Holo (Cũ)</string>
+    <string name="settings_theme_variant_light">Sáng</string>
+    <string name="settings_theme_variant_dark">Tối</string>
+    <string name="settings_theme_variant_auto">Tự động</string>
+    <string name="settings_theme_variant_white">Trắng</string>
+    <string name="settings_theme_variant_blue">Xanh dương</string>
+</resources>

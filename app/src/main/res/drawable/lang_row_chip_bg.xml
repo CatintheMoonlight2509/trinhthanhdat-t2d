@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bọc MỘT ngôn ngữ trong bảng chọn — dải phẳng, KHÔNG bo góc.
+     Màu gốc TRÙNG nền popup (#8470FF) nên các dòng nhìn như một khối liền.
+     Khi tap → nháy sáng (#CFC6FF) một chút để user nhận biết đã chọn. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#CFC6FF" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#8470FF" />
+        </shape>
+    </item>
+</selector>

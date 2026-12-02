@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Premium paywall palette, dark mode. Same keys as values/colors.xml. -->
+<resources>
+    <color name="paywall_surface">#221C33</color>
+    <color name="paywall_title">#F4F1FF</color>
+    <color name="paywall_text_secondary">#B8AFD4</color>
+    <color name="paywall_accent">#8B74FF</color>
+    <color name="paywall_accent_pressed">#7A62F2</color>
+    <color name="paywall_accent_disabled">#4A3F73</color>
+    <color name="paywall_accent_muted">#2E2645</color>
+    <color name="paywall_btn_primary_text">#FFFFFF</color>
+    <color name="paywall_btn_secondary_text">#C9BCFF</color>
+    <color name="paywall_progress">#C9BCFF</color>
+    <color name="paywall_divider">#33FFFFFF</color>
+    <color name="paywall_link">#C9BCFF</color>
+
+    <!-- Native Android IME paywall surfaces and outlined controls. -->
+    <color name="cmkey_paywall_card_bg">#222533</color>
+    <color name="cmkey_paywall_card_stroke">#24FFFFFF</color>
+    <color name="cmkey_paywall_btn_outline">#A78BFA</color>
+    <color name="cmkey_paywall_btn_outline_pressed_bg">#332E1A4D</color>
+</resources>

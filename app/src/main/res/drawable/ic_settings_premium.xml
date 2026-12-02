@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Premium star icon reusing the Android system star, wrapped in the same inset
+  as the other settings icons (settings_screen_icon_inset) for consistent size.
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="@dimen/settings_screen_icon_inset">
+    <bitmap android:src="@android:drawable/btn_star_big_on"
+        android:tint="?android:colorForeground"/>
+</inset>

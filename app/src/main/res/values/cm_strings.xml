@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2015 The CyanogenMod Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+ -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- This string is displayed in the description for a keyboard type. It refers specifically to
+the Latin alphabet, as opposed to Cyrillic, Arabic, Hebrew or other scripts.
+When the device is configured to use a language using a script other than the Latin alphabet, the
+user still needs a keyboard that can input Latin characters for passwords or login names for
+example, and a way to switch to this Latin alphabet keyboard. This string is the description for
+this keyboard, so users of other scripts should understand when they read this that it represents a
+keyboard that is meant for them to be able to enter Latin characters as opposed to the script they
+are used to. This keyboard does not provide a dictionary, and it is not tied to any specific
+language among those that use the Latin alphabet. This keyboard is laid out in the Bépo
+disposition rather than other common dispositions for Latin languages. [CHAR LIMIT=25] -->
+    <string name="subtype_no_language_bepo">Alphabet (Bépo)</string>
+    <string name="subtype_hu_ZZ">Hungarian (QWERTY)</string>
+    <string name="settings_about_text">CMkey is a customized product based on OpenBoard.\nNew features designed by the T2D Team.\nThere may be certain shortcomings that don\'t yet meet everyone\'s needs.\nWe hope for your understanding and support.</string>
+    <string name="pref_how_to_use_title">How to Use</string>
+    <string name="pref_disable_spellcheck_title">Note: Turn off spell check</string>
+    <string name="pref_disable_spellcheck_summary">If red underlines make your eyes itch, and you want to avoid Android spell-check pop-ups, open your device Settings, find \"Spell check\", and turn it off.</string>
+    <string name="how_to_use_content">1. Funny Mode: Character transformation.\nTap the 2-swords Icon to toggle on/off (the icon turns red when active).\n\n2. Translate: English-Vietnamese bilingual (multi-engine for the smoothest result).\nTap once to open the translate bar. Tap the style chip to switch Natural / Formal.\n\n3. Speech to text: Stable integration with Translate.\nPress and hold the Mic icon to speak (at a moderate pace) and release to show results.\n\n4. Euro-character: Special characters of some other Latin language groups.\nLong-press the Comma (,) to open.\n\n***For the best translation results, remember to use sentence-ending punctuation like periods, question marks, or exclamation points...</string>
+    <!-- CMkey: bộ gõ Telex — vị trí dấu thanh mặc định -->
+    <string name="quick_typing_title">Ngôn ngữ đầu vào</string>
+    <string name="quick_typing_telex">🇻🇳 Tiếng Việt</string>
+    <string name="quick_typing_vni">🇻🇳 Tiếng Việt (VNI)</string>
+    <string name="quick_typing_english">🇬🇧 English</string>
+    <string name="quick_typing_enabled_telex">Đã bật Tiếng Việt (Telex)</string>
+    <string name="quick_typing_enabled_vni">Đã bật Tiếng Việt (VNI)</string>
+    <string name="quick_typing_enabled_english">Đã chuyển sang English</string>
+    <string name="pref_telex_category_title">Vietnamese (Telex)</string>
+    <string name="pref_telex_tone_position_title">Default tone position</string>
+    <string-array name="pref_telex_tone_position_entries">
+        <item>Modern (hóa)</item>
+        <item>Classic (hoá)</item>
+    </string-array>
+    <string-array name="pref_telex_tone_position_values">
+        <item>modern</item>
+        <item>classic</item>
+    </string-array>
+
+    <!-- Translation style chips + style picker + enable dialog -->
+    <string name="translate_style_menu_title">Chọn phong cách dịch</string>
+    <string name="translate_style_natural">Tự nhiên</string>
+    <string name="translate_style_formal">Lịch sự</string>
+    <string name="translate_target_menu_title">Dịch sang ngôn ngữ</string>
+    <string name="detected_source_toast">Đã nhận diện nguồn: %1$s</string>
+    <string name="detect_source_row">Phát hiện ngôn ngữ</string>
+    <string name="translate_download_title">Dịch thuật Anh/Việt</string>
+    <string name="translate_download_offline_prompt">Tính năng dịch (online) đã được bật.\n\nTải gói Google ML Kit (~55MB) để dịch ngay cả khi không có mạng? Có mạng vẫn dùng đầy đủ các engine dịch.</string>
+    <!-- pref_translate_engine_* (title/summary/entries/values) đã bỏ cùng ListPreference:
+         chế độ xoay-vòng đa-engine là mặc định cố định, không còn là lựa chọn người dùng. -->
+</resources>

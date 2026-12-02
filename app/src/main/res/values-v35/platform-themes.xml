@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 15 (API 35) forces edge-to-edge for targetSdk >= 35.
+         Opt out so system bars don't overlap app content. -->
+    <style name="platformActivityTheme" parent="@android:style/Theme.Material">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+        <item name="android:windowBackground">@color/cmkey_settings_canvas</item>
+        <item name="android:colorBackground">@color/cmkey_settings_canvas</item>
+        <item name="android:textColorPrimary">@color/cmkey_settings_text_primary</item>
+        <item name="android:textColorSecondary">@color/cmkey_settings_text_secondary</item>
+        <item name="android:colorPrimary">@color/cmkey_settings_primary</item>
+        <item name="android:colorAccent">@color/cmkey_settings_accent</item>
+        <item name="android:colorControlActivated">@color/cmkey_settings_control_activated</item>
+        <item name="android:switchStyle">@style/CmkeySettingsSwitch</item>
+    </style>
+    <style name="platformDialogTheme" parent="@android:style/Theme.Material.Dialog">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+        <item name="android:colorPrimary">@color/cmkey_settings_primary</item>
+        <item name="android:colorAccent">@color/cmkey_settings_accent</item>
+        <item name="android:colorControlActivated">@color/cmkey_settings_control_activated</item>
+        <item name="android:switchStyle">@style/CmkeySettingsSwitch</item>
+    </style>
+</resources>

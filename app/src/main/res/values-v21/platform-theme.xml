@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+**
+** Copyright 2014, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <style name="platformActivityTheme" parent="@android:style/Theme.DeviceDefault.Light">
+        <item name="android:windowBackground">@color/cmkey_settings_canvas</item>
+        <item name="android:colorBackground">@color/cmkey_settings_canvas</item>
+        <item name="android:textColorPrimary">@color/cmkey_settings_text_primary</item>
+        <item name="android:textColorSecondary">@color/cmkey_settings_text_secondary</item>
+        <item name="android:colorPrimary">@color/cmkey_settings_primary</item>
+        <item name="android:colorAccent">@color/cmkey_settings_accent</item>
+        <item name="android:colorControlActivated">@color/cmkey_settings_control_activated</item>
+        <item name="android:switchStyle">@style/CmkeySettingsSwitch</item>
+        <item name="android:listSeparatorTextViewStyle">@style/SeparatorTextViolet</item>
+    </style>
+    <style name="platformDialogTheme" parent="@android:style/Theme.DeviceDefault.Light.Dialog">
+        <item name="android:colorPrimary">@color/cmkey_settings_primary</item>
+        <item name="android:colorAccent">@color/cmkey_settings_accent</item>
+        <item name="android:colorControlActivated">@color/cmkey_settings_control_activated</item>
+        <item name="android:switchStyle">@style/CmkeySettingsSwitch</item>
+    </style>
+    <style name="SeparatorTextViolet" parent="@android:style/Widget.DeviceDefault.Light.TextView">
+        <item name="android:textColor">@color/cmkey_settings_category</item>
+    </style>
+</resources>

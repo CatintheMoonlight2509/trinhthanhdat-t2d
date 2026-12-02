@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="screen_language"
+    android:title="@string/settings_language_header">
+
+    <SwitchPreference
+        android:key="pref_lang_vi"
+        android:title="Tiếng Việt"
+        android:persistent="false"
+        android:defaultValue="false" />
+    <SwitchPreference
+        android:key="pref_lang_en"
+        android:title="English"
+        android:persistent="false"
+        android:defaultValue="false" />
+</PreferenceScreen>

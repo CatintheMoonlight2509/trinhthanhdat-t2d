@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMKey Combat Mode</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 300px;
+      min-height: 200px;
+      background: #0d0d0f;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #e8e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px 20px;
+      gap: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Neon grid bg ── */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(99,0,255,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,0,255,.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .logo-ring {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6300ff, #00cfff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(99,0,255,.6), 0 0 36px rgba(0,207,255,.25);
+      font-size: 22px;
+      animation: pulse-ring 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 18px rgba(99,0,255,.6), 0 0 36px rgba(0,207,255,.2); }
+      50%       { box-shadow: 0 0 28px rgba(99,0,255,.9), 0 0 54px rgba(0,207,255,.4); }
+    }
+
+    h1 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #a855f7, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Status badge ── */
+    #status-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: all .3s ease;
+    }
+    #status-badge.off {
+      background: rgba(255,255,255,.06);
+      color: #666;
+      border: 1px solid #333;
+    }
+    #status-badge.on {
+      background: rgba(99,0,255,.2);
+      color: #a855f7;
+      border: 1px solid rgba(99,0,255,.5);
+      text-shadow: 0 0 8px rgba(168,85,247,.8);
+    }
+
+    /* ── Toggle switch ── */
+    .toggle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .toggle-label {
+      font-size: 11px;
+      color: #555;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* pill switch */
+    .switch {
+      position: relative;
+      width: 80px;
+      height: 40px;
+      cursor: pointer;
+    }
+    .switch input { display: none; }
+
+    .track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #1a1a1f;
+      border: 1.5px solid #2a2a33;
+      transition: background .35s, border-color .35s, box-shadow .35s;
+    }
+
+    .knob {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #3a3a45;
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), background .35s, box-shadow .35s;
+    }
+
+    /* ON state */
+    .switch input:checked ~ .track {
+      background: linear-gradient(135deg, #6300ff 0%, #00cfff 100%);
+      border-color: transparent;
+      box-shadow: 0 0 16px rgba(99,0,255,.6), 0 0 32px rgba(0,207,255,.3);
+    }
+    .switch input:checked ~ .knob {
+      transform: translateX(40px);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.5);
+    }
+
+    /* hover glow */
+    .switch:hover .track {
+      border-color: #444;
+    }
+    .switch input:checked:hover ~ .track {
+      filter: brightness(1.1);
+    }
+
+    /* ── Sample display ── */
+    .sample-box {
+      width: 100%;
+      background: rgba(255,255,255,.03);
+      border: 1px solid #1e1e28;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sample-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+    .sample-label { color: #444; }
+    .sample-plain { color: #666; font-family: monospace; }
+    .sample-combat {
+      color: #a855f7;
+      font-family: monospace;
+      text-shadow: 0 0 6px rgba(168,85,247,.5);
+      transition: opacity .3s;
+    }
+    .sample-combat.dim { opacity: .25; }
+
+    /* ── Footer ── */
+    .footer {
+      font-size: 10px;
+      color: #333;
+      letter-spacing: .5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-ring">⚔️</div>
+    <h1>Combat Mode</h1>
+    <div id="status-badge" class="off">● OFFLINE</div>
+  </div>
+
+  <!-- Toggle -->
+  <div class="toggle-wrap">
+    <span class="toggle-label">Kích hoạt trên trang này</span>
+    <label class="switch" id="toggle-label" title="Bật / Tắt Combat Mode">
+      <input type="checkbox" id="toggle" />
+      <span class="track"></span>
+      <span class="knob"></span>
+    </label>
+  </div>
+
+  <!-- Sample preview -->
+  <div class="sample-box">
+    <div class="sample-row">
+      <span class="sample-label">Gốc</span>
+      <span class="sample-plain">cmkey combat</span>
+    </div>
+    <div class="sample-row">
+      <span class="sample-label">Combat</span>
+      <span class="sample-combat" id="sample-out">сʍкԑγ сѻʍხɑτ</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">CMKey · Cross-browser MV3</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

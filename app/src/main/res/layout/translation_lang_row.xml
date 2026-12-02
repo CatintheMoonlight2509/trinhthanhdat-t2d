@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Một dòng trong bảng chọn ngôn ngữ dịch — dải phẳng, KHÔNG bo góc,
+     màu gốc trùng nền popup (#8470FF) → các dòng nhìn như một khối liền.
+       [flag+nhãn]  <flex>  [⭐ toggle / X]
+     Tap → dải nháy sáng báo "đã chọn". -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lang_row_chip"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layout_marginVertical="2dp"
+    android:paddingVertical="11dp"
+    android:paddingHorizontal="14dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:background="@drawable/lang_row_chip_bg">
+
+    <TextView
+        android:id="@+id/tv_lang_label"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:textSize="15sp"
+        android:textColor="#FFFFFF" />
+
+    <TextView
+        android:id="@+id/tv_lang_star"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:minWidth="44dp"
+        android:paddingHorizontal="12dp"
+        android:gravity="center"
+        android:textSize="18sp"
+        android:clickable="true"
+        android:focusable="true" />
+</LinearLayout>

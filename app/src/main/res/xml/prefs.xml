@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:latin="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceScreen
+        android:fragment="org.dslul.openboard.inputmethod.latin.settings.LanguageSettingsFragment"
+        android:title="@string/settings_language_header"
+        android:key="pref_lang_header"
+        android:icon="@drawable/ic_settings_languages"
+        android:layout="@layout/preference_settings_main_item"
+        android:summary="English"
+        android:order="10" />
+
+    <PreferenceScreen
+        android:fragment="org.dslul.openboard.inputmethod.latin.settings.PreferencesSettingsFragment"
+        android:title="@string/settings_screen_preferences"
+        android:key="screen_preferences"
+        android:icon="@drawable/ic_settings_preferences"
+        android:layout="@layout/preference_settings_main_item"
+        android:order="30" />
+    <PreferenceScreen
+        android:fragment="org.dslul.openboard.inputmethod.latin.settings.AppearanceSettingsFragment"
+        android:title="@string/settings_screen_appearance"
+        android:key="screen_appearance"
+        android:icon="@drawable/ic_settings_appearance"
+        android:layout="@layout/preference_settings_main_item"
+        android:order="31" />
+
+    <PreferenceScreen
+        android:fragment="org.dslul.openboard.inputmethod.latin.settings.GestureSettingsFragment"
+        android:title="@string/settings_screen_gesture"
+        android:key="screen_gesture"
+        android:icon="@drawable/ic_settings_gesture"
+        android:layout="@layout/preference_settings_item"
+        android:order="22" />
+
+    <PreferenceScreen
+        android:fragment="org.dslul.openboard.inputmethod.latin.settings.PremiumSettingsFragment"
+        android:title="@string/settings_premium"
+        android:key="pref_premium_header"
+        android:icon="@drawable/ic_settings_premium"
+        android:layout="@layout/preference_settings_main_item"
+        android:order="20" />
+
+    <Preference
+        android:key="pref_about"
+        android:title="@string/about_title"
+        android:icon="@drawable/ic_settings_about"
+        android:layout="@layout/preference_settings_main_item"
+        android:order="40" />
+
+    <Preference
+        android:key="pref_disable_spellcheck"
+        android:title="@string/pref_disable_spellcheck_title"
+        android:summary="@string/pref_disable_spellcheck_summary"
+        android:icon="@drawable/ic_warning"
+        android:layout="@layout/preference_settings_main_item"
+        android:order="50" />
+
+    <Preference
+        android:key="pref_ylite_promo"
+        android:layout="@layout/settings_ylite_promo"
+        android:order="60" />
+</PreferenceScreen>

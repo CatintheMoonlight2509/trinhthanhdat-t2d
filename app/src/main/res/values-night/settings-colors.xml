@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="violet_primary">#A78BFA</color>
+    <color name="cmkey_settings_primary">#8B5CF6</color>
+    <color name="cmkey_settings_accent">#A78BFA</color>
+    <color name="cmkey_settings_control_activated">#A78BFA</color>
+    <color name="cmkey_settings_switch_thumb_checked">#A78BFA</color>
+    <color name="cmkey_settings_switch_thumb_unchecked">#D4D4D8</color>
+    <color name="cmkey_settings_switch_track_checked">#66A78BFA</color>
+    <color name="cmkey_settings_switch_track_unchecked">#4D9E9E9E</color>
+    <color name="cmkey_settings_category">#A78BFA</color>
+    <!-- CMkey Settings Material 3 Expressive surfaces. -->
+    <color name="cmkey_settings_canvas">#111318</color>
+    <color name="cmkey_settings_card">#1E202B</color>
+    <color name="cmkey_settings_back_button">#262936</color>
+    <color name="cmkey_settings_text_primary">#F1F5F9</color>
+    <color name="cmkey_settings_text_secondary">#9CA3AF</color>
+    <color name="cmkey_settings_icon">#C4C7D0</color>
+</resources>
