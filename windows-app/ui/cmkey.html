@@ -558,6 +558,65 @@
       justify-content: space-between;
       gap: 8px;
     }
+    .translate-settings-card {
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .translate-section-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .translate-section-toggle:hover {
+      background-color: var(--bg-hover);
+    }
+    .translate-section-toggle-side {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .translate-section-chevron {
+      transition: transform 0.16s ease;
+    }
+    .translate-section-toggle[aria-expanded="true"] .translate-section-chevron {
+      transform: rotate(180deg);
+    }
+    .translate-section-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 12px 12px;
+    }
+    .highlight-settings-card {
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .highlight-card-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .highlight-card-toggle:hover {
+      background-color: var(--bg-hover);
+    }
+    .highlight-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0 12px 12px;
+    }
     .section-title {
       font-size: 10.5px;
       font-weight: 700;
@@ -1475,119 +1534,134 @@
               <button type="button" class="btn btn-sm btn-primary" onclick="triggerTranslatePopup()" data-i18n="showTranslateBtn">Hiển thị cửa sổ Dịch nhanh (Alt+Shift+T)</button>
             </div>
 
-            <div class="card">
-              <div class="section-header">
+            <div class="card translate-settings-card">
+              <button type="button" class="translate-section-toggle" aria-expanded="false" aria-controls="translateLanguageBody" onclick="toggleTranslateSection('translateLanguageBody', this)">
                 <span class="section-title" data-i18n="translateLangTitle">Lựa chọn ngôn ngữ</span>
-                <span class="hint-text">63 • 84</span>
-              </div>
+                <span class="translate-section-toggle-side">
+                  <span class="hint-text">63 • 84</span>
+                  <svg class="translate-section-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
 
-              <div class="lang-selector-row">
-                <div class="lang-col">
-                  <div class="lang-col-label" data-i18n="sourceLangLabel">Đầu vào (Source)</div>
-                  <button type="button" id="srcLangTrigger" class="lang-trigger" onclick="openLangDropdown('source', this)">
-                    <span id="srcLangLabel" class="truncate">Tự động / Tiếng Việt</span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; opacity:0.6;"><path d="m6 9 6 6 6-6"/></svg>
+              <div id="translateLanguageBody" class="translate-section-body hidden">
+                <div class="lang-selector-row">
+                  <div class="lang-col">
+                    <div class="lang-col-label" data-i18n="sourceLangLabel">Đầu vào (Source)</div>
+                    <button type="button" id="srcLangTrigger" class="lang-trigger" onclick="openLangDropdown('source', this)">
+                      <span id="srcLangLabel" class="truncate">Tự động / Tiếng Việt</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; opacity:0.6;"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                  </div>
+
+                  <button type="button" class="swap-btn" onclick="swapLanguages()" title="Hoán đổi ngôn ngữ">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
                   </button>
-                </div>
 
-                <button type="button" class="swap-btn" onclick="swapLanguages()" title="Hoán đổi ngôn ngữ">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
-                </button>
-
-                <div class="lang-col">
-                  <div class="lang-col-label" data-i18n="targetLangLabel">Đầu ra (Target)</div>
-                  <button type="button" id="tgtLangTrigger" class="lang-trigger" onclick="openLangDropdown('target', this)">
-                    <span id="tgtLangLabel" class="truncate">Tiếng Anh (English)</span>
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; opacity:0.6;"><path d="m6 9 6 6 6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="section-title" data-i18n="engineTitle">Lõi dịch thuật</div>
-
-              <label id="engineCardOnline" class="option-card active">
-                <input type="radio" name="translateEngine" value="online" checked onchange="setTranslateEngine('online')" />
-                <div style="flex:1; min-width:0;">
-                  <div class="item-title" data-i18n="engineOnlineTitle">Online miễn phí (Nhẹ, cần mạng)</div>
-                  <div class="item-sub" data-i18n="engineOnlineSub">Nhiều nguồn xoay vòng, hên xui nhà cung cấp chặn mất tiêu.</div>
-                </div>
-              </label>
-
-              <div id="engineCardOffline" class="option-card engine-card-group">
-                <label class="engine-card-head">
-                  <input type="radio" name="translateEngine" value="offline" onchange="setTranslateEngine('offline')" />
-                  <div style="flex:1; min-width:0;">
-                    <div class="item-title">Offline 1 (NLLB-200 INT8 ~620 MB)</div>
-                    <div class="item-sub" data-i18n="engineOfflineSub">Dịch cục bộ trên máy không cần mạng, chạy qua CTranslate2 / ONNX</div>
-                  </div>
-                </label>
-
-                <div id="offlineDownloadCard" class="engine-card-drawer hidden">
-                  <div class="row-between">
-                    <div id="offlineStatusSub" class="item-sub" style="min-width:0;">Chưa tải gói • Hỗ trợ 80+ ngôn ngữ ngoại tuyến</div>
-                    <div id="offlineActionArea" style="display:flex; gap:6px; flex-shrink:0;"></div>
-                  </div>
-                  <div id="offlineProgressWrap" class="hidden">
-                    <div class="progress-track"><div id="offlineProgressBar" class="progress-fill"></div></div>
-                    <div class="row-between font-mono" style="font-size:10px; color:var(--text-muted); margin-top:4px;">
-                      <span id="offlineProgressText">0%</span>
-                      <span id="offlineSpeedText"></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div id="engineCardQwen" class="option-card engine-card-group">
-                <label class="engine-card-head">
-                  <input type="radio" name="translateEngine" value="offline_qwen" onchange="setTranslateEngine('offline_qwen')" />
-                  <div style="flex:1; min-width:0;">
-                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                      <span class="item-title">Offline 2 (Qwen2.5-1.5B Q4 ~1.1 GB)</span>
-                      <span class="badge-green">AI Context</span>
-                    </div>
-                    <div class="item-sub" data-i18n="engineQwenSub">AI cân hết, máy yếu quá thì chịu.</div>
-                  </div>
-                </label>
-
-                <div id="qwenDownloadCard" class="engine-card-drawer hidden">
-                  <div class="row-between">
-                    <div id="qwenStatusSub" class="item-sub" style="min-width:0;">Chưa tải gói • Hỗ trợ ngữ cảnh Nghiêm túc / Đời thường</div>
-                    <div id="qwenActionArea" style="display:flex; gap:6px; flex-shrink:0;"></div>
-                  </div>
-                  <div id="qwenProgressWrap" class="hidden">
-                    <div class="progress-track"><div id="qwenProgressBar" class="progress-fill"></div></div>
-                    <div class="row-between font-mono" style="font-size:10px; color:var(--text-muted); margin-top:4px;">
-                      <span id="qwenProgressText">0%</span>
-                      <span id="qwenSpeedText"></span>
-                    </div>
+                  <div class="lang-col">
+                    <div class="lang-col-label" data-i18n="targetLangLabel">Đầu ra (Target)</div>
+                    <button type="button" id="tgtLangTrigger" class="lang-trigger" onclick="openLangDropdown('target', this)">
+                      <span id="tgtLangLabel" class="truncate">Tiếng Anh (English)</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; opacity:0.6;"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="card">
-              <label class="row-between" style="cursor:pointer;">
-                <div>
+            <div class="card translate-settings-card">
+              <button type="button" class="translate-section-toggle" aria-expanded="false" aria-controls="translateEngineBody" onclick="toggleTranslateSection('translateEngineBody', this)">
+                <span class="section-title" data-i18n="engineTitle">Lõi dịch thuật</span>
+                <span class="translate-section-toggle-side">
+                  <span id="translateEngineSummary" class="hint-text">Online miễn phí</span>
+                  <svg class="translate-section-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
+
+              <div id="translateEngineBody" class="translate-section-body hidden">
+                <label id="engineCardOnline" class="option-card active">
+                  <input type="radio" name="translateEngine" value="online" checked onchange="setTranslateEngine('online')" />
+                  <div style="flex:1; min-width:0;">
+                    <div class="item-title" data-i18n="engineOnlineTitle">Online miễn phí (Nhẹ, cần mạng)</div>
+                    <div class="item-sub" data-i18n="engineOnlineSub">Nhiều nguồn xoay vòng, hên xui nhà cung cấp chặn mất tiêu.</div>
+                  </div>
+                </label>
+
+                <div id="engineCardOffline" class="option-card engine-card-group">
+                  <label class="engine-card-head">
+                    <input type="radio" name="translateEngine" value="offline" onchange="setTranslateEngine('offline')" />
+                    <div style="flex:1; min-width:0;">
+                      <div class="item-title">Offline 1 (NLLB-200 INT8 ~620 MB)</div>
+                      <div class="item-sub" data-i18n="engineOfflineSub">Dịch cục bộ trên máy không cần mạng, chạy qua CTranslate2 / ONNX</div>
+                    </div>
+                  </label>
+
+                  <div id="offlineDownloadCard" class="engine-card-drawer hidden">
+                    <div class="row-between">
+                      <div id="offlineStatusSub" class="item-sub" style="min-width:0;">Chưa tải gói • Hỗ trợ 80+ ngôn ngữ ngoại tuyến</div>
+                      <div id="offlineActionArea" style="display:flex; gap:6px; flex-shrink:0;"></div>
+                    </div>
+                    <div id="offlineProgressWrap" class="hidden">
+                      <div class="progress-track"><div id="offlineProgressBar" class="progress-fill"></div></div>
+                      <div class="row-between font-mono" style="font-size:10px; color:var(--text-muted); margin-top:4px;">
+                        <span id="offlineProgressText">0%</span>
+                        <span id="offlineSpeedText"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="engineCardQwen" class="option-card engine-card-group">
+                  <label class="engine-card-head">
+                    <input type="radio" name="translateEngine" value="offline_qwen" onchange="setTranslateEngine('offline_qwen')" />
+                    <div style="flex:1; min-width:0;">
+                      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span class="item-title">Offline 2 (Qwen2.5-1.5B Q4 ~1.1 GB)</span>
+                        <span class="badge-green">AI Context</span>
+                      </div>
+                      <div class="item-sub" data-i18n="engineQwenSub">AI cân hết, máy yếu quá thì chịu.</div>
+                    </div>
+                  </label>
+
+                  <div id="qwenDownloadCard" class="engine-card-drawer hidden">
+                    <div class="row-between">
+                      <div id="qwenStatusSub" class="item-sub" style="min-width:0;">Chưa tải gói • Hỗ trợ ngữ cảnh Nghiêm túc / Đời thường</div>
+                      <div id="qwenActionArea" style="display:flex; gap:6px; flex-shrink:0;"></div>
+                    </div>
+                    <div id="qwenProgressWrap" class="hidden">
+                      <div class="progress-track"><div id="qwenProgressBar" class="progress-fill"></div></div>
+                      <div class="row-between font-mono" style="font-size:10px; color:var(--text-muted); margin-top:4px;">
+                        <span id="qwenProgressText">0%</span>
+                        <span id="qwenSpeedText"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card highlight-settings-card">
+              <label class="highlight-card-toggle">
+                <div style="min-width:0;">
                   <div class="section-title" data-i18n="hlTitle">DỊCH VĂN BẢN KHI BÔI ĐEN</div>
                   <div class="item-sub" data-i18n="hlSub">Chỉ kích hoạt khi giữ phím Ctrl</div>
                 </div>
-                <span class="fluent-switch"><input type="checkbox" id="chkHighlightTranslate" checked onchange="setHighlightTranslate(this.checked)" /><span class="fluent-slider"></span></span>
+                <span class="fluent-switch"><input type="checkbox" id="chkHighlightTranslate" onchange="setHighlightTranslate(this.checked)" /><span class="fluent-slider"></span></span>
               </label>
 
-              <div id="highlightSubOptions" class="highlight-sub-box">
-                <label class="highlight-mode-row">
-                  <span class="highlight-mode-label" data-i18n="hlIcon">Hiện nút nổi "Dịch"</span>
-                  <span class="fluent-switch"><input type="checkbox" id="chkHlModeIcon" checked onchange="onHighlightModeSwitch('icon', this.checked)" /><span class="fluent-slider"></span></span>
-                </label>
+              <div id="highlightSubOptions" class="highlight-card-body hidden">
+                <div class="highlight-sub-box">
+                  <label class="highlight-mode-row">
+                    <span class="highlight-mode-label" data-i18n="hlIcon">Hiện nút nổi "Dịch"</span>
+                    <span class="fluent-switch"><input type="checkbox" id="chkHlModeIcon" checked onchange="onHighlightModeSwitch('icon', this.checked)" /><span class="fluent-slider"></span></span>
+                  </label>
 
-                <div class="divider"></div>
+                  <div class="divider"></div>
 
-                <label class="highlight-mode-row">
-                  <span class="highlight-mode-label" data-i18n="hlInstant">Hiện khung dịch ngay</span>
-                  <span class="fluent-switch"><input type="checkbox" id="chkHlModeInstant" onchange="onHighlightModeSwitch('instant', this.checked)" /><span class="fluent-slider"></span></span>
-                </label>
+                  <label class="highlight-mode-row">
+                    <span class="highlight-mode-label" data-i18n="hlInstant">Hiện khung dịch ngay</span>
+                    <span class="fluent-switch"><input type="checkbox" id="chkHlModeInstant" onchange="onHighlightModeSwitch('instant', this.checked)" /><span class="fluent-slider"></span></span>
+                  </label>
+                </div>
               </div>
             </div>
           </section>
@@ -2292,7 +2366,7 @@
         qwenProgress: 0,
         sourceLang: 'auto',
         targetLang: 'en',
-        highlightTranslateEnabled: true,
+        highlightTranslateEnabled: false,
         highlightRequireCtrl: true,
         highlightMode: 'icon'
       };
@@ -2859,6 +2933,26 @@
       });
     }
 
+    function toggleTranslateSection(bodyId, toggleEl) {
+      const body = document.getElementById(bodyId);
+      if (!body || !toggleEl) return;
+      const willOpen = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !willOpen);
+      toggleEl.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      requestWindowResize();
+    }
+
+    function updateTranslateEngineSummary() {
+      const summary = document.getElementById('translateEngineSummary');
+      if (!summary) return;
+      const labels = {
+        online: 'Online miễn phí',
+        offline: 'Offline 1',
+        offline_qwen: 'Offline 2 (AI)'
+      };
+      summary.textContent = labels[state.translateEngine] || labels.online;
+    }
+
     function setTranslateUiMode(mode, skipSync) {
       state.translateUiMode = mode === 'attach' ? 'attach' : 'popup';
       const cardPopup = document.getElementById('modeCardPopup');
@@ -2880,6 +2974,7 @@
       if (cardQwen) cardQwen.classList.toggle('active', state.translateEngine === 'offline_qwen');
       if (dlCard) dlCard.classList.toggle('hidden', state.translateEngine !== 'offline');
       if (qwenCard) qwenCard.classList.toggle('hidden', state.translateEngine !== 'offline_qwen');
+      updateTranslateEngineSummary();
       renderOfflineCard();
       renderQwenCard();
       if (!skipSync) persistAndSync('translateEngineChanged');
@@ -3104,12 +3199,16 @@
       const iconChk = document.getElementById('chkHlModeIcon');
       const instantChk = document.getElementById('chkHlModeInstant');
       if (sub) {
-        sub.style.opacity = state.highlightTranslateEnabled ? '1' : '0.45';
+        sub.classList.toggle('hidden', !state.highlightTranslateEnabled);
+        sub.style.opacity = '1';
         sub.style.pointerEvents = state.highlightTranslateEnabled ? 'auto' : 'none';
       }
       if (iconChk) iconChk.disabled = !state.highlightTranslateEnabled;
       if (instantChk) instantChk.disabled = !state.highlightTranslateEnabled;
-      if (!skipSync) persistAndSync('highlightTranslateChanged');
+      if (!skipSync) {
+        persistAndSync('highlightTranslateChanged');
+        requestWindowResize();
+      }
     }
 
     function syncHighlightModeSwitches() {

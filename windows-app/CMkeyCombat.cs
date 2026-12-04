@@ -345,7 +345,7 @@ namespace CMkeyCombat
         static string _translateUiMode = "popup";
         static int _translateWindowX = int.MinValue;
         static int _translateWindowY = int.MinValue;
-        static bool _highlightTranslateEnabled = true;
+        static bool _highlightTranslateEnabled = false;
         static string _highlightMode = "icon";
         static Point _selectionStart;
         static IntPtr _selectionWindow;
