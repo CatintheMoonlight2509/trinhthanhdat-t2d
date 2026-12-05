@@ -79,3 +79,12 @@ app/src/main/obj/
 *.jks
 *.keystore
 keystore.properties
+
+# Additional private credentials and signing material
+*.pem
+*.p12
+*.key
+*.secret
+*.token
+**/secrets.*
+**/*credentials*.json

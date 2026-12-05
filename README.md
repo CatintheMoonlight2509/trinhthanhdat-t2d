@@ -108,11 +108,9 @@ See make-emoji-keys tool [README](tools/make-emoji-keys/README.md).
 
 # License
 
-OpenBoard project is licensed under GNU General Public License v3.0.
+This repository includes upstream OpenBoard components that retain their original GNU General Public License v3.0 licensing and notices. CMkey-specific original contributions are provided under the Apache License 2.0 where applicable.
 
- > Permissions of this strong copyleft license are conditioned on making available complete source code of licensed works and modifications, which include larger works using a licensed work, under the same license. Copyright and license notices must be preserved. Contributors provide an express grant of patent rights.
-
-See repo's [LICENSE](/LICENSE) file.
+See the repository's [LICENSE](/LICENSE) file and the upstream component notices for details.
 
 # Credits
 - Icon by [Marco TLS](https://www.marcotls.eu)
@@ -121,3 +119,8 @@ See repo's [LICENSE](/LICENSE) file.
 - [Simple Keyboard](https://github.com/rkkr/simple-keyboard)
 - [Indic Keyboard](https://gitlab.com/indicproject/indic-keyboard)
 - Our [contributors](https://github.com/openboard-team/openboard/graphs/contributors)
+
+## License / Giấy phép
+
+This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) and [NOTICE](NOTICE) files for details.<br>
+Dự án này được phát hành theo giấy phép **Apache License 2.0** — xem chi tiết tại tệp [LICENSE](LICENSE) và [NOTICE](NOTICE).
