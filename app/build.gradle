@@ -30,9 +30,10 @@ android {
         applicationId "com.trinhthanhdat.cmkey"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 22
+        versionCode 23
         versionName '2.9.45'
         manifestPlaceholders = [
+            ADMOB_APP_ID: cmkeyAdmobAppId,
             hideSoftInputPermission: "org.dslul.openboard.inputmethod.latin.HIDE_SOFT_INPUT",
             dictionaryUnknownClientAction: "org.dslul.openboard.inputmethod.dictionarypack.aosp.UNKNOWN_CLIENT"
         ]

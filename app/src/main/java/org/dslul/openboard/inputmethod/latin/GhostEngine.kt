@@ -40,9 +40,9 @@ object GhostEngine {
         'h' to "ҥ",   // ҥ (CYRILLIC SMALL LIGATURE EN GHE)
         'j' to "ј",   // ј (CYRILLIC SMALL LETTER JE) - Siêu an toàn
         'k' to "κ",   // κ (GREEK SMALL LETTER KAPPA)
-        'l' to "ⅼ",   // ⅼ (SMALL ROMAN NUMERAL FIFTY)
+        'l' to "І",   // І (CYRILLIC CAPITAL LETTER BYELORUSSIAN-UKRAINIAN I)
         'm' to "ʍ",   // ʍ (LATIN SMALL LETTER TURNED W)
-        'n' to "ͷ",   // ͷ (GREEK SMALL LETTER PAMPHYLIAN DIGAMMA)
+        'n' to "ⴖ",   // ⴖ (GEORGIAN SMALL LETTER GHAN)
         'p' to "ρ",   // ρ (GREEK SMALL LETTER RHO)
         'q' to "ԛ",   // ԛ (CYRILLIC SMALL LETTER QA)
         'r' to "ʀ",   // ʀ (LATIN LETTER SMALL CAPITAL R)

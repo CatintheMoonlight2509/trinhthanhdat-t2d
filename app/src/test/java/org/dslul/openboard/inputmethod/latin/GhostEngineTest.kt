@@ -18,7 +18,7 @@ class GhostEngineTest {
 
     @Test
     fun unpersonalizedDefaultsUseRequestedCharacters() {
-        assertEquals("Ԑⅼ", GhostEngine.applyGhostFilter("El"))
+        assertEquals("ԐІⴖ", GhostEngine.applyGhostFilter("Eln"))
     }
 
     @Test
@@ -33,6 +33,6 @@ class GhostEngineTest {
         GhostEngine.setCustomOverrides(mapOf('E' to "X", 'l' to "Y"))
         GhostEngine.setCustomOverrides(emptyMap())
 
-        assertEquals("Ԑⅼ", GhostEngine.applyGhostFilter("El"))
+        assertEquals("ԐІⴖ", GhostEngine.applyGhostFilter("Eln"))
     }
 }

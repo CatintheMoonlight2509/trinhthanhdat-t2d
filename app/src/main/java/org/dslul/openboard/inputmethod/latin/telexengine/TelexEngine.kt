@@ -1051,9 +1051,9 @@ class TelexEngine {
                     val firstHorn =
                         (b0 == 'u'.code && (b1 == 'a'.code || b1 == 'i'.code || b1 == 'u'.code)) ||
                         (b0 == 'o'.code && b1 == 'i'.code)
-                    // ---- second-horn pairs: i+o/i+u → iơ/iư; o+a → oă ----
+                    // ---- second-horn pairs: i+o/i+u → iơ/iư; i+a → iă, o+a → oă ----
                     val secondHorn = b0 == 'i'.code && (b1 == 'o'.code || b1 == 'u'.code)
-                    val secondBreve = b0 == 'o'.code && b1 == 'a'.code
+                    val secondBreve = (b0 == 'i'.code || b0 == 'o'.code) && b1 == 'a'.code
                     if (firstHorn) {
                         lMark[p0] = Mark.HORN; rawLetter[at] = p0; return
                     }

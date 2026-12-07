@@ -274,6 +274,7 @@ namespace CMkeyCombat
         e ec em en eng eo ep et
         ê êch êm ên êng ênh êp êt êu
         i ich im in inh ip it iu ia
+        iă
         ik
         iê iêc iêm iên iêng iêp iêt iêu
         ie
@@ -1830,9 +1831,9 @@ grab momo vnpay viettel vinaphone mobifone samsung xiaomi oppo huawei
                         bool firstHorn =
                             (b0 == 'u' && (b1 == 'a' || b1 == 'i' || b1 == 'u')) ||
                             (b0 == 'o' && b1 == 'i');
-                        // i+o / i+u → iơ / iư; o+a → oă: mark lands on the second vowel.
+                        // i+o / i+u → iơ / iư; i+a → iă, o+a → oă: mark lands on the second vowel.
                         bool secondHorn = b0 == 'i' && (b1 == 'o' || b1 == 'u');
-                        bool secondBreve = b0 == 'o' && b1 == 'a';
+                        bool secondBreve = (b0 == 'i' || b0 == 'o') && b1 == 'a';
                         if (firstHorn) { lMark[p0] = Mark.HORN; rawLetter[at] = p0; return; }
                         if (secondHorn) { lMark[p1] = Mark.HORN; rawLetter[at] = p1; return; }
                         if (secondBreve) { lMark[p1] = Mark.BREVE; rawLetter[at] = p1; return; }

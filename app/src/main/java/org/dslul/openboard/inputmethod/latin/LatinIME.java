@@ -262,6 +262,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     final RestartAfterDeviceUnlockReceiver mRestartAfterDeviceUnlockReceiver = new RestartAfterDeviceUnlockReceiver();
 
     private AlertDialog mOptionsDialog;
+    private AlertDialog mTranslationConsentDialog;
     private android.app.Dialog mFormattingDialog;
     private CharSequence mFormattingSelection;
     private int mFormattingSelectionStart = -1;
@@ -270,6 +271,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     private String mPendingPremiumPopupMode;
 
     private static final String PREF_ENABLE_TRANSLATION = "pref_enable_translation";
+    private static final String PREF_TRANSLATION_ONLINE_CONSENT = "pref_translation_online_consent";
     /** User opt-in controlling whether the Funny Mode toolbar icon is shown. */
     private static final String PREF_ENABLE_FUNNY_MODE = "pref_enable_funny_mode";
     /** Runtime toggle controlling whether Funny Mode is currently active. */
@@ -1045,6 +1047,10 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         if (mFormattingDialog != null && mFormattingDialog.isShowing()) {
             mFormattingDialog.dismiss();
             mFormattingDialog = null;
+        }
+        if (mTranslationConsentDialog != null && mTranslationConsentDialog.isShowing()) {
+            mTranslationConsentDialog.dismiss();
+            mTranslationConsentDialog = null;
         }
         if (isShowingOptionDialog()) {
             mOptionsDialog.dismiss();
@@ -2258,7 +2264,11 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
             final String textToTranslate = TranslationManager.getEngineProcessed();
             android.util.Log.d("CMkeyTranslation", "ENTER processed=\"" + textToTranslate + "\"");
             if (!textToTranslate.isEmpty()) {
-                runTranslateEnterCommit();
+                if (hasTranslationOnlineConsent()) {
+                    runTranslateEnterCommit();
+                } else {
+                    showTranslationOnlineConsentDialog();
+                }
             } else if (ic != null) {
                 ic.commitText("\n", 1);
             }
@@ -2286,6 +2296,69 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
             }
             return true;
         }
+    }
+
+    private boolean hasTranslationOnlineConsent() {
+        return DeviceProtectedUtils.getSharedPreferences(this)
+                .getBoolean(PREF_TRANSLATION_ONLINE_CONSENT, false);
+    }
+
+    /**
+     * Ask once immediately before the first online translation request. Cancel keeps the
+     * translation field untouched, so the next Enter can ask again for the same text.
+     */
+    private void showTranslationOnlineConsentDialog() {
+        if (mTranslationConsentDialog != null && mTranslationConsentDialog.isShowing()) {
+            return;
+        }
+        final android.view.View keyboardView = mKeyboardSwitcher.getMainKeyboardView();
+        if (keyboardView == null || keyboardView.getWindowToken() == null) {
+            return;
+        }
+        final Context dialogContext = DialogUtils.applyAppLocale(
+                DialogUtils.getPlatformDialogThemeContext(this));
+        final AlertDialog dialog = new AlertDialog.Builder(dialogContext)
+                .setMessage(R.string.translate_online_consent_message)
+                .setNegativeButton(R.string.translate_online_consent_cancel, null)
+                .setPositiveButton(R.string.translate_online_consent_accept, (ignored, which) -> {
+                    DeviceProtectedUtils.getSharedPreferences(this).edit()
+                            .putBoolean(PREF_TRANSLATION_ONLINE_CONSENT, true).apply();
+                    mTranslationConsentDialog = null;
+                    runTranslateEnterCommit();
+                })
+                .create();
+        dialog.setCancelable(false);
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.setOnShowListener(ignored -> {
+            final Window dialogWindow = dialog.getWindow();
+            if (dialogWindow != null) {
+                final GradientDrawable background = new GradientDrawable();
+                background.setColor(Color.WHITE);
+                background.setCornerRadius(getResources().getDisplayMetrics().density * 20.0f);
+                dialogWindow.setBackgroundDrawable(background);
+                final int width = (int) (getResources().getDisplayMetrics().widthPixels * 0.86f);
+                dialogWindow.setLayout(width, WindowManager.LayoutParams.WRAP_CONTENT);
+            }
+            final TextView message = dialog.findViewById(android.R.id.message);
+            if (message != null) {
+                message.setTextColor(Color.rgb(132, 112, 255));
+            }
+            final TextView cancel = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
+            if (cancel != null) {
+                cancel.setTextColor(Color.rgb(132, 112, 255));
+            }
+            final TextView accept = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            if (accept != null) {
+                accept.setTextColor(Color.rgb(132, 112, 255));
+            }
+        });
+        dialog.setOnDismissListener(ignored -> {
+            if (mTranslationConsentDialog == dialog) {
+                mTranslationConsentDialog = null;
+            }
+        });
+        mTranslationConsentDialog = dialog;
+        showOptionDialog(dialog);
     }
 
     /**

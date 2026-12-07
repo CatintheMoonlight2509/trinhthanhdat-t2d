@@ -22,6 +22,7 @@ object SyllableValidator {
         e ec em en eng eo ep et
         ê êch êm ên êng ênh êp êt êu
         i ich im in inh ip it iu ia
+        iă
         ik
         iê iêc iêm iên iêng iêp iêt iêu
         ie

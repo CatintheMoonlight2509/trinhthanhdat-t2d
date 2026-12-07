@@ -88,6 +88,23 @@ class EngineSmokeTest {
         assertEquals("soup", type("soup"))
     }
 
+    @Test fun iaPairTakesBreve() {
+        // w after the i+a pair puts the breve on a: iaw → iă (same family as oaw → oă).
+        assertEquals("iă", type("iaw"))
+        assertEquals("iă", typeFree("iaw"))
+        assertEquals("oă", type("oaw"))
+        assertEquals("oă", typeFree("oaw"))
+        assertEquals("ă", type("aw"))
+        // Semivowel glide and coda forms keep working.
+        assertEquals("giă", type("giaw"))
+        assertEquals("iăn", type("iawn"))
+        // A tone lands on the breve vowel: iă + s → iắ.
+        assertEquals("iắ", type("iaws"))
+        // A third w is surplus: it stays literal, exactly like oaww → oaww.
+        assertEquals("iaww", type("iaww"))
+        assertEquals("oaww", type("oaww"))
+    }
+
     @Test fun freeMarkingEndOfWord() {
         // Trailing vowel doubles the circumflex: e + e → ê, o + o → ô.
         assertEquals("mê", typeFree("mee"))

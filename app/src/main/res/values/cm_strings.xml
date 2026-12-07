@@ -59,6 +59,9 @@ disposition rather than other common dispositions for Latin languages. [CHAR LIM
     <string name="detect_source_row">Phát hiện ngôn ngữ</string>
     <string name="translate_download_title">Dịch thuật Anh/Việt</string>
     <string name="translate_download_offline_prompt">Tính năng dịch (online) đã được bật.\n\nTải gói Google ML Kit (~55MB) để dịch ngay cả khi không có mạng? Có mạng vẫn dùng đầy đủ các engine dịch.</string>
+    <string name="translate_online_consent_message">Văn bản cần dịch sẽ được gửi tới dịch vụ dịch thuật trực tuyến để xử lý. Bạn đồng ý tiếp tục?</string>
+    <string name="translate_online_consent_cancel">Hủy bỏ</string>
+    <string name="translate_online_consent_accept">Đồng ý</string>
     <!-- pref_translate_engine_* (title/summary/entries/values) đã bỏ cùng ListPreference:
          chế độ xoay-vòng đa-engine là mặc định cố định, không còn là lựa chọn người dùng. -->
 </resources>
